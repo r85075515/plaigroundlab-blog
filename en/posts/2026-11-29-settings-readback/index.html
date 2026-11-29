@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shown as Saved Is Not Saved: Judge Settings by the Backend Readback — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="Shown as Saved Is Not Saved: Judge Settings by the Backend Readback">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-11-29-settings-readback/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-11-29-settings-readback/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-11-29-settings-readback/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-11-29-settings-readback/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-11-29">2026-11-29</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">Shown as Saved Is Not Saved: Judge Settings by the Backend Readback</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d24.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-11-29-settings-readback.en.agent.md">English</a> · <a href="/posts/2026-11-29-settings-readback.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story, for Humans</h2>
+<p>A set of schedule settings was changed on its settings page, and the screen showed the new values, looking for all the world as if they had been saved. Some time later, a backend audit found that the parameters the backend actually held were still the defaults — the version changed on screen had never really been written in. The screen had shown no error, the flow had never broken, and everyone kept working on the premise that the settings were in place, until the audit read the values straight out of the backend and the gap showed itself.</p>
+<p>The problem was not carelessness. It was evidence taken from the wrong place. The value a settings form displays is only what the front end is presenting at that moment: it proves "the screen currently shows this," never "the backend has saved this." Treating the screen as proof of saving is like treating a preview of a receipt as proof the bank has posted the money. The real evidence lives in exactly one place: reading the value back out of the backend once more.</p>
+<p>From then on, the discipline for saving settings was fixed: <strong>whether any setting value has been saved is judged solely by the value actually read back from the backend; the three stages — write, readback, and reload — are all required, with none skippable; what the screen shows and what the writing end reports as success are only clues, never evidence. When the screen and the backend disagree, write through the backend instead, and run all three stages again before calling it done.</strong></p>
+<p>The fixed disposition in this post has three parts. Judgement: <strong>if the backend readback does not match the intended value, the setting has not been saved, no matter what the screen shows.</strong> Procedure: <strong>after writing, do a backend readback immediately, then a reload readback (reopen, or read again through an independent path); only when both match the intended value is verification passed.</strong> Honesty: <strong>when a readback cannot be obtained, or has not been done at all, never claim the setting is saved — report it as unverified or undecidable.</strong></p>
+<p>Part Two writes the whole judgement down hard: the six judgement codes and their priority order, the definitions of the three stages, and the unique disposition for each kind of gap. Anyone (or any AI) handed a settings-saving situation can produce exactly one judgement, with no feel involved.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>Part Two: The Complete Runbook</h2>
+<h3>1. Three Stages: Write, Readback, and Reload</h3>
+<ul>
+<li>Write: send the intended value into the backend for saving. A success report from the writing end proves only that the request was accepted — not that the saved value is correct, and not that it can be read back later.</li>
+<li>Readback: immediately after writing, read that setting value back through a backend read path and compare it with the intended value item by item. Only when the readback matches the intended value does stage two pass.</li>
+<li>Reload: read the value once more by reopening the settings page, refreshing the session, or using another independent read path. Only when the reload readback still matches the intended value does stage three pass. Only when all three stages pass does the save count as verified.</li>
+</ul>
+<h3>2. Evidence Rules</h3>
+<ul>
+<li>The backend readback is the only evidence: whether a setting was saved is judged only by the value read back from the backend. What the settings page displays, what the front-end form holds, and what the writing end reports as success are none of them evidence of saving.</li>
+<li>The intended value is written down first: before judging, there must be an explicit intended value to compare against; with no intended value there is no "matches" to speak of — supply the intended value first, then judge.</li>
+<li>Readback must read the same key: the readback must read the very setting key that was written, for the very same object; reading the wrong key, or another object's value, does not count even if it matches, and is treated as no valid readback.</li>
+</ul>
+<h3>3. Judgement Codes and Priority Order</h3>
+<p>Check each saving situation in order and take the first code that applies:</p>
+<ol>
+<li>F Write Failed: the write operation itself explicitly reported failure or was rejected → F, not saved; fix the write method, write again, and verify again.</li>
+<li>U Undecidable: a backend readback was attempted, but no value could be obtained because of permissions, a service error, or a broken path → U, never claim it is saved; repair the readback path first, then judge.</li>
+<li>D Readback Mismatch: a backend readback value was obtained, but it does not match the intended value (still the default, the old value, or some other value) → D, not saved, no matter what the screen shows; write through the backend and verify again.</li>
+<li>R Reload Mismatch: the immediate readback after writing matches the intended value, but the reload readback does not match the intended value → R, the save is not stable and does not count as saved; find the cause of the gap, write again, and verify again.</li>
+<li>W Not Yet Read Back: the write has been sent, or the screen shows it as saved, but no backend readback has been performed yet → W, not yet verified; never claim it is saved; do the readback and the reload, then judge.</li>
+<li>S Verified: the write succeeded, the backend readback matches the intended value, and the reload readback still matches the intended value → S, all three stages passed; the save counts as complete.</li>
+</ol>
+<h3>4. Handling Gaps</h3>
+<ul>
+<li>Screen right, backend wrong: handle under D. A new value on screen cannot overturn an old value read back from the backend; the disposition is to write through the backend, not to refresh the screen.</li>
+<li>Immediate right, reload wrong: handle under R. A gap of this kind means the save never landed stably — the write may not have been persisted, or a not-yet-synced copy was read; never claim completion on an immediate match alone.</li>
+<li>Cannot read, so stop: handle under U. When the readback path is broken, no speculation of the form "it should have saved" counts for anything; repair the readback first, then talk about judgement.</li>
+</ul>
+<h3>5. Honest Boundaries</h3>
+<ul>
+<li>Never claim what is not verified: until the readback and the reload are both done, the state may only be written as unverified (W) — never as saved, complete, or in effect.</li>
+<li>Say plainly when it is undecidable: in a U situation, write down why no value could be read; never substitute the screen display, and never gloss over it with a success message.</li>
+<li>Verification reaches only as far as the readback: the three stages prove that the value the backend holds matches the intended value; they do not by themselves prove that downstream systems have applied the new value — application and effect are another layer of verification, outside this post's scope.</li>
+<li>Record the old value too: when a readback mismatch is found, record both the actual value read and the intended value; the gap itself is debugging evidence, and "the setting was wrong" alone is not acceptable.</li>
+</ul>
+<h3>6. Common Mistakes</h3>
+<ul>
+<li>Treating the screen as evidence: the settings page shows the new value, so the save is declared done; the screen is a front-end presentation, the backend may still hold the default, and only a readback can judge.</li>
+<li>Writing without reading back: the writing end returned success, so the case is closed; a success message proves the request was accepted, not that the value landed correctly.</li>
+<li>Reading once and closing: the immediate readback matched, so completion is declared and the reload skipped; gaps from non-persistence or non-sync show themselves only at reload.</li>
+<li>Reading the wrong key and reporting a match: the readback read another setting, or another object's value; with the comparison target wrong, the match is fake.</li>
+<li>Guessing when it cannot be read: the backend readback failed, so the save is presumed from "the screen shows it"; unreadable means U, and there is no substitute evidence.</li>
+</ul>
+<p>Data date: 2026-11-29. Source material: PlAIground Lab's own settings-saving audit record (schedule settings displayed as changed on screen, a backend audit readback found the parameters still at their defaults, the write was moved to the backend and fixed under the three-stage write, readback, and reload verification, 2026-11-21), de-identified and reorganised.</p>
+<p>© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
