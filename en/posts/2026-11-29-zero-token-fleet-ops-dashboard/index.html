@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-Token Fleet Ops: Replacing Polling Token Burners with On-Demand Snapshots and Cloudflare Access — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="Zero-Token Fleet Ops: Replacing Polling Token Burners with On-Demand Snapshots and Cloudflare Access">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-11-29-zero-token-fleet-ops-dashboard/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-11-29-zero-token-fleet-ops-dashboard/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-11-29-zero-token-fleet-ops-dashboard/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-11-29-zero-token-fleet-ops-dashboard/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-11-29">2026-11-29</time></p>
+    <ul class="post-tags"><li>zero-token</li><li>security</li><li>cloudflare-access</li></ul>
+    <h1 class="post-title">Zero-Token Fleet Ops: Replacing Polling Token Burners with On-Demand Snapshots and Cloudflare Access</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-wave3-fleet-ops.svg" alt="" width="1200" height="675">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-11-29-zero-token-fleet-ops-dashboard.en.agent.md">English</a> · <a href="/posts/2026-11-29-zero-token-fleet-ops-dashboard.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story, for Humans</h2>
+<p>The fastest way to burn free agent quotas overnight is wiring a dashboard frontend to a 10-second polling loop that triggers live queries or model summaries while nobody is watching.</p>
+<p>The second hazard is operational exposure: tunneling a localhost monitoring server directly onto a public subdomain leaks host paths, service names, and raw logs to internet scanners.</p>
+<p>Our Fleet Ops dashboard fixes both with two invariants: zero setInterval polling (explicit user clicks only, reading cached JSON snapshots and 0-token CLI checks), mandatory response redaction, and strict Access-before-DNS provisioning verified by an unauthenticated 302 redirect check.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>Part Two: The Complete Runbook</h2>
+<h3>1. Zero Background Polling &amp; Zero LLM Calls</h3>
+<ul>
+<li>Forbid setInterval loops in dashboard UI assets; fetch data only on initial load and explicit manual refresh clicks.</li>
+<li>Serve metrics strictly from cached JSON state files and 0-token OS/CLI inspections; never invoke an LLM inside a web request handler.</li>
+</ul>
+<h3>2. Whitelist Snapshots &amp; Recursive Redaction</h3>
+<ul>
+<li>Drop entire feed items containing [SECRET] markers or PEM/RSA key headers before building headlines or snippets.</li>
+<li>Pass every JSON payload through a recursive sanitizer stripping emails, Bearer tokens, API key and personal token prefixes, long base64 strings, and banned identifiers.</li>
+</ul>
+<h3>3. Mandatory Access-Before-DNS Rollout Order</h3>
+<ul>
+<li>Step 1: Create the Zero Trust reusable Allow policy (admin identity only, zero bypass rules) and Self-Hosted Application first.</li>
+<li>Step 2: Only then wire the Tunnel ingress rule and proxied DNS CNAME.</li>
+<li>Step 3: Assert unauthenticated curl -I returns HTTP 302/403 on both / and /api/*; revert DNS and ingress immediately if 200 is ever observed.</li>
+</ul>
+<p>Data date: 2026-11-29. Source material: PlAIground Lab engineering & operations logs, de-identified and structured.</p>
+<p>© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+    </div>
+  </article>
+  <aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">Calculate local RTX 5090 vs. Cloud GPU break-even</p>
+  <p class="housead-body">Model 36-month TCO across real AI workloads and find your exact crossover month.</p>
+  <a class="housead-link" href="https://computequote.plaigroundlab.com/calculator/?utm_source=blog&utm_medium=housead&utm_campaign=computequote">Try ComputeQuote →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>

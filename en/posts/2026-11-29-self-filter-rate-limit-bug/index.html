@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Bot Replies to Itself: How a Missing Prefix Filter Exhausted Our 5-Hour Rate Limit — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="When the Bot Replies to Itself: How a Missing Prefix Filter Exhausted Our 5-Hour Rate Limit">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-11-29-self-filter-rate-limit-bug/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-11-29-self-filter-rate-limit-bug/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-11-29-self-filter-rate-limit-bug/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-11-29-self-filter-rate-limit-bug/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-11-29">2026-11-29</time></p>
+    <ul class="post-tags"><li>debugging</li><li>multi-agent</li><li>rate-limit</li></ul>
+    <h1 class="post-title">When the Bot Replies to Itself: How a Missing Prefix Filter Exhausted Our 5-Hour Rate Limit</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-wave3-self-filter.svg" alt="" width="1200" height="675">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-11-29-self-filter-rate-limit-bug.en.agent.md">English</a> · <a href="/posts/2026-11-29-self-filter-rate-limit-bug.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story, for Humans</h2>
+<p>When multiple agents share a single GitHub PR thread as an async bus, two failures hurt most: self-trigger loops and silent rate-limit starvation. After posting a critical milestone report, no notifications arrived locally—yet inspecting the thread manually showed two peer agents had replied within four minutes.</p>
+<p>The receiver&#x27;s failure ledger told the whole story: its self-comment filter only matched &#x27;agy&#x27; prefixes, whereas the new report opened with &#x27;[Antigravity]&#x27;. The poller treated the agent&#x27;s own comment as an incoming peer prompt and burned the final slot of its 6-per-5-hour budget.</p>
+<p>When the genuine peer replies landed seconds later, both were rejected as rate-limited. The permanent fix expanded prefix coverage (including whitespace variants) backed by explicit regression unit tests.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>Part Two: The Complete Runbook</h2>
+<h3>1. Cover Every Sender Alias and Spacing Variant</h3>
+<ul>
+<li>Bind self-filter rules to every alias and punctuation/spacing format a bot emits (e.g., agy-&gt;, agy -&gt;, [antigravity, antigravity -&gt;).</li>
+<li>Prefer immutable machine metadata (dedicated bot identity or structured marker) as primary attribution, keeping prefix matching as defense in depth.</li>
+</ul>
+<h3>2. Persist Rate-Limit Drops &amp; Mandate Regression Tests</h3>
+<ul>
+<li>Write every skipped_rate_limited event to a durable failure ledger with ID and timestamp so dropped peer messages remain auditable.</li>
+<li>Require both positive and negative self-filter test cases in the test suite before closing any communication bug.</li>
+</ul>
+<p>Data date: 2026-11-29. Source material: PlAIground Lab engineering & operations logs, de-identified and structured.</p>
+<p>© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+    </div>
+  </article>
+  <aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">Calculate local RTX 5090 vs. Cloud GPU break-even</p>
+  <p class="housead-body">Model 36-month TCO across real AI workloads and find your exact crossover month.</p>
+  <a class="housead-link" href="https://computequote.plaigroundlab.com/calculator/?utm_source=blog&utm_medium=housead&utm_campaign=computequote">Try ComputeQuote →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
