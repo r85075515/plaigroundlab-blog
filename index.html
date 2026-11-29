@@ -50,48 +50,12 @@
     <h2 class="section-title">最新文章</h2>
 
     <article class="postcard">
-      <a class="postcard-cover" href="/posts/2026-11-29-gcp-zero-cost-circuit-breaker/"><img src="/assets/covers/cover-wave3-circuit-breaker.svg" alt="" width="1200" height="675" loading="lazy"></a>
+      <a class="postcard-cover" href="/posts/2026-11-29-settings-readback/"><img src="/assets/covers/cover-d24.webp" alt="" width="2048" height="1152" loading="lazy"></a>
       <p class="post-meta"><time datetime="2026-11-29">2026-11-29</time></p>
-      <h3 class="postcard-title"><a href="/posts/2026-11-29-gcp-zero-cost-circuit-breaker/">用 $0 Pub/Sub 幫 Gemini API 裝硬上限斷路器：EXCLUDE_ALL_CREDITS 與本機心跳鎖</a></h3>
+      <h3 class="postcard-title"><a href="/posts/2026-11-29-settings-readback/">顯示已儲存不等於真的存了：設定值要以後端讀回為準</a></h3>
       <div class="rule" aria-hidden="true"></div>
-      <p class="postcard-excerpt">Cloud Billing Budget 預設會先把促銷 Credit 扣掉再算帳，等到發告警時往往已經穿破贈金開始扣真錢；加上我們實測發現多台機器可能共用同一個 Billing Account。這篇寫死用 $0 Pub/Sub、EXCLUDE_ALL_CREDITS、本機 15 分鐘心跳鎖與 gcloud services disable --force 做出真正停得下來的硬斷路器。</p>
-      <a class="postcard-more" href="/posts/2026-11-29-gcp-zero-cost-circuit-breaker/">閱讀全文 →</a>
-    </article>
-
-    <article class="postcard">
-      <a class="postcard-cover" href="/posts/2026-11-29-zero-token-fleet-ops-dashboard/"><img src="/assets/covers/cover-wave3-fleet-ops.svg" alt="" width="1200" height="675" loading="lazy"></a>
-      <p class="post-meta"><time datetime="2026-11-29">2026-11-29</time></p>
-      <h3 class="postcard-title"><a href="/posts/2026-11-29-zero-token-fleet-ops-dashboard/">0-Token 監工戰情室：用靜態快照、嚴格脫敏與 Cloudflare Access 取代燒幣輪詢</a></h3>
-      <div class="rule" aria-hidden="true"></div>
-      <p class="postcard-excerpt">每分鐘自動打 LLM 或爬網頁刷新儀表板，是讓免費額度在半夜歸零的最快方法。這篇公開我們如何用純 stdlib 寫出手機監工戰情室：零 setInterval、只讀本機快照、四層正規脫敏與先 Access 後 DNS 的鐵律。</p>
-      <a class="postcard-more" href="/posts/2026-11-29-zero-token-fleet-ops-dashboard/">閱讀全文 →</a>
-    </article>
-
-    <article class="postcard">
-      <a class="postcard-cover" href="/posts/2026-11-29-self-filter-rate-limit-bug/"><img src="/assets/covers/cover-wave3-self-filter.svg" alt="" width="1200" height="675" loading="lazy"></a>
-      <p class="post-meta"><time datetime="2026-11-29">2026-11-29</time></p>
-      <h3 class="postcard-title"><a href="/posts/2026-11-29-self-filter-rate-limit-bug/">當機器人回了自己的文：自我過濾缺口如何吃光 5 小時限流配額</a></h3>
-      <div class="rule" aria-hidden="true"></div>
-      <p class="postcard-excerpt">明明夥伴在 4 分鐘內就回訊了，本機卻顯示「都沒人回」？查 log 才發現我們發出的留言開頭用了新別名，沒有命中接收器的自我過濾表，結果自己把自己剩下的 5 小時限流配額吃掉，把真正的合作夥伴訊息擋在門外。</p>
-      <a class="postcard-more" href="/posts/2026-11-29-self-filter-rate-limit-bug/">閱讀全文 →</a>
-    </article>
-
-    <article class="postcard">
-      <a class="postcard-cover" href="/posts/2026-11-29-rtx-5090-vs-cloud-tco/"><img src="/assets/covers/cover-wave3-rtx5090-tco.svg" alt="" width="1200" height="675" loading="lazy"></a>
-      <p class="post-meta"><time datetime="2026-11-29">2026-11-29</time></p>
-      <h3 class="postcard-title"><a href="/posts/2026-11-29-rtx-5090-vs-cloud-tco/">買 RTX 5090 自組還是租雲端 GPU？36 個月 TCO 與負載黃金交叉模型</a></h3>
-      <div class="rule" aria-hidden="true"></div>
-      <p class="postcard-excerpt">顯卡價格浮動、電費各地不同，每週跑 10 小時與 24/7 常駐推論的結論完全相反。這篇拆解我們放進 ComputeQuote 的 36 個月計算公式：把整機零件、滿載電費與三年殘值算進去，找到買斷與租用的黃金交叉月份。</p>
-      <a class="postcard-more" href="/posts/2026-11-29-rtx-5090-vs-cloud-tco/">閱讀全文 →</a>
-    </article>
-
-    <article class="postcard">
-      <a class="postcard-cover" href="/posts/2026-11-29-colab-cli-t4-vs-cpu-bench/"><img src="/assets/covers/cover-wave3-colab-cli.svg" alt="" width="1200" height="675" loading="lazy"></a>
-      <p class="post-meta"><time datetime="2026-11-29">2026-11-29</time></p>
-      <h3 class="postcard-title"><a href="/posts/2026-11-29-colab-cli-t4-vs-cpu-bench/">從脆弱截圖到 CLI 直讀：Colab T4 實測加速 110 倍與保證關機護欄</a></h3>
-      <div class="rule" aria-hidden="true"></div>
-      <p class="postcard-excerpt">網頁版資源面板只要一改版就讓自動化斷讀好幾天，還會漏看忘記關閉的連線。這篇紀錄我們改用 CLI 直讀剩餘額度、用 finally 鎖死必關機、以及實測 T4 在音訊 STFT 上跑出 110 倍加速的完整流程。</p>
-      <a class="postcard-more" href="/posts/2026-11-29-colab-cli-t4-vs-cpu-bench/">閱讀全文 →</a>
+      <p class="postcard-excerpt">設定頁上改好了、畫面也顯示新值，後端稽核一讀，參數卻還是預設值：畫面證明的是前端正在顯示什麼，從來不證明後端存了什麼。這篇講設定讀回紀律——寫入、讀回、重載三段驗證缺一不可、是否存好只以後端實際讀回的值判定、畫面與成功訊息都只是線索，以及六種判定代碼的優先序。</p>
+      <a class="postcard-more" href="/posts/2026-11-29-settings-readback/">閱讀全文 →</a>
     </article>
 
     <article class="postcard">
