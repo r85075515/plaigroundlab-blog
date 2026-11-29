@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Fragile UI Scraping to Direct CLI Telemetry: 110x Colab T4 Audio Speedup and Guaranteed Stop Guards — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="From Fragile UI Scraping to Direct CLI Telemetry: 110x Colab T4 Audio Speedup and Guaranteed Stop Guards">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-11-29-colab-cli-t4-vs-cpu-bench/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-11-29-colab-cli-t4-vs-cpu-bench/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-11-29-colab-cli-t4-vs-cpu-bench/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-11-29-colab-cli-t4-vs-cpu-bench/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-11-29">2026-11-29</time></p>
+    <ul class="post-tags"><li>gpu-compute</li><li>colab</li><li>automation</li></ul>
+    <h1 class="post-title">From Fragile UI Scraping to Direct CLI Telemetry: 110x Colab T4 Audio Speedup and Guaranteed Stop Guards</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-wave3-colab-cli.svg" alt="" width="1200" height="675">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-11-29-colab-cli-t4-vs-cpu-bench.en.agent.md">English</a> · <a href="/posts/2026-11-29-colab-cli-t4-vs-cpu-bench.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story, for Humans</h2>
+<p>Scraping web resource panels via injected browser JavaScript breaks whenever UI copy or DOM structure shifts, leaving blind telemetry gaps that force manual reconciliation.</p>
+<p>Switching to direct CLI telemetry (`usage`) returns balance units, burn rate, and active assignments cleanly in under a second—making forgotten runtime detection deterministic (`active_assignments &gt; 0`).</p>
+<p>Wrapping execution in a strict `try ... finally: colab stop` harness allowed us to run a verified Tesla T4 GPU benchmark—measuring 42.7 FP16 TFLOPS and a 110.56x speedup on batched 24kHz audio STFT over CPU—and leave zero dangling sessions afterward.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>Part Two: The Complete Runbook</h2>
+<h3>1. Prefer Direct CLI Telemetry Over DOM Scraping</h3>
+<ul>
+<li>Query structured CLI commands for live balance, burn rate, and active assignment counts, labeling fallback baselines explicitly when offline.</li>
+<li>Raise an immediate precaution alert whenever active_assignments &gt; 0 outside an expected job window.</li>
+</ul>
+<h3>2. Four-Gate Cloud GPU Runner Discipline</h3>
+<ul>
+<li>Pre-flight: enforce workload content guardrails and an explicit allowed-GPU whitelist before spawning any remote VM.</li>
+<li>Teardown: enforce a hard execution wall-clock timeout and place session stop inside a Python finally block, followed by a post-run assertion that active_assignments == 0.</li>
+</ul>
+<p>Data date: 2026-11-29. Source material: PlAIground Lab engineering & operations logs, de-identified and structured.</p>
+<p>© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+    </div>
+  </article>
+  <aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">Calculate local RTX 5090 vs. Cloud GPU break-even</p>
+  <p class="housead-body">Model 36-month TCO across real AI workloads and find your exact crossover month.</p>
+  <a class="housead-link" href="https://computequote.plaigroundlab.com/calculator/?utm_source=blog&utm_medium=housead&utm_campaign=computequote">Try ComputeQuote →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>

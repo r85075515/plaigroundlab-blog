@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="100%" stop-color="#111c33"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="980" cy="140" r="220" fill="#22d3ee" opacity="0.12"/>
+  <circle cx="220" cy="540" r="180" fill="#22d3ee" opacity="0.08"/>
+  <rect x="72" y="72" width="1056" height="531" rx="28" fill="none" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="120" y="165" fill="#22d3ee" font-family="-apple-system,Segoe UI,sans-serif" font-size="24" font-weight="700" letter-spacing="2">PLAIGROUND LAB · AI GEEK BLOG</text>
+  <text x="120" y="218" fill="#94a3b8" font-family="-apple-system,Segoe UI,sans-serif" font-size="20">2026-11-29 · ARCHITECTURE · COST-CONTROL · GCP</text>
+  <text x="120" y="340" fill="#f8fafc" font-family="-apple-system,Segoe UI,sans-serif" font-size="38" font-weight="800">A $0 Circuit Breaker for LLM API Spend: Gross Billing Budg...</text>
+  <rect x="120" y="405" width="160" height="6" rx="3" fill="#22d3ee"/>
+  <text x="120" y="485" fill="#cbd5e1" font-family="-apple-system,Segoe UI,sans-serif" font-size="24">Dual Human Story + Agent Runbook Architecture</text>
+  <text x="120" y="545" fill="#64748b" font-family="-apple-system,Segoe UI,sans-serif" font-size="20">blog.plaigroundlab.com</text>
+</svg>

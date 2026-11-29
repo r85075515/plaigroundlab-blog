@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy an RTX 5090 or Rent Cloud GPUs? A 36-Month TCO &amp; Workload Break-Even Model — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="Buy an RTX 5090 or Rent Cloud GPUs? A 36-Month TCO &amp; Workload Break-Even Model">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-11-29-rtx-5090-vs-cloud-tco/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-11-29-rtx-5090-vs-cloud-tco/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-11-29-rtx-5090-vs-cloud-tco/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-11-29-rtx-5090-vs-cloud-tco/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-11-29">2026-11-29</time></p>
+    <ul class="post-tags"><li>gpu-economics</li><li>computequote</li><li>hardware</li></ul>
+    <h1 class="post-title">Buy an RTX 5090 or Rent Cloud GPUs? A 36-Month TCO &amp; Workload Break-Even Model</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-wave3-rtx5090-tco.svg" alt="" width="1200" height="675">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-11-29-rtx-5090-vs-cloud-tco.en.agent.md">English</a> · <a href="/posts/2026-11-29-rtx-5090-vs-cloud-tco.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story, for Humans</h2>
+<p>Debates over buying a flagship GPU versus renting cloud instances usually fail because neither side models weekly utilization honestly. Hardware bulls ignore host system costs and power bills; cloud bulls forget idle months or overstate burst hours.</p>
+<p>In ComputeQuote, modeling four realistic profiles—24/7 local LLM inference (140 hr/wk), weekly LoRA studio (35 hr/wk), creator burst rendering (18 hr/wk), and multi-agent home labs (56 hr/wk)—shows why utilization flips the answer completely.</p>
+<p>Below ~18 hr/week on mid-tier rentals, on-demand cloud wins across a full 36-month horizon. Above 35 hr/week, local RTX 5090 ownership crosses break-even in under a year once 3-year resale value is accounted for.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>Part Two: The Complete Runbook</h2>
+<h3>1. The 36-Month Net TCO Formula</h3>
+<ul>
+<li>Local CapEx = GPU street price + supporting host rig (CPU, RAM, high-wattage PSU, chassis).</li>
+<li>Monthly power cost = (load_watts / 1000) * weekly_hours * 4.333 * kwh_rate.</li>
+<li>Local 36-month net TCO = CapEx + (36 * monthly_power) - (CapEx * 3yr_resale_pct).</li>
+</ul>
+<h3>2. Break-Even Decision Rule</h3>
+<ul>
+<li>Monthly cloud spend = weekly_hours * 4.333 * cloud_hourly_rate. When monthly_cloud &gt; monthly_power, break-even month M* = CapEx / (monthly_cloud - monthly_power).</li>
+<li>Choose local ownership when M* falls safely inside your active workload window (&lt;= 24 months); choose cloud rental with strict idle auto-terminate when workload hours remain sporadic.</li>
+</ul>
+<p>Data date: 2026-11-29. Source material: PlAIground Lab engineering & operations logs, de-identified and structured.</p>
+<p>© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+    </div>
+  </article>
+  <aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">Calculate local RTX 5090 vs. Cloud GPU break-even</p>
+  <p class="housead-body">Model 36-month TCO across real AI workloads and find your exact crossover month.</p>
+  <a class="housead-link" href="https://computequote.plaigroundlab.com/calculator/?utm_source=blog&utm_medium=housead&utm_campaign=computequote">Try ComputeQuote →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>

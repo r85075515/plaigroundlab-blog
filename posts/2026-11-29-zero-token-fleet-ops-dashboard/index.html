@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0-Token 監工戰情室：用靜態快照、嚴格脫敏與 Cloudflare Access 取代燒幣輪詢 — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="0-Token 監工戰情室：用靜態快照、嚴格脫敏與 Cloudflare Access 取代燒幣輪詢">
+<link rel="canonical" href="https://blog.plaigroundlab.com/posts/2026-11-29-zero-token-fleet-ops-dashboard/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-11-29-zero-token-fleet-ops-dashboard/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-11-29-zero-token-fleet-ops-dashboard/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/">文章</a>
+      <a href="https://plaigroundlab.com">入口首頁</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="#" aria-pressed="true" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="/en/posts/2026-11-29-zero-token-fleet-ops-dashboard/" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-11-29">2026-11-29</time></p>
+    <ul class="post-tags"><li>zero-token</li><li>security</li><li>cloudflare-access</li></ul>
+    <h1 class="post-title">0-Token 監工戰情室：用靜態快照、嚴格脫敏與 Cloudflare Access 取代燒幣輪詢</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-wave3-fleet-ops.svg" alt="" width="1200" height="675">
+    <div class="agent-note">給你的 AI：本篇另備乾淨 Markdown 的 agent 版，讀了就能照著做——<a href="/posts/2026-11-29-zero-token-fleet-ops-dashboard.agent.md">中文版</a>・<a href="/posts/2026-11-29-zero-token-fleet-ops-dashboard.en.agent.md">English</a></div>
+    <div class="post-body">
+
+<h2>前段：寫給人看的故事</h2>
+<p>早期建系統儀表板時最常犯的錯，是在前端寫一段 setInterval 每十秒抓一次 API，甚至讓後端定時叫模型寫摘要。結果人類根本沒在看螢幕，AI 額度卻被空轉燒光。</p>
+<p>第二個風險則是安全邊界：開發機本機服務一旦為了方便手機查看直接透過 Tunnel 暴露到公網網域，等於把本機路徑、帳號名稱與未過濾的執行紀錄暴露給全網掃描器。</p>
+<p>定版後的監工戰情室嚴格遵守兩條鐵律：頁面完全沒有自動背景輪詢，且任何公開或內網 API 回應在序列化前都經過 PEM 區塊、Email、Token 與特定關鍵字遮罩；對外子網域必須先完成 Zero Trust Access 驗證綁定並實測未登入回傳 302，最後才接上 DNS 與 Tunnel。</p>
+<p>PlAIground Lab 的其他產品：<a href="https://plaigroundlab.com">入口首頁</a>｜<a href="https://ideal-type.plaigroundlab.com">理想型</a>｜<a href="https://computequote.plaigroundlab.com/">ComputeQuote</a>｜<a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></p>
+<hr />
+<h2>以下為完整 runbook</h2>
+<h3>1. 嚴格 0-Token 與零背景輪詢規則</h3>
+<ul>
+<li>前端靜態頁面禁止使用 setInterval 自動重拉 API，所有更新只在頁面載入時執行一次或由操作者手動點擊按鈕觸發。</li>
+<li>後端只讀取既有排程產出的本地 JSON 快照與零成本 CLI 狀態（launchctl list、磁碟與硬體負載），禁止在 HTTP handler 內呼叫任何 LLM。</li>
+</ul>
+<h3>2. API 回應白名單與四層脫敏</h3>
+<ul>
+<li>對任何自由文字來源（如 PR 紀錄快照）先整則丟棄包含 [SECRET] 或 -----BEGIN PUBLIC KEY----- 的段落。</li>
+<li>所有輸出 JSON 統一經過遞迴清洗器，遮罩 PEM 區塊、Email、Bearer/Authorization、常見 API 金鑰與個人存取權杖前綴、長 Base64 字串與個資關鍵字。</li>
+</ul>
+<h3>3. 先上鎖後開路的 Cloudflare Access 部署順序</h3>
+<ul>
+<li>步驟 1：先建立 Reusable Access Policy（僅允許指定管理員信箱，禁設 Bypass）與 Self-Hosted Access Application。</li>
+<li>步驟 2：才編輯 Tunnel ingress 與建立 Proxied CNAME。</li>
+<li>步驟 3：未攜帶憑證執行 curl -I，目標網址與 API 路徑皆必須回傳 302 導向登入頁（若回傳 200 立即回滾 DNS 與 ingress）。</li>
+</ul>
+<p>資料日期：2026-11-29。素材來源：PlAIground Lab 實際建置與除錯紀錄，已去識別化整理。</p>
+<p>© PlAIground Lab. 本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+    </div>
+  </article>
+  <aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">算出你的 GPU 買斷或租雲端真實回本月</p>
+  <p class="housead-body">用 ComputeQuote RTX 5090 ROI 計算矩陣，輸入每週時數與電價，3 秒比較 36 個月 TCO。</p>
+  <a class="housead-link" href="https://computequote.plaigroundlab.com/calculator/?utm_source=blog&utm_medium=housead&utm_campaign=computequote">試試 ComputeQuote →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">入口首頁</a></li><li><a href="https://ideal-type.plaigroundlab.com">理想型</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. 本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
