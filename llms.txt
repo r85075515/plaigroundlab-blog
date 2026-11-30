@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [轉圈圈不等於還在跑：進度指示不是證據，先查程序紀錄（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-11-30-progress-indicator-log/)
+- [Spinning Does Not Mean It Is Still Running: A Progress Indicator Is Not Evidence — Check the Process Log First (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-11-30-progress-indicator-log/)
+- [Agent edition, 中文：2026-11-30-progress-indicator-log](https://blog.plaigroundlab.com/posts/2026-11-30-progress-indicator-log.agent.md)
+- [Agent edition, English: 2026-11-30-progress-indicator-log](https://blog.plaigroundlab.com/posts/2026-11-30-progress-indicator-log.en.agent.md)
 - [顯示已儲存不等於真的存了：設定值要以後端讀回為準（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-11-29-settings-readback/)
 - [Shown as Saved Is Not Saved: Judge Settings by the Backend Readback (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-11-29-settings-readback/)
 - [Agent edition, 中文：2026-11-29-settings-readback](https://blog.plaigroundlab.com/posts/2026-11-29-settings-readback.agent.md)
