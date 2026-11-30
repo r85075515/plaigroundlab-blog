@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轉圈圈不等於還在跑：進度指示不是證據，先查程序紀錄 — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="轉圈圈不等於還在跑：進度指示不是證據，先查程序紀錄">
+<link rel="canonical" href="https://blog.plaigroundlab.com/posts/2026-11-30-progress-indicator-log/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-11-30-progress-indicator-log/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-11-30-progress-indicator-log/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/">文章</a>
+      <a href="https://plaigroundlab.com">入口首頁</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="#" aria-pressed="true" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="/en/posts/2026-11-30-progress-indicator-log/" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-11-30">2026-11-30</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">轉圈圈不等於還在跑：進度指示不是證據，先查程序紀錄</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d25.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">給你的 AI：本篇另備乾淨 Markdown 的 agent 版，讀了就能照著做——<a href="/posts/2026-11-30-progress-indicator-log.agent.md">中文版</a>・<a href="/posts/2026-11-30-progress-indicator-log.en.agent.md">English</a></div>
+    <div class="post-body">
+
+<h2>前段：寫給人看的故事</h2>
+<p>一個登入程序在介面上顯示掃描中，轉圈圈的進度指示一直轉，看起來還在努力工作。所有人就照著「還在跑」的前提等下去。後來去查程序自己的紀錄檔，才發現紀錄裡早在約五十分鐘前就寫下了失敗，程序那時就已經結束了——介面上的轉圈圈，只是前端還在等一個永遠不會回來的回應。畫面沒有說謊，它只是從來沒有被設計來證明程序還活著。</p>
+<p>問題不在看的人不仔細，而在證據拿錯了地方。進度指示證明的是「前端還在等待」，不證明「背景程序還在運行」。把轉圈圈當程序生死的證據，等於看到門口的等候燈還亮著，就斷定裡面的人還在辦公。真正的證據只有一個地方有：程序自己的紀錄檔——它最後寫了什麼、是什麼時候寫的。</p>
+<p>從那之後，進度申報的紀律定版：<strong>任何背景程序是否還在運行，一律以其紀錄檔的最後事件與時間戳判定；介面上的進度指示、載入動畫與等待狀態都只是線索，不算證據。紀錄寫著失敗或完成，就照紀錄判定，不管畫面還在轉什麼；還沒查紀錄之前，不準申報還在跑。</strong></p>
+<p>這篇的定版處置分三段。判定：<strong>紀錄檔的最後事件寫什麼，程序就是什麼狀態；畫面狀態永遠不能推翻紀錄。</strong>程序：<strong>申報進度前先讀紀錄檔，確認最後事件的內容與距今時間，再對照預期寫入間隔判定是運行中還是停滯。</strong>誠實：<strong>紀錄還沒查、或查不到時，不準宣稱還在運行，只能申報未查紀錄或無法判定。</strong></p>
+<p>後段把整套判定寫死：六種判定代碼與優先序、證據規則、停滯門檻的算法，以及各種落差的唯一處置。任何人（或任何 AI）拿到一個程序進度情境，都能給出唯一判定，不靠感覺。</p>
+<p>PlAIground Lab 的其他產品：<a href="https://plaigroundlab.com">入口首頁</a>｜<a href="https://ideal-type.plaigroundlab.com">理想型</a>｜<a href="https://computequote.plaigroundlab.com/">ComputeQuote</a>｜<a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></p>
+<hr />
+<h2>以下為完整 runbook</h2>
+<h3>1. 證據規則：紀錄檔優先</h3>
+<ul>
+<li>紀錄檔是唯一證據：程序是否還活著、是否失敗、是否完成，只認其紀錄檔的最後事件與該事件的時間戳。</li>
+<li>進度指示不是證據：介面上的轉圈圈、載入動畫、掃描中字樣與等待狀態，只證明前端還在等，不證明背景程序還在運行，一律不算生死證據。</li>
+<li>先查紀錄再申報：任何進度申報之前，必須先完成一次紀錄檔讀取；未讀紀錄就申報還在跑，視同未驗證申報。</li>
+</ul>
+<h3>2. 停滯門檻</h3>
+<ul>
+<li>預期寫入間隔：每個背景程序應有一個預期寫入間隔，也就是它正常運行時最久多久會在紀錄檔寫下一筆新事件。</li>
+<li>門檻算法：情境有給預期寫入間隔時，停滯門檻為該間隔的三倍；情境未給間隔時，停滯門檻為三十分鐘。</li>
+<li>停滯成立：紀錄可讀、沒有失敗或完成等終局事件，且最後事件距今時間超過停滯門檻，即為停滯——程序沒有明說死，但已經太久沒有任何動靜，不準再申報還在正常運行。</li>
+</ul>
+<h3>3. 判定代碼與優先序</h3>
+<p>對每個程序進度情境依序檢查，取第一個成立的代碼：</p>
+<ol>
+<li>F 失敗結束：紀錄檔明文寫下失敗、錯誤結束或異常終止 → F，程序已結束且失敗，不管畫面是否還在轉，照失敗處置並留紀錄內容。</li>
+<li>C 完成結束：紀錄檔明文寫下成功完成 → C，程序已結束且完成，不管畫面顯示什麼，照完成銷帳。</li>
+<li>U 無法判定：已嘗試讀取紀錄檔，但因權限、檔案遺失、損毀或路徑失效而讀不到 → U，不準宣稱還在運行，先修復紀錄讀取再判定。</li>
+<li>S 停滯：紀錄可讀、無終局事件，且最後事件距今超過停滯門檻 → S，視同停滯，停止等待、著手排障或重啟，不準申報正常運行中。</li>
+<li>W 未查紀錄：只有介面進度指示可看，紀錄檔尚未讀取 → W，尚未驗證，不準宣稱還在運行，先查紀錄再判定。</li>
+<li>R 運行中：紀錄可讀、無終局事件，且最後事件距今未超過停滯門檻 → R，程序仍在運行，可繼續等待並在下一個間隔後再查。</li>
+</ol>
+<h3>4. 落差處置</h3>
+<ul>
+<li>畫面在轉、紀錄寫失敗：照 F 處理。畫面還在轉不能推翻紀錄裡的失敗；處置是停止等待並處理失敗，不是繼續等畫面自己停。</li>
+<li>畫面在轉、紀錄靜默逾門檻：照 S 處理。靜默逾門檻就是停滯，不準用「可能還在跑」含糊帶過；要嘛拿出更新的紀錄事件，要嘛照停滯排障。</li>
+<li>讀不到就停：照 U 處理。紀錄讀不到時，任何「應該還在跑」的推測都不算數；先修讀取，再談判定。</li>
+</ul>
+<h3>5. 誠實邊界</h3>
+<ul>
+<li>未查不宣稱：紀錄還沒查，狀態只能寫未查紀錄（W），不準寫運行中、處理中或即將完成。</li>
+<li>無法判定要明講：照 U 的情境要把讀不到的原因寫出來，不準用進度指示代替，也不用等待狀態含糊帶過。</li>
+<li>判定範圍只到程序生死：本篇判定的是程序是否還在運行、失敗、完成或停滯，不自動證明它產出的結果正確；結果驗證是另一層，不在本篇範圍。</li>
+<li>最後事件要留紀錄：每次判定都要記下紀錄檔最後事件的內容與時間戳，落差本身就是排障證據，不準只寫「程序有問題」。</li>
+</ul>
+<h3>6. 常見錯誤清單</h3>
+<ul>
+<li>拿轉圈圈當證據：介面還在轉就申報還在跑；轉圈圈是前端等待狀態，程序可能早已失敗結束。</li>
+<li>只看畫面不查紀錄：等了幾十分鐘才第一次打開紀錄檔；紀錄在第一分鐘就寫了失敗，等待全是浪費。</li>
+<li>靜默當運行：紀錄很久沒新事件，還宣稱正常運行中；超過停滯門檻的靜默就是停滯，要照 S 處置。</li>
+<li>讀不到就用猜的：紀錄檔讀不到，改用「畫面有在轉」推定還在跑；讀不到就是 U，沒有替代證據。</li>
+<li>終局不認帳：紀錄已寫完成或失敗，畫面還沒更新就繼續照舊申報；判定以紀錄為準，畫面落後不影響判定。</li>
+</ul>
+<p>資料日期：2026-11-30。素材來源：PlAIground Lab 自家程序進度實查紀錄（登入程序在介面仍顯示掃描中，程序紀錄顯示約五十分鐘前已失敗結束，定版為進度一律先查程序紀錄、進度指示不算證據，2026-11-20），去識別化整理。</p>
+<p>© PlAIground Lab。本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">你的理想型，長什麼樣子？</p>
+  <p class="housead-body">兩張臉選一張，一輪一輪選出你的偏好，最後生成你的理想型。</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">去玩理想型 →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">入口首頁</a></li><li><a href="https://ideal-type.plaigroundlab.com">理想型</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. 本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
