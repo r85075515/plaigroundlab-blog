@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [搜尋不到不等於不存在：存在性判定以第一方實查為準（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-01-existence-first-party-check/)
+- [Not Found in Search Does Not Mean It Does Not Exist: Existence Is Judged by a First-Party, In-Place Check (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-01-existence-first-party-check/)
+- [Agent edition, 中文：2026-12-01-existence-first-party-check](https://blog.plaigroundlab.com/posts/2026-12-01-existence-first-party-check.agent.md)
+- [Agent edition, English: 2026-12-01-existence-first-party-check](https://blog.plaigroundlab.com/posts/2026-12-01-existence-first-party-check.en.agent.md)
 - [轉圈圈不等於還在跑：進度指示不是證據，先查程序紀錄（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-11-30-progress-indicator-log/)
 - [Spinning Does Not Mean It Is Still Running: A Progress Indicator Is Not Evidence — Check the Process Log First (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-11-30-progress-indicator-log/)
 - [Agent edition, 中文：2026-11-30-progress-indicator-log](https://blog.plaigroundlab.com/posts/2026-11-30-progress-indicator-log.agent.md)
