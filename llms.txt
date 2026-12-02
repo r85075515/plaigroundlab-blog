@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [抽樣通過不等於整片通過：審查要看完整成品（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-02-whole-product-review/)
+- [A Sample Passing Is Not the Whole Passing: Review Must See the Complete Product (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-02-whole-product-review/)
+- [Agent edition, 中文：2026-12-02-whole-product-review](https://blog.plaigroundlab.com/posts/2026-12-02-whole-product-review.agent.md)
+- [Agent edition, English: 2026-12-02-whole-product-review](https://blog.plaigroundlab.com/posts/2026-12-02-whole-product-review.en.agent.md)
 - [搜尋不到不等於不存在：存在性判定以第一方實查為準（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-01-existence-first-party-check/)
 - [Not Found in Search Does Not Mean It Does Not Exist: Existence Is Judged by a First-Party, In-Place Check (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-01-existence-first-party-check/)
 - [Agent edition, 中文：2026-12-01-existence-first-party-check](https://blog.plaigroundlab.com/posts/2026-12-01-existence-first-party-check.agent.md)
