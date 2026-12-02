@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>抽樣通過不等於整片通過：審查要看完整成品 — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="抽樣通過不等於整片通過：審查要看完整成品">
+<link rel="canonical" href="https://blog.plaigroundlab.com/posts/2026-12-02-whole-product-review/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-02-whole-product-review/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-02-whole-product-review/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/">文章</a>
+      <a href="https://plaigroundlab.com">入口首頁</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="#" aria-pressed="true" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="/en/posts/2026-12-02-whole-product-review/" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-02">2026-12-02</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">抽樣通過不等於整片通過：審查要看完整成品</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d27.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">給你的 AI：本篇另備乾淨 Markdown 的 agent 版，讀了就能照著做——<a href="/posts/2026-12-02-whole-product-review.agent.md">中文版</a>・<a href="/posts/2026-12-02-whole-product-review.en.agent.md">English</a></div>
+    <div class="post-body">
+
+<h2>前段：寫給人看的故事</h2>
+<p>有一次，一支特輯成品先走了分段抽樣審查：抽到的片段逐段看過，畫面、聲音、節奏都沒有問題，審查結論寫的是通過。成品交付之後，真正從頭到尾完整看完一次，問題才現形：段落之間的銜接不順、有一段素材重複出現、整體節奏在中段垮下來——這些缺陷沒有一個住在任何單一片段裡面，它們只存在於片段與片段之間、只存在於完整序列裡。抽樣沒有做錯，它只是從來沒有被設計來證明整片沒有問題。</p>
+<p>問題不在抽樣不仔細，而在結論的範圍寫錯了。抽樣看過的是被抽到的那幾段，它的證據只覆蓋那幾段；把抽樣通過寫成整片通過，等於拿局部的證據去擔保沒有看過的部分。而一支成品裡最容易出事的地方，恰恰是抽樣最容易跳過的地方：銜接點、重複段、順序與整體節奏——這些都要把整片照順序完整看完一次，才看得見。</p>
+<p>從那之後，成品審查的紀律定版：<strong>抽樣審查的結論只對被抽到的片段成立，永遠不準寫成整片結論；凡要宣稱整片通過，審查者必須親自照順序完整看過成品一次，從第一段看到最後一段、銜接點一個不跳。沒有完整看完，就只能照實申報審查範圍，不準用抽樣結果補上整片的結論。</strong></p>
+<p>這篇的定版處置分三段。範圍：<strong>每一份審查結論都要寫明它覆蓋的範圍——是整片看完，還是只抽查了哪幾段；範圍沒寫明的結論不算數。</strong>缺陷分型：<strong>缺陷分片段內與整片型兩種——片段內的缺陷在任何一次檢查中看到都成立，整片型的缺陷只有完整看完才有資格判定有或沒有。</strong>誠實：<strong>檔案損壞、中段播不下去而無法完整看完時，只能申報無法判定，不準用已看過部分的通過代替整片的結論。</strong></p>
+<p>後段把整套判定寫死：六種判定代碼與優先序、完整審查的成立條件、兩種缺陷的分型，以及各種落差的唯一處置。任何人（或任何 AI）拿到一個成品審查情境，都能給出唯一判定，不靠感覺。</p>
+<p>PlAIground Lab 的其他產品：<a href="https://plaigroundlab.com">入口首頁</a>｜<a href="https://ideal-type.plaigroundlab.com">理想型</a>｜<a href="https://computequote.plaigroundlab.com/">ComputeQuote</a>｜<a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></p>
+<hr />
+<h2>以下為完整 runbook</h2>
+<h3>1. 證據規則：結論只覆蓋看過的範圍</h3>
+<ul>
+<li>範圍即結論：審查結論只對實際看過的範圍成立。只抽查了部分片段，結論就只是那幾段通過，不成立整片通過。</li>
+<li>完整看完才談整片：整片層級的結論（通過或退件）只有在照順序完整看完一次之後才有資格下；未完整看完之前，整片層級既不準宣稱通過，也不準宣稱沒有整片型缺陷。</li>
+<li>抽樣不是整片的證據：抽樣通過是片段層級的證據，留作紀錄即可，永遠不升級為整片證據。</li>
+</ul>
+<h3>2. 缺陷分型</h3>
+<ul>
+<li>片段內缺陷：只看單一片段本身即可發現的阻斷性缺陷，例如該段畫面損壞、聲音缺失、內容錯誤。它在任何一次檢查（抽樣或完整審查）中被看到都成立。</li>
+<li>整片型缺陷：只有照順序完整看完才看得見的阻斷性缺陷，例如段落銜接不順、素材重複出現、順序錯置、整體節奏垮掉。未完整看完之前，不準判定它有、也不準判定它沒有。</li>
+</ul>
+<h3>3. 完整審查的成立條件</h3>
+<ul>
+<li>照順序看完：自第一段起照成品順序看到最後一段，全程不跳段，銜接點逐一經過，才算完整看完。</li>
+<li>缺一即未完整：漏看任何一段、跳過任何銜接點、或只看了其中一部分，都不算完整看完。</li>
+<li>受阻即未完成：審查途中因檔案損壞、無法播放或部分缺失而無法看完，視為審查未完成，不準用已看過的部分下整片結論。</li>
+</ul>
+<h3>4. 判定代碼與優先序</h3>
+<p>對每個成品審查情境依序檢查，取第一個成立的代碼：</p>
+<ol>
+<li>D 片段內缺陷：任何已檢查的片段本身帶有片段內阻斷性缺陷 → D，該成品退回修正，不論整片是否已看完。</li>
+<li>F 整片型退件：已完整看完、未發現片段內缺陷，但發現整片型阻斷性缺陷 → F，整片退件。</li>
+<li>U 無法判定：已嘗試完整審查，但因檔案損壞、無法播放或部分缺失受阻而無法看完，且已檢查部分未發現片段內缺陷 → U，不準宣稱整片通過或退件，先修復受阻原因再審。</li>
+<li>P 整片通過：已完整看完，未發現片段內缺陷，也未發現整片型缺陷 → P，整片通過。</li>
+<li>S 僅抽樣通過：只做了抽樣檢查，被抽到的片段全數通過，整片尚未完整看完、也未嘗試看完受阻 → S，結論僅及於被抽到的片段，不準寫成整片通過。</li>
+<li>W 尚未審查：成品已交付，但尚未做任何檢查（連抽樣都沒有）→ W，沒有任何結論，先排審查再判定。</li>
+</ol>
+<h3>5. 落差處置</h3>
+<ul>
+<li>抽樣通過、整片退件：照 F 或 D 處理。抽樣結論只覆蓋被抽到的片段，與整片結論不衝突；退件理由照完整審查看到的缺陷寫明，不回頭質疑抽樣。</li>
+<li>抽樣通過就宣稱整片通過：照 S 處理。把結論範圍當場改正為僅及於被抽到的片段，整片層級改列尚未判定，排完整審查。</li>
+<li>看一半播不下去：照 U 處理。播不下去不是「大概沒問題」的證據；先修復檔案或播放問題，看完再談判定。</li>
+</ul>
+<h3>6. 誠實邊界</h3>
+<ul>
+<li>範圍要寫明：每一份審查結論都要附審查範圍——完整看完，或抽查了哪幾段；沒有寫明範圍的通過不算整片通過。</li>
+<li>抽樣結論不準放大：S 的情境只能寫抽樣通過，不準寫成品通過、審查通過或同等含義的整片結論。</li>
+<li>無法判定要明講：照 U 的情境要把受阻原因寫出來，不準用已看過部分的通過含糊帶過。</li>
+<li>判定範圍只到審查結論：本篇判定的是成品審查的結論代碼，不自動證明成品內容的商業或策略判斷正確；那些是另一層決定，不在本篇範圍。</li>
+<li>審查軌跡要留紀錄：每次判定都要記下看過的範圍、發現的缺陷類型與結果，落差本身就是排障證據，不準只寫「應該沒問題」。</li>
+</ul>
+<h3>7. 常見錯誤清單</h3>
+<ul>
+<li>抽樣通過寫成整片通過：只抽查幾段就宣稱成品通過；抽樣的證據只覆蓋被抽到的片段，整片層級根本還沒判定。</li>
+<li>銜接點跳著看：完整審查時跳過段落之間的銜接點；整片型缺陷恰恰住在銜接點，跳過就等於沒有完整看完。</li>
+<li>片段沒問題就推論整片沒問題：重複、順序與節奏都是跨片段的性質，片段全數通過推論不出整片通過。</li>
+<li>播不下去用已看部分補結論：檔案中段損壞就用前段的通過申報整片通過；那是 U 無法判定，不是 P。</li>
+<li>沒審查寫待通過：連抽樣都還沒做就把狀態寫成接近通過；那是 W 尚未審查，沒有任何結論。</li>
+</ul>
+<p>資料日期：2026-12-02。素材來源：PlAIground Lab 自家特輯成品審查實查紀錄（分段抽樣審查通過、完整看完後因銜接與重複等整片型缺陷退回，定版為抽樣結論只及於被抽到的片段、整片結論須完整看完一次，2026-11-23），去識別化整理。</p>
+<p>© PlAIground Lab。本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">你的理想型，長什麼樣子？</p>
+  <p class="housead-body">兩張臉選一張，一輪一輪選出你的偏好，最後生成你的理想型。</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">去玩理想型 →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">入口首頁</a></li><li><a href="https://ideal-type.plaigroundlab.com">理想型</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. 本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
