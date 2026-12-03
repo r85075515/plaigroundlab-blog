@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>來源打架時，核心事實要一手來源定版：衝突定不了版就降級或不發 — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="來源打架時，核心事實要一手來源定版：衝突定不了版就降級或不發">
+<link rel="canonical" href="https://blog.plaigroundlab.com/posts/2026-12-03-source-conflict-primary/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-03-source-conflict-primary/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-03-source-conflict-primary/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/">文章</a>
+      <a href="https://plaigroundlab.com">入口首頁</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="#" aria-pressed="true" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="/en/posts/2026-12-03-source-conflict-primary/" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-03">2026-12-03</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">來源打架時，核心事實要一手來源定版：衝突定不了版就降級或不發</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d28.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">給你的 AI：本篇另備乾淨 Markdown 的 agent 版，讀了就能照著做——<a href="/posts/2026-12-03-source-conflict-primary.agent.md">中文版</a>・<a href="/posts/2026-12-03-source-conflict-primary.en.agent.md">English</a></div>
+    <div class="post-body">
+
+<h2>前段：寫給人看的故事</h2>
+<p>有一次，一張新聞摘要卡的核心事實出了問題：卡上寫的內容，與既有的判決紀錄互相衝突。兩個說法都看起來言之鑿鑿，一個來自轉述與聚合，一個來自先前查過的紀錄；若只比誰的語氣更肯定、誰的版本流傳更廣，根本分不出誰對。那張卡最後被剔除，沒有發出去——不是因為已經證明卡上寫錯，而是因為核心事實定不了版：衝突沒有被一手來源裁定，就不準把其中一個版本當成事實發出去。</p>
+<p>問題不在來源多，而在把聚合與轉述當成定版。聚合只是把別人的說法收集起來，轉述只是把別人的說法再說一次；它們可以提供線索，卻不能裁定衝突。罪名、傷亡數字、判決結果這類核心事實一旦互相打架，只有回到發出該事實的機關原文——法院文件、主管機關原始公告、通訊社原始報導——才算有人有資格說哪一個版本成立。查不到一手來源，不代表可以挑一個順眼的版本先發。</p>
+<p>從那之後，來源衝突的紀律定版：<strong>核心事實出現衝突時，聚合與轉述都不算定版；必須以一手來源原文裁定，裁定成立才照定版發佈。定不了版時，先看該事實是否為全文主結論所依賴：是主結論依賴者，不發、換題；可以從主結論中括號抽離者，明列分歧、降低信任等級後才可發佈，永遠不準把未定版的版本寫成已確定事實。</strong></p>
+<p>這篇的定版處置分三段。定版資格：<strong>只有實際讀過的一手來源原文能裁定核心事實衝突；引用一手來源的二手報導、聚合頁與轉述都不具裁定資格，抄自同一出處的多個來源只算一個來源。</strong>分流：<strong>衝突只落在周邊細節時，核心事實照常發佈，周邊細節省略或註明即可，不降核心的信任等級。</strong>誠實：<strong>連衝突的項目算不算核心事實都分不清、或來源出處是否獨立都查不明時，只能申報無法判定、先停住查清，不準猜一個代碼把成品送出去。</strong></p>
+<p>後段把整套判定寫死：六種判定代碼與優先序、核心事實與一手來源的定義、獨立來源的計算方式，以及各種落差的唯一處置。任何人（或任何 AI）拿到一個來源衝突情境，都能給出唯一判定，不靠感覺。</p>
+<p>PlAIground Lab 的其他產品：<a href="https://plaigroundlab.com">入口首頁</a>｜<a href="https://ideal-type.plaigroundlab.com">理想型</a>｜<a href="https://computequote.plaigroundlab.com/">ComputeQuote</a>｜<a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></p>
+<hr />
+<h2>以下為完整 runbook</h2>
+<h3>1. 證據規則：只有一手來源能定版</h3>
+<ul>
+<li>一手定版：核心事實的衝突，只有實際讀過的一手來源原文才能裁定；裁定成立，該事實才可寫成已確定事實。</li>
+<li>聚合不算定版：聚合頁、二手摘要與轉述只能提供線索與待查版本，不具裁定資格；某二手報導聲稱引用一手來源，也不等於已讀一手原文。</li>
+<li>同源只算一個：多個來源若抄自或轉引同一個出處，合併計算為一個來源；來源數量多，不等於互相印證。</li>
+</ul>
+<h3>2. 核心事實與周邊細節</h3>
+<ul>
+<li>核心事實：會改變事件定性或全文主結論的事實，例如罪名、傷亡數字、判決結果、裁決金額與關鍵日期；寫錯或寫反，主結論即不成立。</li>
+<li>周邊細節：不影響事件定性與主結論的附帶資訊，例如與主結論無關的人物年齡、背景描述與次要時間；衝突只落在周邊細節，不動核心事實的發佈資格。</li>
+<li>分不清即未判定：若無法確定衝突項目屬核心事實或周邊細節，該情境尚未具備判定資格，先查清分類再判定。</li>
+</ul>
+<h3>3. 定版與分流的成立條件</h3>
+<ul>
+<li>一手已讀：判定者實際讀過一手來源原文，且原文對衝突事實有明確記載，才算一手裁定成立。</li>
+<li>主結論依賴測試：把衝突事實抽離或改寫為未定，檢查全文主結論是否仍成立。主結論隨之不成立者，該事實為主結論所依賴；主結論仍成立、衝突事實可括號並列分歧者，該事實可抽離。</li>
+<li>出處可查：每個來源的出處與轉引關係可查明，才算得出有幾個獨立來源；出處查不明，獨立性即未成立。</li>
+</ul>
+<h3>4. 判定代碼與優先序</h3>
+<p>對每個來源衝突情境依序檢查，取第一個成立的代碼：</p>
+<ol>
+<li>H 不發換題：核心事實有衝突、未獲一手裁定，且該事實為全文主結論所依賴、無法抽離 → H，不發該成品，換題重產。</li>
+<li>D 降級並列：核心事實有衝突、未獲一手裁定，但該事實可從主結論抽離 → D，明列各版本分歧、降低該成品信任等級後發佈，不準把任一版本寫成已確定事實。</li>
+<li>U 無法判定：無法確定衝突項目屬核心或周邊，或來源出處與獨立性查不明，致使無法歸入其他代碼 → U，停住不發，先查清分類與出處再判定。</li>
+<li>N 周邊分歧：衝突只落在周邊細節，核心事實無衝突或已定版 → N，核心事實照常發佈，周邊細節省略或註明分歧，不降核心信任等級。</li>
+<li>P 一手定版：核心事實曾有衝突，已實際讀過一手來源原文並獲明確裁定 → P，照一手原文的版本發佈，註明定版依據。</li>
+<li>C 一致印證：核心事實無衝突，且至少兩個出處可查、彼此獨立的來源說法一致 → C，照一致版本發佈。</li>
+</ol>
+<h3>5. 落差處置</h3>
+<ul>
+<li>衝突挑一版先發：照 H 或 D 處理。未定版的版本不準單獨寫成事實；主結論依賴者不發，可抽離者降級並列。</li>
+<li>二手聲稱引用一手：照未獲一手裁定處理。二手報導寫了引用，不等於判定者讀過一手原文；先取得並讀過原文，才可改判 P。</li>
+<li>多家轉引同一出處：照一個來源處理。出處相同的多個版本不構成一致印證，不可改判 C。</li>
+</ul>
+<h3>6. 誠實邊界</h3>
+<ul>
+<li>定版依據要寫明：凡判 P 的成品，都要註明一手來源的種類與裁定內容；寫不出依據，不算定版。</li>
+<li>降級要明列分歧：凡判 D 的成品，都要把互相衝突的版本並列寫出並標明未定版，不準只寫其中一版再加含糊註腳。</li>
+<li>無法判定要明講：照 U 的情境要把查不明的項目寫出來，不準用多數版本或語氣強弱代替查清。</li>
+<li>判定範圍只到發佈處置：本篇判定的是來源衝突情境的發佈代碼，不自動證明無衝突的內容在其他層面正確；那些是另一層決定，不在本篇範圍。</li>
+<li>查核軌跡要留紀錄：每次判定都要記下衝突項目、來源出處、一手查核結果與結果代碼，落差本身就是排障證據，不準只寫「應該沒問題」。</li>
+</ul>
+<h3>7. 常見錯誤清單</h3>
+<ul>
+<li>聚合票多就算數：三個聚合頁寫同一版本就當定版；三者若同源只算一個，且聚合永遠沒有裁定資格。</li>
+<li>語氣肯定當證據：挑語氣最肯定的版本發佈；肯定程度與出處資格無關，核心衝突只認一手原文。</li>
+<li>未定版寫成事實：衝突未裁定，先把其中一版寫進標題與主結論；主結論依賴者應判 H 不發。</li>
+<li>周邊分歧拖累核心：周邊細節打架就把整篇降級或不發；只落在周邊者判 N，核心照常發佈。</li>
+<li>分不清就猜代碼：衝突項目是核心還是周邊都還沒查清就急著歸類；那是 U，先查清再判定。</li>
+</ul>
+<p>資料日期：2026-12-03。素材來源：PlAIground Lab 自家新聞卡品質查核實查紀錄（一卡核心事實與既有判決紀錄衝突遭剔除、防線定版為核心事實須一手來源裁定、定不了版即降級或不發，2026-11-27），去識別化整理。</p>
+<p>© PlAIground Lab。本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">你的理想型，長什麼樣子？</p>
+  <p class="housead-body">兩張臉選一張，一輪一輪選出你的偏好，最後生成你的理想型。</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">去玩理想型 →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">入口首頁</a></li><li><a href="https://ideal-type.plaigroundlab.com">理想型</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. 本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
