@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [來源打架時，核心事實要一手來源定版：衝突定不了版就降級或不發（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-03-source-conflict-primary/)
+- [When Sources Fight, Core Facts Need a Primary Source: Downgrade or Withhold What Cannot Be Settled (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-03-source-conflict-primary/)
+- [Agent edition, 中文：2026-12-03-source-conflict-primary](https://blog.plaigroundlab.com/posts/2026-12-03-source-conflict-primary.agent.md)
+- [Agent edition, English: 2026-12-03-source-conflict-primary](https://blog.plaigroundlab.com/posts/2026-12-03-source-conflict-primary.en.agent.md)
 - [抽樣通過不等於整片通過：審查要看完整成品（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-02-whole-product-review/)
 - [A Sample Passing Is Not the Whole Passing: Review Must See the Complete Product (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-02-whole-product-review/)
 - [Agent edition, 中文：2026-12-02-whole-product-review](https://blog.plaigroundlab.com/posts/2026-12-02-whole-product-review.agent.md)
