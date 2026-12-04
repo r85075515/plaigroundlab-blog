@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Live URL Is Not a Delivery: Test Every Link and Catch Patched-Together Fake URLs — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="A Live URL Is Not a Delivery: Test Every Link and Catch Patched-Together Fake URLs">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-12-04-fake-url-live-check/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-04-fake-url-live-check/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-04-fake-url-live-check/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-12-04-fake-url-live-check/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-04">2026-12-04</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">A Live URL Is Not a Delivery: Test Every Link and Catch Patched-Together Fake URLs</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d29.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-12-04-fake-url-live-check.en.agent.md">English</a> · <a href="/posts/2026-12-04-fake-url-live-check.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story, for Humans</h2>
+<p>There was a time when a batch of news summary cards was stopped at the quality check: one section carried a link that looked as if it came from an authoritative institution's official site, with a domain and a path that both looked the part. The checker did not judge the link by its appearance, but tested it link by link: opened with the first tool, it reported the page not found; checked again with a second tool, the result was the same — not found. With both tools in the double check reporting not found, that link was judged a patched-together fake URL, the whole section was swapped for a new topic and produced anew, and nothing was released.</p>
+<p>The problem was not a single mistyped character in the link. It was treating "the URL looks credible" as "the link has been verified." A URL can be assembled to look almost exactly like a real page — the institution's name right, the path format right, the file name plausible — while the page does not exist at all. Conversely, a URL that opens successfully still does not make a delivery: if what opens does not match the title or topic it is cited for, the cited claim still has no source. A status code answers only whether a page is there; content matching the citation answers whether this link can serve as evidence. Neither half can stand in for the other.</p>
+<p>From then on, the discipline for link delivery was fixed: <strong>every link in a deliverable must be tested link by link for its status code and checked for whether its content matches what it is cited for, and only then does verification count as complete; a domain that looks authoritative earns no exemption. When a double check by two tools both report not found, the link is judged a fake URL, and the section citing it is swapped for a new topic and produced anew, with no release; when a link opens successfully but its content does not match the citation, the link is removed and the claim counts as having no source.</strong></p>
+<p>The fixed disposition in this post has three parts. Standing as a test: <strong>only a check that actually opens the link, records the status, and compares the opened content item by item against the cited claim counts as a live test; judging by URL spelling alone, by status code alone, or by a single tool for a link already in dispute, none of these counts as complete.</strong> Blocking: <strong>neither a fake URL nor a content-mismatched link may stay in a finished piece — the first takes its whole section out for a topic swap, the second is removed and the claim that lost its source is dealt with.</strong> Honesty: <strong>when tool results conflict with each other, or access is blocked so no content can be read, the only honest report is undetermined — stop and recheck first, and never guess a result to push the piece out.</strong></p>
+<p>The second half writes the whole judgement down hard: the six judgement codes and their priority order, the definitions of a live test and a double check, how redirects are handled, and the single disposition for each kind of gap. Anyone (or any AI) handed a link-checking situation can reach exactly one judgement, with no feel involved.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>The Complete Runbook</h2>
+<h3>1. Evidence Rules: Test Link by Link, Verify Both Status and Content</h3>
+<ul>
+<li>Link by link: every link in a deliverable is opened and judged individually; sampling a few of them never counts as verifying the rest.</li>
+<li>Status plus content: a live test holds only when both are checked — the response status shows the page exists, and the opened content's title and topic match the claim the link is cited for.</li>
+<li>Appearance is not evidence: a domain that looks authoritative, a correct path format, and clean spelling can serve only as leads, never as a substitute for actually opening the link.</li>
+</ul>
+<h3>2. Fake URLs, Content Mismatches, and Redirects</h3>
+<ul>
+<li>Patched-together fake URL: a link that looks as if it came from a real institution or a real page format, but does not exist when actually opened; the judgement rests on the double-check result defined in Section 3.</li>
+<li>Content mismatch: a link opens successfully, but the opened content's title or topic does not match the cited claim; that link cannot serve as that claim's source.</li>
+<li>Redirect: a link that reports a redirect status and finally lands on another URL must be followed to the final page, where status and content are verified, and the link in the finished piece must be updated to the final URL.</li>
+</ul>
+<h3>3. Conditions for a Completed Live Test</h3>
+<ul>
+<li>Double check: the same link is opened or fetched by two mutually independent methods, each recording its own result; only when both report not found does a fake-URL judgement hold.</li>
+<li>Content check completed: the checker has actually read the opened page's title and topic and compared them item by item against the cited claim, recording match or mismatch; only then is the content check complete.</li>
+<li>The single-tool boundary: an ordinary link can be judged on one complete live test (status plus content); a link already flagged as in dispute, or once reported not found, must complete the double check before any judgement.</li>
+</ul>
+<h3>4. Judgement Codes and Priority Order</h3>
+<p>Check each link in order and take the first code that applies:</p>
+<ol>
+<li>F Fake blocked: the double check by two tools both report not found → F, block the link, swap the whole section citing it for a new topic and produce anew, with no release.</li>
+<li>M Content mismatch: the link opens successfully, but the opened content's title or topic does not match the cited claim → M, remove the link, count the claim as having no source, and never deliver on the strength of that link.</li>
+<li>U Undetermined: the two tools' results conflict with each other, or access is blocked, timed out, or otherwise prevents reading whether the page exists or what it contains, so no other code can be assigned → U, stop and do not deliver; recheck and clarify first, then judge.</li>
+<li>W Test incomplete: only the status was checked and the content was not, or a disputed link has completed only a single-tool check, so the test steps are not all present → W, verification does not count as complete; finish the steps first, then judge, and never deliver first.</li>
+<li>R Verified after redirect: the link redirects and lands on a final page, the final page opens successfully, and its content matches the cited claim → R, pass, but the link in the finished piece must be updated to the final URL and the redirect chain recorded.</li>
+<li>P Passed live test: the link opens directly and successfully, with no redirect, and its content's title and topic match the cited claim → P, pass, deliverable.</li>
+</ol>
+<h3>5. Dispositions for Gaps</h3>
+<ul>
+<li>Authoritative appearance claimed as exemption: handle as test incomplete. However real the domain and path look, before the link has actually been opened and its content checked it is W, with no release.</li>
+<li>A single tool reporting not found, followed by a topic swap: handle as W. A disputed link becomes F only when the double check both report not found; with only half done, complete the recheck first.</li>
+<li>Opening successfully treated as a source: handle under the content check. A successful status with no content check is W; checked and mismatched is M.</li>
+</ul>
+<h3>6. Honest Boundaries</h3>
+<ul>
+<li>Keep the checking trail: every link must record the opening method, the status, the content-check result, and the result code; writing only "the link is fine" never counts as a completed record.</li>
+<li>State the final URL for a redirect: every judgement of R must record the original link, the final URL, and the content-check result; leaving only the original link in the finished piece, unupdated, does not count as a completed delivery.</li>
+<li>Say undetermined out loud: a situation judged U must state the conflicting or blocked items, and never substitute the URL's appearance or a single tool's result for clarification.</li>
+<li>Judgement reaches only link standing: this post judges whether a link can serve as a delivery source; it does not by itself prove that the cited claim is correct at other levels, which are separate decisions outside this post's scope.</li>
+</ul>
+<h3>7. Common Mistakes</h3>
+<ul>
+<li>Releasing a link because its domain looks real: judging a link established from the institution's name and path format alone; a patched-together fake URL is exactly one that looks real, and an untested link is W.</li>
+<li>Stopping at a successful status: seeing the link open and writing "verified" without ever reading the content; no content check is W, and checked-and-mismatched is M.</li>
+<li>Letting one tool decide life and death: one tool reports not found and the link is declared fake with a topic swap at once; a disputed link without a completed double check is W.</li>
+<li>Not following a redirect to the end: stopping at the redirect, or releasing it outright; follow to the final page and verify status and content there — a match is R, with the link updated.</li>
+<li>Guessing when blocked: the page is blocked and unreadable, yet judged to exist from its URL's appearance; unreadable and undeterminable is U.</li>
+</ul>
+<p>Data date: 2026-12-04. Source material: PlAIground Lab's own news-card quality-check records (an official-site draft and a media page both rechecked as not found by two tools, a suspected patched-together URL with its whole section swapped for a new topic, and the line fixed as: every link tested link by link for status and content, 2026-11-27), de-identified and reorganised.</p>
+<p>© PlAIground Lab. Articles on this site may be quoted and used for AI learning; please credit the source when reposting, and commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
