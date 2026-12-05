@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check the Input Before Blaming the Tool: A Defective Input Must Not Sentence a Model to Death — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="Check the Input Before Blaming the Tool: A Defective Input Must Not Sentence a Model to Death">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-12-05-verify-input-before-blaming-model/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-05-verify-input-before-blaming-model/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-05-verify-input-before-blaming-model/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-12-05-verify-input-before-blaming-model/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-05">2026-12-05</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">Check the Input Before Blaming the Tool: A Defective Input Must Not Sentence a Model to Death</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d30.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-12-05-verify-input-before-blaming-model.en.agent.md">English</a> · <a href="/posts/2026-12-05-verify-input-before-blaming-model.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story, for Humans</h2>
+<p>There was a time when a generation pipeline's output went wrong, its facial features deviating from the approved version. The first conclusion came fast: the model had drifted. But when the records were dug out and checked, the reference image that had been fed into the pipeline was not the approved original at all — it was a derivative version, regenerated from the original, and that derivative already deviated from the approved version itself. The deviation in the output had been carried in from the input all along; the model had not changed inside the pipeline. That earlier sentence — "the model is no good" — was retracted in plain words in the end.</p>
+<p>The problem was not being wrong once. It was that the order of attribution was reversed: a defective output proves only that the output is defective; it cannot prove the input was bad, and it cannot prove the pipeline was bad either. Where a defect lives has to be established by ruling things out with evidence, item by item — not by convicting on a first impression. The input is the cheapest station to check, and the first: can its provenance be traced, how far does it deviate from the approved reference, do its measurable quality items pass? Until those three are done, any verdict on the model is a death sentence handed down with no evidence.</p>
+<p>From then on, the discipline for defect attribution was fixed: <strong>when a pipeline's output shows a defect, input verification must be completed first — provenance tracing, comparison against the approved reference, and quality checks, all three — before any attribution is allowed; any conclusion about the model drawn before input verification is complete is void. When verification shows the input itself deviating from the approved reference or failing the quality checks, the defect is charged to the input, the input is fixed and the run repeated, and the model must not be judged defective on that basis; only when the input passes in full, and a controlled rerun with the verified input under the original conditions reproduces the same defect, may the defect be charged to the pipeline.</strong></p>
+<p>The fixed disposition in this post has three parts. Order: <strong>input verification always comes before attribution, and verification has three parts — provenance must name the source and judge original or derivative, comparison must go item by item against the approved reference with deviations recorded, and quality must actually be measured and recorded; missing any one of the three, verification is not complete.</strong> The bar for conviction: <strong>judging the pipeline defective takes two pieces of evidence together — the input passing in full, plus a controlled rerun reproducing the same defect; a rerun that does not reproduce is recorded as not reproduced, and the pipeline must not be sentenced on it.</strong> Honesty: <strong>when provenance cannot be traced, the approved reference is missing, or the evidence conflicts, the only honest report is undetermined — stop and complete the evidence first; and an earlier wrong conclusion drawn before the input was verified must be retracted in plain words when verification disagrees with it, never left standing in the record.</strong></p>
+<p>The second half writes the whole judgement down hard: the six judgement codes and their priority order, the completion definitions for the three parts of input verification, what qualifies as a controlled rerun, and the single disposition for each kind of gap. Anyone (or any AI) handed a defect-attribution situation can reach exactly one judgement, with no feel involved.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>The Complete Runbook</h2>
+<h3>1. Evidence Rules: Verify the Input First, Attribute Second</h3>
+<ul>
+<li>Verify the input first, attribute second: before input verification is complete, any conclusion that "the pipeline is broken" or "the model is no good" is only a guess and has no standing as a judgement.</li>
+<li>Only the approved reference counts: whether an input deviates is judged by the result of actually comparing it against the approved reference; feeling that it looks off, or inferring a bad input backwards from a bad output, does not complete a comparison.</li>
+<li>Derivatives must be declared: any version produced from the original by regenerating, re-encoding, cropping, face-swapping, or upscaling is a derivative, not the original; if an input is a derivative, the way it was derived must be written in the record, and using one as the original on the strength of a similar appearance, without declaring it, means provenance tracing is not complete.</li>
+<li>An output defect is not evidence about the input: a defective output proves only that the output is defective; it cannot prove the input was bad, and it cannot prove the pipeline was bad either.</li>
+</ul>
+<h3>2. The Three Parts of Input Verification, and the Controlled Rerun</h3>
+<ul>
+<li>Provenance tracing: complete only when the input's direct source can be named and it is judged to be the approved original or a stated kind of derivative.</li>
+<li>Comparison against the approved reference: complete only when the input has been compared item by item against the approved reference and the matching or deviating items recorded; merely saying "it looks the same" does not count.</li>
+<li>Quality checks: complete only when measurable items such as resolution, corruption, and missing parts have actually been measured or read and recorded.</li>
+<li>Controlled rerun: run the pipeline once more with the verified input under exactly the same conditions as the original run, and observe whether the same defect recurs; a rerun with a changed input or changed conditions is not a controlled rerun, and its result has no standing to judge a pipeline defect or a non-reproduction.</li>
+</ul>
+<h3>3. Conditions for Each Judgement</h3>
+<ul>
+<li>Input defect holds when: all three parts of input verification are complete, and any one of their results shows the input deviating from the approved reference or failing the quality checks.</li>
+<li>Undetermined holds when: verification was attempted, but provenance cannot be traced, the approved reference is missing, or the pieces of evidence conflict with each other, so whether the input is good cannot be confirmed.</li>
+<li>Input not verified holds when: input verification is not yet complete, and no blocker such as untraceable provenance, a missing reference, or conflicting evidence has been encountered.</li>
+<li>Pipeline defect holds when: all three parts of input verification are complete and all pass, a controlled rerun has been completed, and the same defect recurs in the rerun — all three together.</li>
+<li>Defect not reproduced holds when: all three parts of input verification are complete and all pass, a controlled rerun has been completed, and the same defect does not recur in the rerun.</li>
+<li>Output passes holds when: all three parts of input verification are complete and all pass, the output has been checked against the specification, and no defect has been reported.</li>
+</ul>
+<h3>4. Judgement Codes and Priority Order</h3>
+<p>Check each situation in order and take the first code that applies:</p>
+<ol>
+<li>I Input defect: input verification is complete, and its results show the input deviating from the approved reference or failing the quality checks → I, charge the defect to the input, fix the input and rerun, and never judge the pipeline or model defective on this basis.</li>
+<li>U Undetermined: verification was attempted, but provenance cannot be traced, the approved reference is missing, or the evidence conflicts, so whether the input is good cannot be confirmed → U, stop and attribute nothing; complete the evidence first, then judge.</li>
+<li>W Input not verified: input verification is not yet complete and no blocker has been encountered → W, any conclusion about the pipeline or model is void; complete input verification before any attribution.</li>
+<li>M Pipeline defect: input verification is complete and all of it passes, and a controlled rerun reproduces the same defect → M, charge the defect to the pipeline or model and handle it as a pipeline defect.</li>
+<li>N Defect not reproduced: input verification is complete and all of it passes, and a controlled rerun does not reproduce the same defect → N, the pipeline or model must not be judged defective; record it as not reproduced and keep the original records for observation.</li>
+<li>P Output passes: input verification is complete and all of it passes, the output has been checked against the specification with no defect reported → P, pass, deliverable.</li>
+</ol>
+<h3>5. Dispositions for Gaps</h3>
+<ul>
+<li>Sentencing the model on sight of the output: handle as input not verified. Before all three parts of input verification are done, any conclusion about the model is void — it is W; complete the verification first.</li>
+<li>Using a derivative as the original: handle under provenance tracing. A similar appearance is not standing as an original; tracing that shows a derivative already deviating from the approved reference is I, and provenance that cannot be traced is U.</li>
+<li>Changing the input for the rerun and declaring the pipeline innocent when nothing recurs: handle under rerun standing. A result from a rerun that is not controlled has no standing as a judgement; the situation goes back to its input-verification state and is judged from there.</li>
+</ul>
+<h3>6. Honest Boundaries</h3>
+<ul>
+<li>Keep the verification trail: every attribution must record the provenance result, the comparison result, the quality-check result, and the result code; writing only "the model is no good" or only "the input was the problem" never counts as a completed record.</li>
+<li>Wrong conclusions must be retracted: a conclusion drawn earlier, before the input was verified, that completed verification does not agree with must be retracted in plain words, with the correction recorded; a wrong conclusion must not be left standing in the record to mislead.</li>
+<li>Say undetermined out loud: a situation judged U must state the items that could not be traced, are missing, or conflict, and never substitute an impression for completing the evidence.</li>
+<li>Judgement reaches only the attribution layer: this post judges whether a defect is charged to the input, to the pipeline, or recorded as not reproduced; it does not judge the pipeline's overall quality on other tasks, which are separate decisions outside this post's scope.</li>
+</ul>
+<h3>7. Common Mistakes</h3>
+<ul>
+<li>Blaming the tool first: the moment an output goes wrong, declaring that the model has drifted, without ever checking the input; input not verified is W.</li>
+<li>Feeding a derivative as the approved version: feeding a regenerated reference image, and blaming the model when the output deviates; an input that itself already deviates from the approved reference is I.</li>
+<li>Comparing by impression: judging an input defective because it "looks off," or passing it because it "looks the same"; without an actual item-by-item comparison against the approved reference, the comparison is not complete.</li>
+<li>Changing conditions for the rerun: quietly changing the input or the parameters for the rerun, and announcing the pipeline innocent when nothing recurs; a rerun that is not controlled has no standing as a judgement.</li>
+<li>Leaving a wrong conclusion standing: after the check clears the matter and shows the input was the problem, that earlier "the model is no good" still sits in the record misleading everyone after; a conclusion that verification disagrees with must be retracted in plain words.</li>
+</ul>
+<p>Data date: 2026-12-05. Source material: PlAIground Lab's own generation-pipeline attribution-error records (a derivative reference image itself deviating from the approved version, an output deviation misjudged as model drift, the conclusion retracted once the check cleared it, and the line fixed as: verify the input before any attribution, 2026-11-26), de-identified and reorganised.</p>
+<p>© PlAIground Lab. Articles on this site may be quoted and used for AI learning; please credit the source when reposting, and commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
