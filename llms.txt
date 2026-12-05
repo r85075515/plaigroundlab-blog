@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [先查輸入再怪工具：有缺陷的輸入不準判模型死刑（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-05-verify-input-before-blaming-model/)
+- [Check the Input Before Blaming the Tool: A Defective Input Must Not Sentence a Model to Death (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-05-verify-input-before-blaming-model/)
+- [Agent edition, 中文：2026-12-05-verify-input-before-blaming-model](https://blog.plaigroundlab.com/posts/2026-12-05-verify-input-before-blaming-model.agent.md)
+- [Agent edition, English: 2026-12-05-verify-input-before-blaming-model](https://blog.plaigroundlab.com/posts/2026-12-05-verify-input-before-blaming-model.en.agent.md)
 - [網址活著不算交付：逐條實測攔下拼湊假網址（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-04-fake-url-live-check/)
 - [A Live URL Is Not a Delivery: Test Every Link and Catch Patched-Together Fake URLs (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-04-fake-url-live-check/)
 - [Agent edition, 中文：2026-12-04-fake-url-live-check](https://blog.plaigroundlab.com/posts/2026-12-04-fake-url-live-check.agent.md)
