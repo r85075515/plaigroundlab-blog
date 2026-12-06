@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sentinel Needs a Heartbeat Too: A Monitoring-Channel Registry and a Meta-Watchdog — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="The Sentinel Needs a Heartbeat Too: A Monitoring-Channel Registry and a Meta-Watchdog">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-12-06-sentinel-heartbeat-meta-watchdog/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-06-sentinel-heartbeat-meta-watchdog/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-06-sentinel-heartbeat-meta-watchdog/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-12-06-sentinel-heartbeat-meta-watchdog/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-06">2026-12-06</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">The Sentinel Needs a Heartbeat Too: A Monitoring-Channel Registry and a Meta-Watchdog</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d31.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-12-06-sentinel-heartbeat-meta-watchdog.en.agent.md">English</a> · <a href="/posts/2026-12-06-sentinel-heartbeat-meta-watchdog.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story, for Humans</h2>
+<p>We used to feel well covered, because there were so many monitoring lines: prices had a watcher, schedules had a watcher, worker status had a watcher. Then it surfaced that several monitoring lines had themselves been silently broken for a long time, and not one of them had made a sound. Worse, every sentinel checked only the list hardcoded into itself: a channel outside its list could break outside its field of view, and a channel on its list could be renamed while it went on reporting all-clear against the old name. When a sentinel breaks it leaves no error behind — only a silence that looks perfectly normal, and silence is the easiest thing to read as health.</p>
+<p>The problem was not a missing sentinel. It was that nobody could answer two questions that come earlier: which monitoring channels are supposed to exist at all, and is each sentinel itself still alive. The first question cannot be answered without a registry, and the second cannot be proved without a heartbeat. When a sentinel says what it watches is fine, that rests on the sentinel itself still running; if nobody knows how long it has been stopped, its all-clear is just an old sentence with no timestamp on it.</p>
+<p>From then on, the discipline for monitoring credibility was fixed: <strong>every monitoring channel enters a registry first, with its watched target, expected heartbeat interval, owner, and expected output written down hard — missing any one of them, registration is not complete; the list is not maintained by hand but reconciled regularly against automatic discovery, and a discovered channel that is not registered gets registered before it gets trusted; every sentinel must leave a heartbeat record at its registered interval, and heartbeat freshness is judged solely by the timestamp in that record, never by the sentinel's own verbal assurance; and one more watcher sits above them all — a zero-LLM meta-watchdog that checks every channel's heartbeat against the registry every hour, opens a ticket and escalates on a timeout, with a repair deadline of twenty-four hours and a further escalation if recovery is not complete by then.</strong></p>
+<p>The fixed disposition in this post has three parts. Registration: <strong>which channels exist is judged by the registry reconciled against automatic discovery; a channel appearing on only one side is a gap, and an unregistered channel, or one with incomplete fields, has no standing to be judged healthy.</strong> Heartbeat: <strong>freshness is judged by the timestamp against the registered interval; a heartbeat older than twice the expected interval, with no failure notice from the sentinel itself, is judged a silent death, and everything that channel watched counts as unmonitored from its last heartbeat onward.</strong> Repair: <strong>a known failure is closed only when, within twenty-four hours of its ticket, the failure is cleared and a recovered heartbeat is verified; past the deadline without recovery it is judged repair-overdue and escalated — "still working on it" never carries it.</strong></p>
+<p>The second half writes the whole judgement down hard: the six judgement codes and their priority order, the definition of complete registration, the heartbeat timeout threshold, and the single disposition for each kind of gap. Anyone (or any AI) handed a monitoring channel's state can reach exactly one judgement, with no feel involved.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>The Complete Runbook</h2>
+<h3>1. Evidence Rules: Register First, Trust Second; Check the Heartbeat First, Believe Second</h3>
+<ul>
+<li>Register first, trust second: a monitoring channel that has not entered the registry, or whose registry fields are incomplete, has no standing for any all-clear it reports to be believed.</li>
+<li>The list is judged by discovery reconciliation: which channels should exist is judged by reconciling the registry against the results of automatic discovery; a channel appearing on only one side is a gap, and it must never be assumed either not to exist or already to be monitored.</li>
+<li>A heartbeat counts only by its timestamp: whether a sentinel is still alive is judged solely by the heartbeat records it leaves at its registered interval and the timestamps in them; a sentinel claiming to be running, or its watched target merely looking normal, is not heartbeat evidence.</li>
+<li>The meta-watchdog is zero-LLM: reconciling registrations, reading heartbeat timestamps, computing ages, and opening tickets on timeouts are mechanical checks against written thresholds, run by a dead script that wakes no AI to look channel by channel; an AI is involved only in the repair, after a ticket escalates.</li>
+<li>Silence is not health: no alarm, no error, and no news never add up to a healthy channel; health holds only when registration is complete, the heartbeat is fresh, and no known failure is still open.</li>
+</ul>
+<h3>2. Completion Definitions for Registration, Heartbeat, and Repair</h3>
+<ul>
+<li>Complete registration: the registry carries this channel, and all four fields — watched target, expected heartbeat interval, owner, and expected output — are present; only then is registration complete.</li>
+<li>Discovery reconciliation complete: the automatically discovered channel list has been compared against the registry channel by channel, and the channels unique to each side have been recorded; only then is it complete. No comparison, or a comparison source that cannot be read, does not count.</li>
+<li>Heartbeat check complete: the meta-watchdog has, in this round, read this channel's heartbeat record, obtained its last timestamp, and computed its heartbeat age; only then is the check complete. Not yet reached in the round, or a record that cannot be read, does not count.</li>
+<li>Fresh heartbeat: a heartbeat age no greater than twice the registered expected interval counts as fresh; greater than twice counts as timed out.</li>
+<li>Repair complete: the known failure has been cleared, and the meta-watchdog has afterwards read a new heartbeat record and confirmed its age is back inside the fresh range; only then is repair complete. Changing a setting, or restarting a process, without a new heartbeat having been read, does not count.</li>
+<li>Repair deadline: twenty-four hours from the moment the failure ticket is opened; repair not complete within it counts as overdue.</li>
+</ul>
+<h3>3. Conditions for Each Judgement</h3>
+<ul>
+<li>Registry gap holds when: discovery reconciliation is complete, and it shows this channel is not in the registry, or is registered with any of the four fields missing.</li>
+<li>Undetermined holds when: registration is complete, but the meta-watchdog's attempt to read the heartbeat record or a reconciliation source meets a corrupted record, conflicting timestamps, or an unreadable source, so heartbeat freshness cannot be confirmed.</li>
+<li>Not yet complete holds when: registration is complete and the sources are readable, but this round's judgement is not yet complete — the meta-watchdog has not yet run this channel's heartbeat check for this round, or a known failure has been ticketed, is still inside its twenty-four-hour repair deadline, and has not yet completed recovery verification.</li>
+<li>Repair overdue holds when: registration is complete, the heartbeat check is complete, the known failure's repair deadline has passed, and repair is not yet complete.</li>
+<li>Silent death holds when: registration is complete, the heartbeat check is complete, the heartbeat age is greater than twice the expected interval, the sentinel sent no failure notice at all during that period, and this channel has no ticketed known failure.</li>
+<li>Healthy pass holds when: registration is complete, the heartbeat check is complete, the heartbeat is fresh, and there is no open known failure.</li>
+</ul>
+<h3>4. Judgement Codes and Priority Order</h3>
+<p>Check each situation in order and take the first code that applies:</p>
+<ol>
+<li>G Registry gap: reconciliation shows the channel unregistered, or its registry fields incomplete → G, complete the registration before any talk of trust, and none of this channel's earlier all-clears are to be believed.</li>
+<li>U Undetermined: registration is complete, but the heartbeat record is corrupted, its timestamps conflict, or a source cannot be read, so freshness cannot be confirmed → U, stop and judge no health; fix the reading and the records first, then judge.</li>
+<li>W Not yet complete: registration is complete and the sources are readable, but this round's heartbeat check has not yet run, or a known failure is still inside its repair deadline without completed recovery verification → W, it must never be written as healthy; complete the check or the recovery verification first, then judge.</li>
+<li>O Repair overdue: the known failure's repair deadline has passed and repair is not yet complete → O, escalate, and the owner must state a new completion time and the reason for the blockage.</li>
+<li>S Silent death: the heartbeat age is greater than twice the expected interval, the sentinel sent no failure notice, and there is no ticketed known failure → S, open a ticket and escalate at once, and everything this channel watched counts as unmonitored from its last heartbeat onward.</li>
+<li>P Healthy pass: registration is complete, the heartbeat is fresh, and there is no open known failure → P, pass, and this channel's reports may be believed.</li>
+</ol>
+<h3>5. Dispositions for Gaps</h3>
+<ul>
+<li>Believing a sentinel because it calls itself normal: handle as not yet complete or as a registry gap. An all-clear with no registration and no heartbeat timestamp behind it has no standing; unregistered is G, and heartbeat not yet checked is W.</li>
+<li>A timed-out heartbeat where the sentinel did send a failure notice: handle as a known failure, never as S. Ticketed and inside its deadline it is W; past its deadline without recovery it is O. Silent death is reserved for a timeout that never made a sound.</li>
+<li>Closing a ticket the moment the fix is in: handle under the definition of repair complete. Until a new post-repair heartbeat has been read and confirmed fresh, repair is not complete and the ticket must not be closed.</li>
+<li>Registry and discovery disagreeing, and picking one side to believe: handle as a registry gap. Channels unique to either side are each registered or retired one by one; neither side may simply be taken as the standard.</li>
+</ul>
+<h3>6. Honest Boundaries</h3>
+<ul>
+<li>Keep the judgement trail: every channel, every round, records its registration state, heartbeat timestamp and age, check result, and result code; writing only "all normal" never counts as a completed record.</li>
+<li>A silent death must be backdated: a channel judged S must state the time of its last heartbeat plainly, and mark everything it watched after that time as unmonitored; that period's all-clears must not be left standing in the record.</li>
+<li>Say undetermined out loud: a situation judged U must state the items that are corrupted, conflicting, or unreadable, and never substitute silence for evidence.</li>
+<li>Judgement reaches only the channel-health layer: this post judges whether a monitoring channel itself can be trusted; it does not judge the business content of what that channel watches, which is a separate decision outside this post's scope.</li>
+</ul>
+<h3>7. Common Mistakes</h3>
+<ul>
+<li>Checking only a hardcoded list: a sentinel that forever watches only the channels on its own list will never know when a channel off its list breaks; without discovery reconciliation, complete registration never holds.</li>
+<li>Taking silence for health: writing all-clear because there was no alarm; an all-clear with no heartbeat timestamp behind it never holds.</li>
+<li>Waiting for a broken sentinel to report itself: if the failure notice has to come from the very sentinel that broke, a silent death will never send it; the heartbeat must be checked from outside, by the meta-watchdog.</li>
+<li>Opening a ticket with no deadline: a failure ticketed without a written repair deadline can lie there forever without ever counting as overdue; the twenty-four-hour deadline is written at the moment the ticket opens.</li>
+<li>Repairing without verifying the heartbeat: restarting and closing the ticket without a new heartbeat having been read; repair is complete only when a new heartbeat has been read and confirmed fresh.</li>
+</ul>
+<p>Data date: 2026-12-06. Source material: PlAIground Lab's own monitoring-credibility repair record (several monitoring lines silently broken with nobody noticing, every sentinel checking only its own hardcoded list, fixed as a channel registry, automatic discovery of the list, heartbeat records, an hourly zero-LLM meta-watchdog, and a twenty-four-hour repair deadline, 2026-11-26), de-identified and reorganised.</p>
+<p>© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
