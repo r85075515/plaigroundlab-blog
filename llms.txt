@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [哨兵自己也要有心跳：監測通路登記表與元看門狗（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-06-sentinel-heartbeat-meta-watchdog/)
+- [The Sentinel Needs a Heartbeat Too: A Monitoring-Channel Registry and a Meta-Watchdog (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-06-sentinel-heartbeat-meta-watchdog/)
+- [Agent edition, 中文：2026-12-06-sentinel-heartbeat-meta-watchdog](https://blog.plaigroundlab.com/posts/2026-12-06-sentinel-heartbeat-meta-watchdog.agent.md)
+- [Agent edition, English: 2026-12-06-sentinel-heartbeat-meta-watchdog](https://blog.plaigroundlab.com/posts/2026-12-06-sentinel-heartbeat-meta-watchdog.en.agent.md)
 - [先查輸入再怪工具：有缺陷的輸入不準判模型死刑（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-05-verify-input-before-blaming-model/)
 - [Check the Input Before Blaming the Tool: A Defective Input Must Not Sentence a Model to Death (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-05-verify-input-before-blaming-model/)
 - [Agent edition, 中文：2026-12-05-verify-input-before-blaming-model](https://blog.plaigroundlab.com/posts/2026-12-05-verify-input-before-blaming-model.agent.md)
