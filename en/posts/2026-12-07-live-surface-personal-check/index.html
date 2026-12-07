@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Self-Report of Live Does Not Mean the Page Changed: Check the Live Surface in Person — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="A Self-Report of Live Does Not Mean the Page Changed: Check the Live Surface in Person">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-12-07-live-surface-personal-check/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-07-live-surface-personal-check/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-07-live-surface-personal-check/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-12-07-live-surface-personal-check/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">A Self-Report of Live Does Not Mean the Page Changed: Check the Live Surface in Person</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d32.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-12-07-live-surface-personal-check.en.agent.md">English</a> · <a href="/posts/2026-12-07-live-surface-personal-check.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story, for Humans</h2>
+<p>A production line reported back: the home page has been replaced, the new version is live. The report was complete, the build showed success, and there seemed no reason at all to doubt it. The verifier then loaded the live home page in person — and the page still showed the old content: the old headline was still there, and not one of the sections the new version was supposed to add had appeared. The replacement may really have been done, and the files may really have been sent, but on the surface a visitor actually sees, not one word had changed.</p>
+<p>The problem was not that the line had lied. It was that "done" and "changed" are two different things, separated by build, propagation, and caching layers, any one of which can hold the new version at the door. A self-report proves what the producer did, a build status proves what the system received, and a relayed screenshot proves what somebody else saw at some moment — none of the three proves what a person opening the live surface right now will see. Taking a self-report as proof of going live is letting the production end's record stand surety for the user end's reality.</p>
+<p>From then on, the discipline for verifying a live change was fixed: <strong>whether a claimed change to a live surface holds is judged solely by the result of the verifier personally loading that surface, reading its actual content, and comparing it item by item against the expected key elements; the producer's self-report, a successful build status, and any relayed evidence count only as leads, never as verification. Before the check, the expected new version's list of key elements is written down hard — the headlines and key sections the new version must show, and the markers of the old version that must be gone — and without that list no judgement may begin. A pass means exactly one thing: after the window has elapsed, a personal load in which every item on the list is present and every old marker is gone.</strong></p>
+<p>The fixed disposition in this post has three parts. Evidence: <strong>the verifier must be someone other than the producer — loading in person, reading in person, comparing in person; any step done by the producer, or replaced by a relay, means the personal check is not complete.</strong> Timing: <strong>for a change that declared a build-and-propagation window, a personal load inside the window that still shows the old version is judged recheck-pending first, and only a second load after the window has elapsed may carry a conclusion; a change that declared no window is treated as if its window has already elapsed, and no window may be declared afterwards to delay the judgement.</strong> Conclusion: <strong>a personal load after the window has elapsed that still shows the old version means the claim does not hold and the work returns to the producer; a load whose content is neither the old version nor a new version matching the full list is judged a content mismatch and returned with an item-by-item difference list — "mostly changed" never carries it.</strong></p>
+<p>The second half writes the whole judgement down hard: the six judgement codes and their priority order, the definition of a completed personal check, how the window is counted, and the single disposition for each kind of gap. Anyone (or any AI) handed a live-change verification situation can reach exactly one judgement, with no feel involved.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>The Complete Runbook</h2>
+<h3>1. Evidence Rules: A Self-Report Is a Lead; a Personal Load Is the Evidence</h3>
+<ul>
+<li>Only a personal load counts: whether a live surface has changed is judged solely by the comparison result after the verifier personally loads that surface's official address and reads its actual content.</li>
+<li>A self-report is not evidence: the producer's completion report, a successful build status, deployment records, and relayed screenshots prove only that an action happened at the production end, never what the live surface shows right now; all of them count only as leads.</li>
+<li>The verifier must be independent: the person performing the personal check must be someone other than the producer; a producer loading and reporting on their own work is not a personal check.</li>
+<li>Write the list first, then check: before the check begins, the list of expected key elements is written down hard — every key element the new version must show and every old marker that must be gone; a load without a list is browsing, not a check.</li>
+<li>Comparison is counted item by item: a pass requires every item on the list present and every old marker gone; matching only part of the list means that part has not passed, and it must never be written as mostly passed.</li>
+</ul>
+<h3>2. Completion Definitions for the Personal Check, the Window, and a Pass</h3>
+<ul>
+<li>Personal check complete: the verifier has personally loaded the official address, read readable actual content, and compared it item by item against the list of expected key elements and the old markers; only then is the check complete. Loading without comparing, or content that cannot be read, does not count.</li>
+<li>List of expected key elements: a list written down hard before the check, naming every key element the new version must show and every old marker that must be gone; if the list has not been written down hard, the check has not begun.</li>
+<li>Propagation window: the time a change states in plain words, at the moment it is claimed, as needed for build and propagation; the window runs from the claimed completion moment, and only a load after it has elapsed can carry a conclusion. A change that states no window in plain words is treated as if its window has already elapsed.</li>
+<li>Recheck complete: when a load inside the window shows the old version, the verifier must personally load the surface again after the window has elapsed and complete the comparison; only then is the recheck complete. Concluding from the first load alone does not count.</li>
+<li>Pass: after the window has elapsed, the personal check is complete, every item on the list is present, and every old marker is gone; only then is it a pass. Missing any one item is not a pass.</li>
+</ul>
+<h3>3. Conditions for Each Judgement</h3>
+<ul>
+<li>Unverified holds when: the verifier has not yet personally loaded the surface, and the only evidence is the producer's self-report, a build status, or a relayed screenshot.</li>
+<li>Undetermined holds when: the verifier has personally attempted the load, but meets a sign-in wall, an error page, a blank page, or a tool failure, so the actual content cannot be read and the comparison cannot be completed.</li>
+<li>Recheck pending holds when: the verifier has personally loaded the surface and read its content, the content still shows the old version, but the declared propagation window has not yet elapsed, and the recheck after the window has not yet been completed.</li>
+<li>Old version unchanged holds when: the verifier has personally loaded the surface and completed the comparison, the propagation window has elapsed (or no window was declared), and the content still matches the old version item by item, with none of the new elements on the list present.</li>
+<li>Content mismatch holds when: the verifier has personally loaded the surface and completed the comparison, the window has elapsed, the content is readable, but it neither matches the old version item by item nor matches the full new list — some new elements missing, some old markers still present, or wrong content outside the list appearing; any one of these makes it hold.</li>
+<li>Verified pass holds when: the verifier has personally loaded the surface and completed the comparison, the window has elapsed, every item on the list is present, and every old marker is gone.</li>
+</ul>
+<h3>4. Judgement Codes and Priority Order</h3>
+<p>Check each situation in order and take the first code that applies:</p>
+<ol>
+<li>V Unverified: the verifier has not yet personally loaded the surface, and the evidence is only a self-report, a build status, or a relay → V, it must never be written as live; the verifier loads it in person first, then judges.</li>
+<li>U Undetermined: the verifier has attempted the load, but the content cannot be read because of a sign-in wall, an error, a blank page, or a tool failure → U, stop and judge no pass; clear the blockage first, then check in person.</li>
+<li>D Recheck pending: a personal load has been done and the content still shows the old version, but the propagation window has not yet elapsed and the recheck after it has not yet been completed → D, judge neither failure nor pass; load it again once the window has elapsed.</li>
+<li>O Old version unchanged: a personal load after the window has elapsed, with the comparison complete, still matches the old version item by item, with none of the new elements present → O, the claim does not hold; return it to the producer with the personal-load record attached.</li>
+<li>M Content mismatch: a personal load after the window has elapsed, with the comparison complete, whose content is neither the full old version nor a new version matching the full list → M, return it with an item-by-item difference list; never write it as mostly changed.</li>
+<li>P Verified pass: a personal load after the window has elapsed, with the comparison complete, every item on the list present, and every old marker gone → P, pass; the claim holds and may be closed.</li>
+</ol>
+<h3>5. Dispositions for Gaps</h3>
+<ul>
+<li>Taking a successful build as going live: handle as unverified. A build status proves only that the system received the files; anything not personally loaded and compared is V.</li>
+<li>The producer loading their own work and reporting it fine: handle as unverified. The verifier is not the producer; a producer's self-load and self-report carries no verification standing and is V.</li>
+<li>Judging failure on a first load that shows the old version: look at the window first. Window not yet elapsed and recheck not yet complete is D, and a second load after the window is required; only a window that has already elapsed is O.</li>
+<li>Writing "live" because the content half changed: handle as a content mismatch. A list not matched in full, or old markers not gone in full, is M, returned with a difference list.</li>
+</ul>
+<h3>6. Honest Boundaries</h3>
+<ul>
+<li>Keep the judgement trail: every personal check records the load moment, who loaded it, the item-by-item comparison result, and the result code; writing only "confirmed live" never counts as a completed record.</li>
+<li>Say blockage out loud: a situation judged U must state the items that are walled, in error, blank, or tool-failed, and never substitute "it should have changed" for evidence.</li>
+<li>Judgement reaches only this one surface: this post judges the present content of the one live surface whose change was claimed; it does not judge other pages, backend data, or production-end records, which are verified separately, outside this post's scope.</li>
+<li>No window may be added afterwards: a propagation window may be declared only in plain words at the moment completion is claimed; a window declared only after a load has shown the old version does not hold, and the situation is judged as if the window had already elapsed.</li>
+</ul>
+<h3>7. Common Mistakes</h3>
+<ul>
+<li>Reading the report instead of the page: verification that looks only at the producer's completion message before closing; a pass with no personal-load record never holds.</li>
+<li>Loading without comparing: opening the page, glancing, feeling it changed, and writing pass; without an item-by-item comparison against the list, the personal check is not complete.</li>
+<li>Taking a screenshot as a personal check: a relayed screenshot captures somebody else's screen at some moment, not the content the verifier loads right now; a screenshot counts only as a lead.</li>
+<li>Judging too early inside the window: judging failure before build and propagation have finished, and forcing the producer to redo a change that would have taken effect on its own; an old version seen inside the window is D first.</li>
+<li>Writing a partial update as a full pass: the new headline appeared, so "live" is written, while an old section is still sitting there unnoticed; the list and the old markers both have to be compared to the end before anything counts.</li>
+</ul>
+<p>Data date: 2026-12-07. Source material: PlAIground Lab's own live-change verification record (a production line self-reported a home-page replacement complete, and a verifier's personal reload still found the old content; fixed as: a live-surface change counts only on the verifier's own personal load, compared item by item against an expected list, 2026-11-29), de-identified and reorganised.</p>
+<p>© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
