@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自報已上線不等於頁面已變：線上表面要親自實查 — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="自報已上線不等於頁面已變：線上表面要親自實查">
+<link rel="canonical" href="https://blog.plaigroundlab.com/posts/2026-12-07-live-surface-personal-check/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-07-live-surface-personal-check/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-07-live-surface-personal-check/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/">文章</a>
+      <a href="https://plaigroundlab.com">入口首頁</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="#" aria-pressed="true" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="/en/posts/2026-12-07-live-surface-personal-check/" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">自報已上線不等於頁面已變：線上表面要親自實查</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d32.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">給你的 AI：本篇另備乾淨 Markdown 的 agent 版，讀了就能照著做——<a href="/posts/2026-12-07-live-surface-personal-check.agent.md">中文版</a>・<a href="/posts/2026-12-07-live-surface-personal-check.en.agent.md">English</a></div>
+    <div class="post-body">
+
+<h2>前段：寫給人看的故事</h2>
+<p>一條產線回報：首頁已經替換完成，新版已經上線。回報寫得很完整，建置也顯示成功，看起來沒有任何理由懷疑。驗收者親自打開線上首頁實載一看，頁面上還是舊內容：舊標題還在，新版該有的段落一段都沒有。替換的動作也許真的做了，檔案也許真的送出去了，但使用者實際會看到的那個表面，一個字都沒有變。</p>
+<p>問題不在產線說謊，而在「做完」與「已變」本來就是兩件事，中間隔著建置、傳播與快取好幾層，每一層都可能把新版擋在門外。自報證明的是生產者做了什麼，建置狀態證明的是系統收到了什麼，轉述的截圖證明的是別人在某個時刻看到了什麼——三者都沒有證明此刻打開線上表面的人會看到什麼。把自報當上線，就是拿生產端的紀錄替使用端的現實作保。</p>
+<p>從那之後，線上變更的驗收紀律定版：<strong>凡宣稱線上表面已經變更，成立與否只認驗收者本人親自載入該表面、讀到實際內容、並逐項對照預期關鍵元素後的結果；生產者的自報、建置成功狀態與任何轉述證據，都只算線索，不算驗證。實查之前，先把預期新版的關鍵元素清單寫死——新版必須出現的標題與關鍵段落、舊版必須消失的標記——沒有清單就不準開始判定。通過的定義只有一個：窗口屆滿後親自實載，清單逐項全中、舊標記全數消失。</strong></p>
+<p>這篇的定版處置分三段。證據：<strong>驗證者必須是生產者以外的人，本人載入、本人讀取、本人對照，任何一步由生產者代勞或以轉述代替，都不算實查完成。</strong>時序：<strong>宣告了建置與傳播窗口的變更，窗口未屆滿時實載見到舊版，先判待複查、窗口屆滿後必須再載一次才準下結論；沒有宣告窗口者，視為窗口已屆滿，不準事後補宣告拖延判定。</strong>結論：<strong>窗口屆滿後實載仍是舊版，宣稱不成立、退回生產者；實載內容既不是舊版也不是清單全中的新版，判內容不符、附逐項差異清單退回，不準用大致有變帶過。</strong></p>
+<p>後段把整套判定寫死：六種判定代碼與優先序、實查完成的定義、窗口的算法，以及各種落差的唯一處置。任何人（或任何 AI）拿到一個線上變更的驗收情境，都能給出唯一判定，不靠感覺。</p>
+<p>PlAIground Lab 的其他產品：<a href="https://plaigroundlab.com">入口首頁</a>｜<a href="https://ideal-type.plaigroundlab.com">理想型</a>｜<a href="https://computequote.plaigroundlab.com/">ComputeQuote</a>｜<a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></p>
+<hr />
+<h2>以下為完整 runbook</h2>
+<h3>1. 證據規則：自報是線索，實載才是證據</h3>
+<ul>
+<li>只認親自實載：線上表面變了沒有，只認驗收者本人親自載入該表面的正式網址、讀到實際內容後的對照結果。</li>
+<li>自報不算證據：生產者的完成回報、建置成功狀態、部署紀錄與轉述截圖，都只證明生產端發生過動作，不證明線上表面此刻的內容，一律只算線索。</li>
+<li>驗收者須獨立：執行實查的人必須是生產者以外的人；生產者自己載入自己回報，不算實查。</li>
+<li>先寫清單再實查：實查開始前，先把預期關鍵元素清單寫死——新版必須出現的關鍵元素與舊版必須消失的舊標記；沒有清單的載入只是瀏覽，不算實查。</li>
+<li>內容對照逐項算：通過要清單逐項全中且舊標記全數消失；只對中一部分，就是一部分未過，不準寫成大致通過。</li>
+</ul>
+<h3>2. 實查、窗口與通過的完成定義</h3>
+<ul>
+<li>實查完成：驗收者本人已親自載入正式網址、讀到可讀的實際內容，並已逐項對照預期關鍵元素清單與舊標記，才算實查完成；只載入未對照、或內容讀不到，都不算完成。</li>
+<li>預期關鍵元素清單：實查前寫死的清單，列明新版必須出現的每一項關鍵元素與舊版必須消失的每一項舊標記；清單未寫死者，實查不算開始。</li>
+<li>傳播窗口：變更宣告時明文寫出的建置與傳播所需時間；窗口自宣稱完成時刻起算，屆滿後實載的結果才具結論資格。未明文宣告窗口者，視為窗口已屆滿。</li>
+<li>待複查的完成：窗口未屆滿時見到舊版，必須在窗口屆滿後由驗收者本人再載一次並完成對照，才算複查完成；只載第一次就下結論，不算完成。</li>
+<li>通過：窗口屆滿後實查完成，且清單逐項全中、舊標記全數消失，才算通過；缺任何一項都不算通過。</li>
+</ul>
+<h3>3. 判定成立條件</h3>
+<ul>
+<li>未實查的成立：驗收者本人尚未親自載入該表面，現有證據只有生產者自報、建置狀態或轉述截圖。</li>
+<li>無法判定的成立：驗收者本人已嘗試親自載入，但遭遇登入牆、錯誤頁面、頁面空白或工具故障，致使實際內容讀不到、對照無法完成。</li>
+<li>待複查的成立：驗收者本人已親自載入並讀到內容，內容顯示仍為舊版，但宣告的傳播窗口尚未屆滿，且窗口屆滿後的複查尚未完成。</li>
+<li>舊版未變的成立：驗收者本人已親自載入並完成對照，傳播窗口已屆滿（或未宣告窗口），內容仍逐項符合舊版、清單中的新元素全數未出現。</li>
+<li>內容不符的成立：驗收者本人已親自載入並完成對照，傳播窗口已屆滿，內容可讀，但既不逐項符合舊版、也不逐項全中新清單——部分新元素未出現、部分舊標記未消失，或出現清單外的錯誤內容，任一情形皆成立。</li>
+<li>實查通過的成立：驗收者本人已親自載入並完成對照，傳播窗口已屆滿，清單逐項全中且舊標記全數消失。</li>
+</ul>
+<h3>4. 判定代碼與優先序</h3>
+<p>對每個情境依序檢查，取第一個成立的代碼：</p>
+<ol>
+<li>V 未實查：驗收者本人尚未親自載入，證據只有自報、建置狀態或轉述 → V，不準寫成已上線，先由驗收者本人實載再判定。</li>
+<li>U 無法判定：驗收者本人已嘗試載入，但內容因登入牆、錯誤、空白或工具故障而讀不到 → U，停住不判通過，先排除受阻原因再實查。</li>
+<li>D 待複查：已實載且內容仍為舊版，但傳播窗口尚未屆滿、屆滿後複查尚未完成 → D，不準判不成立也不準判通過，窗口屆滿後必須再載一次。</li>
+<li>O 舊版未變：窗口已屆滿後實載完成對照，內容仍逐項符合舊版、新元素全數未出現 → O，宣稱不成立，退回生產者並附實載紀錄。</li>
+<li>M 內容不符：窗口已屆滿後實載完成對照，內容既非舊版全貌、也非清單全中的新版 → M，退回並附逐項差異清單，不準寫成大致有變。</li>
+<li>P 實查通過：窗口已屆滿後實載完成對照，清單逐項全中且舊標記全數消失 → P，通過，宣稱成立準予銷帳。</li>
+</ol>
+<h3>5. 落差處置</h3>
+<ul>
+<li>拿建置成功當上線：照未實查處理。建置狀態只證明系統收到檔案，未經本人實載對照者一律歸 V。</li>
+<li>生產者自己載入回報沒問題：照未實查處理。驗收者非生產者本人，生產者自載自報不具驗收資格，歸 V。</li>
+<li>第一次實載見舊版就判不成立：先看窗口。窗口未屆滿且複查未完成者歸 D，必須等窗口屆滿再載一次；窗口已屆滿者才歸 O。</li>
+<li>內容變了一半就寫已上線：照內容不符處理。清單未逐項全中或舊標記未全數消失者歸 M，附差異清單退回。</li>
+</ul>
+<h3>6. 誠實邊界</h3>
+<ul>
+<li>判定軌跡要留紀錄：每一次實查都要記下載入時刻、載入者、清單逐項對照結果與結果代碼；只寫已確認上線不算完成紀錄。</li>
+<li>受阻要明講：照 U 的情境要把登入牆、錯誤、空白或工具故障的項目寫出來，不準用應該有變代替證據。</li>
+<li>判定範圍只到這個表面：本篇判定的是被宣稱變更的那一個線上表面此刻的內容，不判定其他頁面、後台資料或生產端紀錄的好壞；那些另行驗證，不在本篇範圍。</li>
+<li>窗口不準事後補：傳播窗口只能在宣稱完成時明文宣告；實載見舊版之後才補宣告窗口者，該窗口不成立，照窗口已屆滿判定。</li>
+</ul>
+<h3>7. 常見錯誤清單</h3>
+<ul>
+<li>讀回報不讀頁面：驗收只看生產者的完成訊息就銷帳；沒有本人實載紀錄的通過一律不成立。</li>
+<li>載入了卻沒對照：打開頁面看一眼覺得有變就寫通過；未逐項對照清單者，實查不算完成。</li>
+<li>拿截圖當實查：轉述截圖拍到的是別人某個時刻的畫面，不是驗收者此刻載入的內容；截圖只算線索。</li>
+<li>窗口內搶判：建置與傳播還沒走完就判不成立，逼生產者重做本來會自己生效的變更；窗口未屆滿見舊版先歸 D。</li>
+<li>部分更新寫全過：新標題出現了就寫已上線，沒發現舊段落還在；清單與舊標記要兩邊都對完才算數。</li>
+</ul>
+<p>資料日期：2026-12-07。素材來源：PlAIground Lab 自家線上變更驗收紀錄（產線自報首頁替換完成、驗收者親自實載複驗仍為舊內容，定版為線上表面變更只認驗收者本人實載並逐項對照預期清單，2026-11-29），去識別化整理。</p>
+<p>© PlAIground Lab。本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">你的理想型，長什麼樣子？</p>
+  <p class="housead-body">兩張臉選一張，一輪一輪選出你的偏好，最後生成你的理想型。</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">去玩理想型 →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">入口首頁</a></li><li><a href="https://ideal-type.plaigroundlab.com">理想型</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. 本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
