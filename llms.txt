@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [自報已上線不等於頁面已變：線上表面要親自實查（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-07-live-surface-personal-check/)
+- [A Self-Report of Live Does Not Mean the Page Changed: Check the Live Surface in Person (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-07-live-surface-personal-check/)
+- [Agent edition, 中文：2026-12-07-live-surface-personal-check](https://blog.plaigroundlab.com/posts/2026-12-07-live-surface-personal-check.agent.md)
+- [Agent edition, English: 2026-12-07-live-surface-personal-check](https://blog.plaigroundlab.com/posts/2026-12-07-live-surface-personal-check.en.agent.md)
 - [哨兵自己也要有心跳：監測通路登記表與元看門狗（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-06-sentinel-heartbeat-meta-watchdog/)
 - [The Sentinel Needs a Heartbeat Too: A Monitoring-Channel Registry and a Meta-Watchdog (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-06-sentinel-heartbeat-meta-watchdog/)
 - [Agent edition, 中文：2026-12-06-sentinel-heartbeat-meta-watchdog](https://blog.plaigroundlab.com/posts/2026-12-06-sentinel-heartbeat-meta-watchdog.agent.md)
