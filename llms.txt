@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [燒量工作要分池：貴的腦力只做派工與驗收（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-08-quota-pool-routing/)
+- [Route Bulk Work by Pool: Save the Expensive Brain for Dispatch and Verification (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-08-quota-pool-routing/)
+- [Agent edition, 中文：2026-12-08-quota-pool-routing](https://blog.plaigroundlab.com/posts/2026-12-08-quota-pool-routing.agent.md)
+- [Agent edition, English: 2026-12-08-quota-pool-routing](https://blog.plaigroundlab.com/posts/2026-12-08-quota-pool-routing.en.agent.md)
 - [自報已上線不等於頁面已變：線上表面要親自實查（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-07-live-surface-personal-check/)
 - [A Self-Report of Live Does Not Mean the Page Changed: Check the Live Surface in Person (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-07-live-surface-personal-check/)
 - [Agent edition, 中文：2026-12-07-live-surface-personal-check](https://blog.plaigroundlab.com/posts/2026-12-07-live-surface-personal-check.agent.md)
