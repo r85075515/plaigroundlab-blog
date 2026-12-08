@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route Bulk Work by Pool: Save the Expensive Brain for Dispatch and Verification — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="Route Bulk Work by Pool: Save the Expensive Brain for Dispatch and Verification">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-12-08-quota-pool-routing/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-08-quota-pool-routing/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-08-quota-pool-routing/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-12-08-quota-pool-routing/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-08">2026-12-08</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">Route Bulk Work by Pool: Save the Expensive Brain for Dispatch and Verification</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d33.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-12-08-quota-pool-routing.en.agent.md">English</a> · <a href="/posts/2026-12-08-quota-pool-routing.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story, for Humans</h2>
+<p>Inside one team, different quota pools cost wildly different amounts: some pools are paid, and burning them hurts, while others are free or low-cost and evaporate on a reset schedule whether they are used or not. Work arriving at the door does not sort itself, however — if bulk repetition, batch generation, and routine scanning are all thrown at the most expensive pool, that pool empties fast, and the dispatch and final-verification work that truly needs a whole-picture judgement is left with no quota at all; in the other direction, a free pool left idle until just before its reset simply expires, trading its remaining quota for zero output.</p>
+<p>The problem is not a shortage of quota but the absence of a routing discipline: when a piece of work arrives, nobody first asks which kind it is, which pool it should burn, and, when several pools are available, which one should be burned first. Mixing bulk-burning work and brain work in one pool makes the expensive more expensive and lets the free go to waste.</p>
+<p>From then on, the pool-routing discipline was settled: <strong>work is sorted into three kinds first — dispatch and whole-picture judgement, sampling inspection and final verification, and bulk repetition and generation burn. Only the first two kinds may use the expensive pool; the third kind is always routed to a free or low-cost pool. When several free or low-cost pools are available at once, they are used in earliest-reset-first order, never in most-remaining-first order. When a free or low-cost pool still holds more than thirty percent, resets in less than two days, and has frozen, verified fuel available to feed it, an expiry-waste risk is judged to hold, and that pool must be fed first — it must not be left idle until reset.</strong></p>
+<p>This post's settled handling has three parts. Classification: <strong>when the work kind is unstated, or key pool information (cost tier, reset time) is unstated, no forced routing is allowed; the judgement is undetermined, and the information is completed first.</strong> Interception: <strong>bulk-burning work routed to the expensive pool is intercepted and rerouted first, whatever the other conditions; an expiry-waste risk that holds while the pool stays unfed is intercepted next.</strong> Order: <strong>among pools of the same tier, order is judged solely by reset time; ordering by remaining amount is judged an ordering error and is rearranged earliest-reset first.</strong></p>
+<p>Part Two writes the whole judgement down hard: the six judgement codes and their priority order, the definitions of the three work kinds, the numeric thresholds for expiry waste, and the sole handling for each kind of misrouting. Anyone (or any AI) handed a dispatch-routing scenario can return a single unique judgement, with no reliance on feel.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>Part Two: The Complete Runbook</h2>
+<h3>1. Pool Rules: Classify First, Then Choose the Pool</h3>
+<ul>
+<li>Classify before choosing: when a piece of work arrives, judge its work kind first, and only then decide which pool to use; choosing a pool before classifying does not count as completed routing.</li>
+<li>The expensive pool does brain work only: the expensive pool may take only two kinds of work — dispatch and whole-picture judgement, and sampling inspection and final verification.</li>
+<li>Bulk burn always goes low-cost: bulk repetition, batch generation, and routine scanning are always routed to a free or low-cost pool and must not occupy the expensive pool.</li>
+<li>Earliest expiry first: when several pools of the same tier are available at once, order them by reset time, earliest first; the remaining amount is recorded only and is never the ordering basis.</li>
+<li>No forced routing on missing information: when the work kind is unstated, or the cost tier and reset time needed to choose a pool are unstated, guessing a route is not allowed; complete the information first.</li>
+</ul>
+<h3>2. Completion Definitions for Work Kinds, Pool Tiers, and Expiry Waste</h3>
+<ul>
+<li>Dispatch and whole-picture judgement: work that can only be decided with a view of the whole picture, including breaking work down, deciding who it goes to, handling cross-line conflicts, and escalation judgements.</li>
+<li>Sampling inspection and final verification: sampling checks on a finished product, or the final judgement of whether it may be released; the result directly decides whether the product can be delivered.</li>
+<li>Bulk repetition and generation burn: work whose steps are already written down hard and can be executed repeatedly, including batch generation, routine scanning, format conversion, and repetitive processing; it needs no whole-picture judgement and is not final verification.</li>
+<li>Expensive pool: a paid quota pool whose cost is markedly higher than the other pools; free or low-cost pool: a quota pool that is free, or whose cost is markedly lower than the expensive pool. The tier is as stated in plain words in the scenario.</li>
+<li>Expiry-waste risk: a free or low-cost pool counts as holding this risk only when all three hold at once — it still holds more than thirty percent, it resets in less than two days, and it is currently idle with frozen, verified fuel available to feed it; missing any one of the three, the risk does not hold.</li>
+<li>Correct routing: the work kind, the chosen pool tier, and the order among several pools all comply with the rules in Section 1; missing any one, the routing does not count as correct.</li>
+</ul>
+<h3>3. Conditions for Each Judgement</h3>
+<ul>
+<li>Undetermined holds when: the work kind is unstated, or any of the cost tier and reset time needed to choose a pool is unstated, so that routing cannot be completed under the rules in Section 1.</li>
+<li>Burn-the-expensive-pool interception holds when: the work kind is bulk repetition and generation burn, yet it has been routed to the expensive pool.</li>
+<li>Expiry-waste interception holds when: an expiry-waste risk holds, that pool is still idle and unfed, and no bulk work has been routed to the expensive pool.</li>
+<li>Ordering error holds when: several pools of the same tier are available at once, the order follows most-remaining first rather than earliest-reset first, none of undetermined, burn-the-expensive-pool, or expiry waste holds, and every pool is more than two days from reset.</li>
+<li>Correct use of the expensive pool holds when: the work kind is dispatch and whole-picture judgement, or sampling inspection and final verification, it has been routed to the expensive pool, the routing information is complete, and no interception above holds.</li>
+<li>Correct use of a low-cost pool holds when: the work kind is bulk repetition and generation burn, it has been routed to a free or low-cost pool, several pools are ordered earliest-reset first, the routing information is complete, and no interception above holds.</li>
+</ul>
+<h3>4. Judgement Codes and Priority Order</h3>
+<p>For each scenario, check in order and take the first code that holds:</p>
+<ol>
+<li>U Undetermined: the work kind is unstated, or any of cost tier and reset time is unstated → U; no forced routing, complete the information first and judge again.</li>
+<li>B Burn-the-expensive-pool interception: bulk-burning work has been routed to the expensive pool → B; intercept it and reroute it to a free or low-cost pool, and do not execute the original routing.</li>
+<li>X Expiry-waste interception: all three parts of the expiry-waste risk hold, the pool is still idle and unfed, and there is no burn-the-expensive-pool case → X; feed that pool its frozen, verified fuel first, and do not leave it idle until reset.</li>
+<li>O Ordering error: several pools of the same tier are ordered most-remaining first, every pool is more than two days from reset, and no case above holds → O; rearrange earliest-reset first, and do not order by remaining amount.</li>
+<li>E Correct use of the expensive pool: dispatch and whole-picture judgement, or sampling inspection and final verification, routed to the expensive pool, with complete information and no interception → E; execute the original routing.</li>
+<li>L Correct use of a low-cost pool: bulk-burning work routed to a free or low-cost pool, several pools ordered earliest-reset first, with complete information and no interception → L; execute the original routing.</li>
+</ol>
+<h3>5. Handling the Gaps</h3>
+<ul>
+<li>Bulk work sent to the expensive pool in the name of efficiency: handle it as burn-the-expensive-pool. An efficiency reason does not change the work kind; bulk work routed to the expensive pool is always B and is rerouted.</li>
+<li>A free pool near reset while the most-remaining pool is used first: check expiry waste first. More than thirty percent remaining, reset in less than two days, idle, and with fuel available is X; a plain ordering error where every pool is more than two days from reset is only then O.</li>
+<li>Verification work sent to a free pool to save money: this post judges only the routing stated in plain words in the scenario; verification and dispatch routed to the expensive pool are E. Moving final verification to a low-cost pool is a change of classification and must first restate the work kind and the verifier's standing in plain words; it is not forced into a code in this post.</li>
+<li>One piece of information missing, work started anyway: handle it as undetermined. Any of kind, cost tier, or reset time unstated is U, and no routing may be executed until it is completed.</li>
+</ul>
+<h3>6. Honest Boundaries</h3>
+<ul>
+<li>Keep a record of every judgement: for every routing, record the work kind, the chosen pool, that pool's reset time, and the result code; writing only "dispatched" does not count as a completed record.</li>
+<li>Do not loosen the numeric thresholds: the three thresholds for expiry waste — more than thirty percent remaining, reset in less than two days, and frozen, verified fuel available — must all hold; a vague phrase such as "nearly expiring" is no substitute.</li>
+<li>The judgement covers routing only: this post judges which pool a piece of work should burn and the order among several pools; it does not judge whether the work itself is done well, the quality of the product, or price negotiation for a pool — those are handled elsewhere and are outside this post.</li>
+<li>Fuel must be frozen and verified: feedable fuel counts only work whose specification is frozen and which has been verified; unverified ideas do not count as fuel, and work must not be invented on the spot in order to feed a pool.</li>
+</ul>
+<h3>7. Common Mistakes</h3>
+<ul>
+<li>Choosing a pool without classifying: work is thrown at the most familiar pool the moment it arrives; routing that does not follow the work kind does not count as completed.</li>
+<li>Burning the expensive pool on bulk work: batch generation occupies the expensive pool, and when whole-picture judgement is truly needed there is no quota left; bulk work is always B and rerouted first.</li>
+<li>Most-remaining first: ordering by remaining amount lets the earliest-resetting pool expire unused; among pools of the same tier, only reset time orders them.</li>
+<li>Not feeding a pool near expiry: a free pool holding more than thirty percent and resetting within two days sits idle, with fuel available and still unfed; when all three hold, it is X.</li>
+<li>Forcing a route on missing information: the kind or the reset time is unstated and a pool is guessed anyway; any one unstated is U — complete the information first.</li>
+</ul>
+<p>Data date: 2026-12-08. Source material: PlAIground Lab's own quota-pool division-of-labour records (dispatch and verification assigned to the expensive pool, bulk-burning work routed to free or low-cost pools, several pools used in earliest-reset-first order; settled 2026-11-29), de-identified and reorganised.</p>
+<p>© PlAIground Lab. Posts on this site may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
