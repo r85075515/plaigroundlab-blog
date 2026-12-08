@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>燒量工作要分池：貴的腦力只做派工與驗收 — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="燒量工作要分池：貴的腦力只做派工與驗收">
+<link rel="canonical" href="https://blog.plaigroundlab.com/posts/2026-12-08-quota-pool-routing/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-08-quota-pool-routing/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-08-quota-pool-routing/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/">文章</a>
+      <a href="https://plaigroundlab.com">入口首頁</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="#" aria-pressed="true" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="/en/posts/2026-12-08-quota-pool-routing/" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-08">2026-12-08</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">燒量工作要分池：貴的腦力只做派工與驗收</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d33.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">給你的 AI：本篇另備乾淨 Markdown 的 agent 版，讀了就能照著做——<a href="/posts/2026-12-08-quota-pool-routing.agent.md">中文版</a>・<a href="/posts/2026-12-08-quota-pool-routing.en.agent.md">English</a></div>
+    <div class="post-body">
+
+<h2>前段：寫給人看的故事</h2>
+<p>同一個團隊裡，不同額度池的成本天差地別：有的池是付費的、燒起來會讓人心疼，有的池是免費或低成本的、不用完也會照時間重置蒸發。可是工作剛進來的時候並不會自己分流——大量重複的生成、批次處理與例行掃描，若全部丟給最貴的那個池，貴池很快見底，真正需要全圖判斷的派工與最終驗收反而沒額度可用；反過來，免費池放到快重置還閒置，剩餘額度就這樣過期，一點產出都沒換到。</p>
+<p>問題不在額度不夠，而在沒有分池紀律：每一件工作進門時，沒有先問它是哪一類、該燒哪個池、多個可用池之間又該先燒哪一個。把燒量工作與腦力工作混在同一池，結果就是貴的更貴、免費的白白浪費。</p>
+<p>從那之後，分池導流紀律定版：<strong>工作先分三類——派工與全圖判斷、抽樣檢驗與最終驗收、大量重複與生成燒量。前兩類才準用昂貴池，第三類一律導向免費或低成本池；多個免費或低成本池同時可用時，照重置時間先到期先用，不照剩餘最多先用。免費或低成本池剩餘逾三成、距重置不到兩天、且有已凍結驗證的燃料可餵時，判定到期浪費風險成立，必須先餵食該池，不準讓它閒置到重置。</strong></p>
+<p>這篇的定版處置分三段。分類：<strong>工作類型未明、或關鍵池資訊（成本層級、重置時間）未明時，不準硬分，判定無法判定、先補資訊。</strong>攔截：<strong>燒量工作被派往昂貴池，無論其他條件，一律先攔下改派；到期浪費風險成立而未餵食者，次之攔下。</strong>順序：<strong>同層多池的先後只認重置時間，拿剩餘量排序者判定順序錯誤、照先到期先用重排。</strong></p>
+<p>後段把整套判定寫死：六種判定代碼與優先序、三類工作的定義、到期浪費的門檻數字，以及各種錯派的唯一處置。任何人（或任何 AI）拿到一個派工導流情境，都能給出唯一判定，不靠感覺。</p>
+<p>PlAIground Lab 的其他產品：<a href="https://plaigroundlab.com">入口首頁</a>｜<a href="https://ideal-type.plaigroundlab.com">理想型</a>｜<a href="https://computequote.plaigroundlab.com/">ComputeQuote</a>｜<a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></p>
+<hr />
+<h2>以下為完整 runbook</h2>
+<h3>1. 分池規則：先分類，再選池</h3>
+<ul>
+<li>先分類再選池：每一件工作進門時先判定工作類型，才決定用哪個池；未分類就選池者，不算完成分流。</li>
+<li>昂貴池只做腦力：昂貴池只準承接派工與全圖判斷、抽樣檢驗與最終驗收兩類工作。</li>
+<li>燒量一律導低成本：大量重複、批次生成與例行掃描一律導向免費或低成本池，不準占用昂貴池。</li>
+<li>先到期先用：多個同層池同時可用時，照重置時間排序，先到期先用；剩餘量只作紀錄，不作排序依據。</li>
+<li>資訊未明不硬分：工作類型未明，或選池所需的成本層級與重置時間未明時，不準猜測分流，先補資訊。</li>
+</ul>
+<h3>2. 工作類型、池層級與到期浪費的完成定義</h3>
+<ul>
+<li>派工與全圖判斷：需要看完整全局才能決定的工作，包括拆解任務、決定派給誰、處理跨線衝突與升級判斷。</li>
+<li>抽樣檢驗與最終驗收：對成品做抽樣檢查，或做放行與否的最終判定；判定結果直接決定成品能否交付。</li>
+<li>大量重複與生成燒量：步驟已寫死、可重複執行的工作，包括批次生成、例行掃描、格式轉換與重複處理；不需要全圖判斷，也不是最終驗收。</li>
+<li>昂貴池：付費且成本顯著高於其他池的額度池；免費或低成本池：免費、或成本顯著低於昂貴池的額度池。層級以情境明文標示為準。</li>
+<li>到期浪費風險：某免費或低成本池同時滿足三項——剩餘逾三成、距重置不到兩天、當下閒置且有已凍結驗證的燃料可餵——才算成立；缺任何一項都不成立。</li>
+<li>正確分流：工作類型、所選池層級與多池順序三者全數符合第 1 節規則，才算正確分流；缺任何一項都不算。</li>
+</ul>
+<h3>3. 判定成立條件</h3>
+<ul>
+<li>無法判定的成立：工作類型未明，或選池所需的成本層級、重置時間任一未明，致使無法照第 1 節規則完成分流。</li>
+<li>燒貴池攔下的成立：工作類型為大量重複與生成燒量，卻被派往昂貴池。</li>
+<li>到期浪費攔下的成立：到期浪費風險成立，該池仍閒置未餵食，且不存在燒量派往昂貴池的情形。</li>
+<li>順序錯誤的成立：多個同層池同時可用，排序照剩餘最多先用而非先到期先用，未構成無法判定、燒貴池或到期浪費，且各池距重置皆在兩天以上。</li>
+<li>貴池正用的成立：工作類型為派工與全圖判斷、或抽樣檢驗與最終驗收，被派往昂貴池，且分流資訊齊備、無上述攔下情形。</li>
+<li>低成本池正用的成立：工作類型為大量重複與生成燒量，被派往免費或低成本池，多池時照先到期先用排序，且分流資訊齊備、無上述攔下情形。</li>
+</ul>
+<h3>4. 判定代碼與優先序</h3>
+<p>對每個情境依序檢查，取第一個成立的代碼：</p>
+<ol>
+<li>U 無法判定：工作類型未明，或成本層級、重置時間任一未明 → U，不準硬分，先補齊資訊再判定。</li>
+<li>B 燒貴池攔下：燒量工作被派往昂貴池 → B，攔下改派免費或低成本池，不準照原派工執行。</li>
+<li>X 到期浪費攔下：到期浪費風險三項齊備成立、該池仍閒置未餵食，且無燒貴池情形 → X，先餵食該池的已凍結驗證燃料，不準讓它閒置到重置。</li>
+<li>O 順序錯誤：多個同層池照剩餘最多先用排序，且各池距重置皆在兩天以上、無上述情形 → O，照先到期先用重排，不準照剩餘量排序。</li>
+<li>E 貴池正用：派工與全圖判斷、或抽樣檢驗與最終驗收被派往昂貴池，資訊齊備且無攔下情形 → E，照原分流執行。</li>
+<li>L 低成本池正用：燒量工作被派往免費或低成本池，多池時照先到期先用，資訊齊備且無攔下情形 → L，照原分流執行。</li>
+</ol>
+<h3>5. 落差處置</h3>
+<ul>
+<li>燒量丟貴池還說效率好：照燒貴池處理。效率理由不改變工作類型，燒量派往昂貴池一律歸 B 改派。</li>
+<li>免費池快重置卻先用剩餘最多的池：先看到期浪費。剩餘逾三成、距重置不到兩天、閒置且有燃料者歸 X；各池距重置皆在兩天以上、單純排序錯誤者才歸 O。</li>
+<li>驗收工作丟免費池省錢：本篇只判定情境明文的分流；驗收與派工派往昂貴池歸 E。把最終驗收改派低成本池者，屬分類變更，須先明文改列工作類型與判定者資格，不在本篇代碼內硬判。</li>
+<li>資訊缺一項就先做再說：照無法判定處理。類型、成本層級或重置時間任一未明者歸 U，補齊前不準執行分流。</li>
+</ul>
+<h3>6. 誠實邊界</h3>
+<ul>
+<li>判定軌跡要留紀錄：每一次分流都要記下工作類型、所選池、該池重置時間與結果代碼；只寫已派工不算完成紀錄。</li>
+<li>門檻數字不準放寬：到期浪費的三項門檻——剩餘逾三成、距重置不到兩天、有已凍結驗證的燃料——缺一項就不成立，不準用快到期了等模糊說法代替。</li>
+<li>判定範圍只到分流：本篇判定一件工作該燒哪個池與多池的先後，不判定工作本身做得好不好、成品品質或池的價格談判；那些另行處理，不在本篇範圍。</li>
+<li>燃料須已凍結驗證：可餵食的燃料只認規格已凍結且已驗證的工作；未驗證的構想不算燃料，不準為了餵食臨時湊工作。</li>
+</ul>
+<h3>7. 常見錯誤清單</h3>
+<ul>
+<li>不分類就選池：工作一進門就丟給手邊最熟的池；未照類型分流者，分流不算完成。</li>
+<li>燒量燒貴池：批次生成占用昂貴池，真正需要全圖判斷時反而沒額度；燒量一律先歸 B 改派。</li>
+<li>剩最多先用：照剩餘量排序，結果先到期的池放到過期；同層多池只認重置時間排序。</li>
+<li>快到期不餵食：免費池剩餘逾三成、兩天內重置卻閒置，有燃料也不餵；三項齊備即歸 X。</li>
+<li>缺資訊硬分：類型或重置時間未明就猜一個池執行；任一未明即歸 U，先補資訊。</li>
+</ul>
+<p>資料日期：2026-12-08。素材來源：PlAIground Lab 自家額度池分工紀錄（派工與驗收歸昂貴池、燒量工作導流免費或低成本池、多池照重置時間先到期先用，2026-11-29 定版），去識別化整理。</p>
+<p>© PlAIground Lab。本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">你的理想型，長什麼樣子？</p>
+  <p class="housead-body">兩張臉選一張，一輪一輪選出你的偏好，最後生成你的理想型。</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">去玩理想型 →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">入口首頁</a></li><li><a href="https://ideal-type.plaigroundlab.com">理想型</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. 本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
