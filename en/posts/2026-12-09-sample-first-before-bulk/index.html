@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample First: Make One Segment, Pass the Final Judge, Then Go Bulk — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="Sample First: Make One Segment, Pass the Final Judge, Then Go Bulk">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-12-09-sample-first-before-bulk/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-09-sample-first-before-bulk/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-09-sample-first-before-bulk/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-12-09-sample-first-before-bulk/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-09">2026-12-09</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">Sample First: Make One Segment, Pass the Final Judge, Then Go Bulk</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d34.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-12-09-sample-first-before-bulk.en.agent.md">English</a> · <a href="/posts/2026-12-09-sample-first-before-bulk.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story, for Humans</h2>
+<p>The most expensive failure in bulk production is not getting one segment wrong — it is finishing the whole batch before discovering the direction was wrong: a whole batch shares one specification, and a single directional error in that specification is copied, unchanged, into every finished piece. When the final judge sees the batch only at the end and says no, what is wasted is not the cost of one segment but the cost of the whole batch, plus the time to redo the whole batch.</p>
+<p>Make only one segment first, and the cost is locked inside that one segment: whether the direction is right, whether the pacing is right, whether the product looks right in motion — one segment answers most of it. But sample-first has its own fake passes: still frames shown in place of a motion product, a pass declared by someone who is not the final judge, and a specification quietly changed after the sample passed, before bulk begins — all three turn the sample system into a formality, and the batch still crashes.</p>
+<p>From then on, the sample-first discipline was settled: <strong>before any bulk production, produce one sample segment under the frozen specification; the sample must be one complete segment in its final delivery form — a motion product must be presented in motion, never replaced by stills, screenshots, or a written description; bulk may start only after the final judge has personally watched the whole sample and passed it in plain words; a sample that does not pass sends the specification back for revision and a new sample, with no bulk allowed; and if the specification changes materially after a pass, that pass is void and a new sample must be made and judged again.</strong></p>
+<p>This post's settled handling has three parts. Interception: <strong>bulk started with no sample is intercepted first, whatever the reason; a sample whose form does not hold, or whose specification changed after its pass, does not count and is intercepted next for a redo.</strong> Return: <strong>a well-formed sample that the final judge rejects sends the whole job back — no bulk may start; revise the specification, make a new sample.</strong> Waiting: <strong>a well-formed sample the final judge has not yet watched is awaiting final judgement; bulk must not start early, and nobody may fill in as a substitute judge.</strong></p>
+<p>Part Two writes the whole judgement down hard: the six judgement codes and their priority order, the four conditions for a sample to count, the definition of a completed final judgement, and the sole handling for each kind of fake pass. Anyone (or any AI) handed a sample-first scenario can return a single unique judgement, with no reliance on feel.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>Part Two: The Complete Runbook</h2>
+<h3>1. Sample-First Rules: One Segment First, Then the Batch</h3>
+<ul>
+<li>Sample before bulk: before every batch of bulk production, one sample segment must be produced under the frozen specification; with no sample, no bulk may start.</li>
+<li>The sample is the final form: the sample must be one complete segment in its final delivery form; where the product is a motion product, the sample must be presented in motion — stills, screenshots, and written descriptions do not count as a sample.</li>
+<li>The final judge judges in person: the sample is watched in full, in person, by the final judge, who states the judgement in plain words; a judgement by anyone else, and a pass from an automated check, do not count as a final-judgement pass.</li>
+<li>A pass is what releases bulk: bulk may start only on a plain-words pass by the final judge, with no material change to the specification after that pass; missing either one, bulk must not start.</li>
+<li>No pass means return: a sample that does not pass goes back first — revise the specification, make a new sample, judge it again; never start bulk carrying a rejected sample, and never finish the batch first and talk later.</li>
+</ul>
+<h3>2. Completion Definitions for Sample, Final Judgement, and Release</h3>
+<ul>
+<li>Sample: one complete finished segment produced under the frozen specification, in the same form as the final delivery; exactly one segment, no more.</li>
+<li>Frozen specification: the single specification shared by the sample and the batch, written down hard at sample judgement; changing any item in it that affects the product's direction, content, or form after judgement counts as a material change.</li>
+<li>Final judgement: the final judge personally watches the sample's final form in full and states, in plain words, pass or no pass; watching only part of it, a judgement relayed by someone else, or an automated check result alone do not count as a final judgement.</li>
+<li>A sample counts when: it is a single segment, it is in final form, it follows the frozen specification, and the specification has had no material change after its pass — all four must hold; missing any one, the sample does not count.</li>
+<li>Release of bulk: bulk counts as released only when the sample counts and the final judgement is a plain-words pass; bulk started without release always counts as bulk without a sample.</li>
+</ul>
+<h3>3. Conditions for Each Judgement</h3>
+<ul>
+<li>Undetermined holds when: any of whether a sample exists, the sample's form, the judge's identity, and the final-judgement result is unstated, so that judgement cannot be completed under the rules in Section 1.</li>
+<li>Bulk-without-a-sample interception holds when: there is no sample, yet bulk production has started or has been proposed, and the case is not undetermined.</li>
+<li>Sample-does-not-count holds when: a sample exists, but any of the four conditions — single segment, final form, follows the frozen specification, no material change after its pass — does not hold, and no case above holds.</li>
+<li>Return-for-redo holds when: the sample counts, the final judge has personally watched it in full and stated no pass in plain words, and no case above holds.</li>
+<li>Awaiting final judgement holds when: the sample counts, but the final judge has not yet watched it in full or has not yet stated a judgement, and no case above holds.</li>
+<li>Pass-and-release holds when: the sample counts, the final judge has personally watched it in full and stated a pass in plain words, and no case above holds.</li>
+</ul>
+<h3>4. Judgement Codes and Priority Order</h3>
+<p>For each scenario, check in order and take the first code that holds:</p>
+<ol>
+<li>U Undetermined: any of whether a sample exists, the sample's form, the judge's identity, and the judgement result is unstated → U; no forced judgement, complete the information first and judge again.</li>
+<li>N Bulk-without-a-sample interception: there is no sample, yet bulk has started or has been proposed → N; intercept the bulk, and first make one sample segment under the frozen specification.</li>
+<li>D Sample does not count: the sample is not a single segment, not in final form, does not follow the frozen specification, or the specification changed materially after its pass → D; the sample does not count, remake the sample under the frozen specification.</li>
+<li>F Return for redo: the sample counts and the final judgement is a plain-words no pass → F; no bulk allowed, revise the specification first, make a new sample, and judge it again.</li>
+<li>W Awaiting final judgement: the sample counts and the final judgement is not yet complete → W; bulk must not start early, wait for the final judge in person.</li>
+<li>P Pass and release: the sample counts and the final judgement is a plain-words pass → P; release bulk under the frozen specification.</li>
+</ol>
+<h3>5. Handling the Gaps</h3>
+<ul>
+<li>Make the batch first, add a sample later: handle it as bulk without a sample. The order cannot be reversed; a sample made afterwards does not retroactively approve bulk already started — it is N, intercepted first.</li>
+<li>Stills standing in for now: handle it as a sample that does not count. A motion product submitted only as stills or screenshots fails the form condition — it is D, remake a motion sample.</li>
+<li>An assistant or an automated check passes it first: handle it as awaiting judgement, or as a sample that does not count. A judge who is not the final judge in person makes the final judgement not hold; where the sample's form itself holds it is W, awaiting the final judgement, and where the form also fails it is D.</li>
+<li>Change the specification after the pass, then go bulk: handle it as a sample that does not count. A material change after the pass voids that pass — it is D, remake the sample and judge it again; a change such as wording polish that does not affect the product's direction, content, or form is not a material change.</li>
+</ul>
+<h3>6. Honest Boundaries</h3>
+<ul>
+<li>Keep a record of every judgement: for every sample judgement, record the specification version, the sample's form, the judge, and the result code; writing only "submitted for review" does not count as a completed record.</li>
+<li>Do not inflate the sample count: a sample is exactly one segment; making several segments in place of a final judgement, or calling a small batch a sample, does not count as sample-first.</li>
+<li>The judgement covers release only: this post judges whether bulk may start; it does not judge whether the product itself is good, how the specification should be revised, or the final judge's taste — those are handled elsewhere and are outside this post.</li>
+<li>No proxy for the final judgement: an unjudged sample is unjudged; a pass must never be inferred from someone else's opinion, an automated score, or a record of past passes.</li>
+</ul>
+<h3>7. Common Mistakes</h3>
+<ul>
+<li>Finishing the batch before review: a wrong direction is copied into every piece; before any bulk, make one sample segment and pass the final judgement.</li>
+<li>Stills in place of motion: motion defects appear only in motion; the sample must be in final form — otherwise it is D and does not count.</li>
+<li>A substitute judge: someone who is not the final judge calls it first; a final judgement counts only when the final judge personally watches in full and states it in plain words.</li>
+<li>Quietly changing the specification after the pass: the sample and the batch no longer share one specification; a material change voids the pass — it is D, remake the sample.</li>
+<li>Going bulk on a rejected sample: starting bulk while carrying a returned sample; a no pass is always F — revise the specification and remake the sample first.</li>
+</ul>
+<p>Data date: 2026-12-09. Source material: PlAIground Lab's own sample-first records (one sample segment produced before bulk production, released to bulk only after the final judge personally watched the motion product and passed it, settled 2026-11-29/30), de-identified.</p>
+<p>© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
