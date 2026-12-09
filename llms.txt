@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [樣本先行：量產前先做一段，過了終判才批量（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-09-sample-first-before-bulk/)
+- [Sample First: Make One Segment, Pass the Final Judge, Then Go Bulk (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-09-sample-first-before-bulk/)
+- [Agent edition, 中文：2026-12-09-sample-first-before-bulk](https://blog.plaigroundlab.com/posts/2026-12-09-sample-first-before-bulk.agent.md)
+- [Agent edition, English: 2026-12-09-sample-first-before-bulk](https://blog.plaigroundlab.com/posts/2026-12-09-sample-first-before-bulk.en.agent.md)
 - [燒量工作要分池：貴的腦力只做派工與驗收（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-08-quota-pool-routing/)
 - [Route Bulk Work by Pool: Save the Expensive Brain for Dispatch and Verification (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-08-quota-pool-routing/)
 - [Agent edition, 中文：2026-12-08-quota-pool-routing](https://blog.plaigroundlab.com/posts/2026-12-08-quota-pool-routing.agent.md)
