@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [核准要留原話：轉述的同意不算同意（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-10-approval-original-words/)
+- [Approval Must Keep the Original Words: A Relayed Yes Is Not a Yes (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-10-approval-original-words/)
+- [Agent edition, 中文：2026-12-10-approval-original-words](https://blog.plaigroundlab.com/posts/2026-12-10-approval-original-words.agent.md)
+- [Agent edition, English: 2026-12-10-approval-original-words](https://blog.plaigroundlab.com/posts/2026-12-10-approval-original-words.en.agent.md)
 - [樣本先行：量產前先做一段，過了終判才批量（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-09-sample-first-before-bulk/)
 - [Sample First: Make One Segment, Pass the Final Judge, Then Go Bulk (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-09-sample-first-before-bulk/)
 - [Agent edition, 中文：2026-12-09-sample-first-before-bulk](https://blog.plaigroundlab.com/posts/2026-12-09-sample-first-before-bulk.agent.md)
