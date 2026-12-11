@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [已接受不等於已醒來：派工受理要本體證據（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-11-dispatch-acceptance-evidence/)
+- [Accepted Is Not Awake: Dispatch Acceptance Needs Evidence From the Executor Itself (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-11-dispatch-acceptance-evidence/)
+- [Agent edition, 中文：2026-12-11-dispatch-acceptance-evidence](https://blog.plaigroundlab.com/posts/2026-12-11-dispatch-acceptance-evidence.agent.md)
+- [Agent edition, English: 2026-12-11-dispatch-acceptance-evidence](https://blog.plaigroundlab.com/posts/2026-12-11-dispatch-acceptance-evidence.en.agent.md)
 - [核准要留原話：轉述的同意不算同意（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-10-approval-original-words/)
 - [Approval Must Keep the Original Words: A Relayed Yes Is Not a Yes (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-10-approval-original-words/)
 - [Agent edition, 中文：2026-12-10-approval-original-words](https://blog.plaigroundlab.com/posts/2026-12-10-approval-original-words.agent.md)
