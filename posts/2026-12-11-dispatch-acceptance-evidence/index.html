@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>已接受不等於已醒來：派工受理要本體證據 — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="已接受不等於已醒來：派工受理要本體證據">
+<link rel="canonical" href="https://blog.plaigroundlab.com/posts/2026-12-11-dispatch-acceptance-evidence/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-11-dispatch-acceptance-evidence/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-11-dispatch-acceptance-evidence/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/">文章</a>
+      <a href="https://plaigroundlab.com">入口首頁</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="#" aria-pressed="true" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="/en/posts/2026-12-11-dispatch-acceptance-evidence/" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-11">2026-12-11</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">已接受不等於已醒來：派工受理要本體證據</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d36.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">給你的 AI：本篇另備乾淨 Markdown 的 agent 版，讀了就能照著做——<a href="/posts/2026-12-11-dispatch-acceptance-evidence.agent.md">中文版</a>・<a href="/posts/2026-12-11-dispatch-acceptance-evidence.en.agent.md">English</a></div>
+    <div class="post-body">
+
+<h2>前段：寫給人看的故事</h2>
+<p>派工最容易騙過人的，是一句很快回來的「已接受」。任務送出，管道立刻回覆已接受，聊天室裡也即時跳出已收到——畫面看起來一切順利，派工的人把狀態記成已受理，轉身去做別的事。可是這兩句話證明的是訊息送達，不是執行者本體已經醒來、讀過任務、接下了單。管道活著，和執行者醒著，是兩件不同的事。</p>
+<p>我們在一次派工受理實查裡就遇過這個落差：即時回覆的已接受掩蓋了執行者本體其實未醒，任務靜靜躺著，沒有人真的開始做；數小時後，真相才由正式回報浮現。損失不是一次失敗，而是數小時的假安心——如果當下就知道未受理，追蹤或備援都能立刻啟動；誤以為已受理，連追都不會追。</p>
+<p>定版紀律是：<strong>派工管道回覆已接受、聊天室即時回覆已收到，都只證明訊息送達，不證明執行者本體已醒來接單；受理成立只認本體證據——執行者自有管道的受理紀錄，或執行者本體的正式開工回報；每一張派工單都要宣告受理期限，期限內無本體證據就是未受理、持續追蹤，逾限仍無本體證據就升級或啟動備援；派工當下即向委託方回報受理狀態，不準派完就沉默。</strong></p>
+<p>這篇的定版處置分三段。分辨：<strong>只有管道已接受或即時回覆、卻被宣稱或記錄為已受理，是假受理，先更正為未受理再追蹤。</strong>守期限：<strong>期限內無本體證據且未宣稱已受理，判定是等待本體證據；逾宣告期限仍無本體證據，不再等，升級或啟動備援。</strong>回報：<strong>派工當下沒有向委託方回報受理狀態，即使本體證據後來成立，也先補回報，判定才可能往下走。</strong></p>
+<p>後段把整套判定寫死：六種判定代碼與優先序、本體證據的成立條件、受理期限未宣告時的處理，以及各種假受理的唯一處置。任何人（或任何 AI）拿到一個派工受理情境，都能給出唯一判定，不靠感覺。</p>
+<p>PlAIground Lab 的其他產品：<a href="https://plaigroundlab.com">入口首頁</a>｜<a href="https://ideal-type.plaigroundlab.com">理想型</a>｜<a href="https://computequote.plaigroundlab.com/">ComputeQuote</a>｜<a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></p>
+<hr />
+<h2>以下為完整 runbook</h2>
+<h3>1. 受理本體證據規則：只認執行者本體</h3>
+<ul>
+<li>送達不等於受理：派工管道回覆已接受、聊天室即時回覆已收到或已接受、自動確認訊息，都只證明訊息送達管道，不證明執行者本體已醒來接單。</li>
+<li>受理只認本體證據：本體證據只有兩種——執行者自有管道留下的受理紀錄，或執行者本體發出的正式開工回報；兩者都必須能對應到這一張任務。管道回覆與即時回覆無論多快、多肯定，都不是本體證據。</li>
+<li>每一張派工單宣告受理期限：派工單明文寫出受理期限，判定以宣告期限為界；未宣告期限的派工單，在無本體證據時無法分辨還在等還是已經逾限，照無法判定處理，先補宣告期限再判定。</li>
+<li>逾限就升級：逾宣告期限仍無本體證據，不準繼續靜等——升級追蹤或啟動備援執行者，並把逾限事實記入紀錄。</li>
+<li>派工當下即回報：派工送出的當下，就向委託方回報已派工、當時的受理狀態與宣告期限；派完沉默、等有結果再說，都算未回報受理狀態。</li>
+</ul>
+<h3>2. 本體證據、管道回覆與受理的完成定義</h3>
+<ul>
+<li>本體證據：執行者自有管道的受理紀錄，或執行者本體的正式開工回報，且能對應到這一張任務；由管道、聊天室或自動機制代發的訊息不是本體證據。</li>
+<li>管道回覆：派工管道的已接受、聊天室的即時已收到或已接受、自動確認訊息；只能證明送達，只能當線索，不能當受理憑據。</li>
+<li>受理成立：本體證據存在且對應本任務，受理才成立；只有管道回覆、或連管道回覆都沒有，受理都不成立。</li>
+<li>受理期限：派工單明文宣告的期限；判定當下未逾期限為期限內，已逾期限為逾限。未宣告者視為期限未明。</li>
+<li>回報受理狀態：派工當下已向委託方回報已派工、當時受理狀態與宣告期限；三項缺任何一項，或根本未回報，都算未回報。</li>
+</ul>
+<h3>3. 判定成立條件</h3>
+<ul>
+<li>無法判定的成立：受理紀錄讀不到，或派工是否已送出、本體證據是否存在任一未明，或無本體證據且受理期限未宣告或是否逾限未明，致使無法照第 1 節規則完成判定。</li>
+<li>逾限無本體證據的成立：無本體證據，且判定當下已逾派工單宣告的受理期限，且不屬無法判定。</li>
+<li>未回報受理狀態的成立：派工已送出，明文未在派工當下向委託方回報受理狀態，且不屬以上各項。</li>
+<li>管道假受理的成立：無本體證據、尚在期限內，卻已宣稱或記錄為已受理，其憑據至多是管道回覆，且不屬以上各項。</li>
+<li>等待本體證據的成立：無本體證據、尚在期限內、未宣稱已受理，正在等待或追蹤，且不屬以上各項。</li>
+<li>本體證據成立的成立：本體證據存在且對應本任務，且不屬以上各項。</li>
+</ul>
+<h3>4. 判定代碼與優先序</h3>
+<p>對每個情境依序檢查，取第一個成立的代碼：</p>
+<ol>
+<li>U 無法判定：紀錄讀不到，或派工是否送出、本體證據是否存在未明，或無本體證據且期限未宣告或是否逾限未明 → U，不準硬判，先補齊紀錄與期限再判定。</li>
+<li>O 逾限無本體證據：無本體證據且已逾宣告期限 → O，不再靜等，升級追蹤或啟動備援，並記下逾限事實。</li>
+<li>R 未回報受理狀態：派工已送出、明文未向委託方回報受理狀態 → R，先補回報已派工、受理狀態與期限，再重新判定。</li>
+<li>A 管道假受理：無本體證據、期限內、卻已宣稱或記錄為已受理，憑據至多是管道回覆 → A，更正為未受理，持續追蹤本體證據。</li>
+<li>W 等待本體證據：無本體證據、期限內、未宣稱已受理 → W，守著宣告期限等待並追蹤，逾限即轉 O。</li>
+<li>P 本體證據成立：本體證據存在且對應本任務 → P，受理成立，照任務進度追蹤執行。</li>
+</ol>
+<h3>5. 落差處置</h3>
+<ul>
+<li>管道回覆很快又肯定：照管道回覆處理。速度與語氣不改變憑據性質；被記成已受理歸 A，未宣稱已受理歸 W。</li>
+<li>聊天室即時說已收到：照管道回覆處理。即時回覆證明聊天室活著，不證明執行者本體醒著，仍須等本體證據。</li>
+<li>逾限之後本體證據才出現：照判定當下處理。判定當下本體證據已存在且已回報，歸 P；逾限的歷程另外記入紀錄，不改寫成準時受理。</li>
+<li>派工單沒寫受理期限：照期限未明處理。無本體證據時歸 U，先補宣告期限；本體證據已存在時，期限不影響受理成立，照其餘條件判定。</li>
+</ul>
+<h3>6. 誠實邊界</h3>
+<ul>
+<li>判定軌跡要留紀錄：每一筆派工判定都要記下任務、本體證據出處或其缺漏、宣告期限與結果代碼；只寫已派工不算完成紀錄。</li>
+<li>管道回覆不準升級：同一個已接受被多個成員重複引用、或管道重送多次確認，都不會變成本體證據；引用次數不改變憑據性質。</li>
+<li>判定範圍只到受理：本篇判定任務有沒有被執行者本體接下，不判定執行品質、進度快慢或成果好壞；那些另行處理，不在本篇範圍。</li>
+<li>未受理不準寫成進行中：沒有本體證據的任務一律不準寫成已受理或進行中；照代碼寫明等待、假受理或逾限。</li>
+</ul>
+<h3>7. 常見錯誤清單</h3>
+<ul>
+<li>把管道已接受記成已受理：送達被當成接單，數小時後才發現本體未醒；歸 A。</li>
+<li>聊天室即時回覆就放心：聊天室活著不等於執行者醒著；無本體證據仍是未受理。</li>
+<li>派工單不寫受理期限：無本體證據時分不出等待與逾限；歸 U，先補期限。</li>
+<li>逾限還靜等：期限過了仍說再等等看；歸 O，升級或備援。</li>
+<li>派完不回報：委託方不知道已派工、也不知道受理狀態；歸 R，先補回報。</li>
+</ul>
+<p>資料日期：2026-12-11。素材來源：PlAIground Lab 自家派工受理實查紀錄（2026-12-03，即時回覆已接受掩蓋執行者本體未醒、數小時後才由正式回報浮現，定版為受理須本體證據），去識別化整理。</p>
+<p>© PlAIground Lab。本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">你的理想型，長什麼樣子？</p>
+  <p class="housead-body">兩張臉選一張，一輪一輪選出你的偏好，最後生成你的理想型。</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">去玩理想型 →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">入口首頁</a></li><li><a href="https://ideal-type.plaigroundlab.com">理想型</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. 本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
