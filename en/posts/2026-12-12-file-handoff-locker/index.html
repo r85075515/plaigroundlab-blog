@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File Handoff by Locker: Just Drop It in the Shared Cloud, No Complicated Pickup — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="File Handoff by Locker: Just Drop It in the Shared Cloud, No Complicated Pickup">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-12-12-file-handoff-locker/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-12-file-handoff-locker/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-12-file-handoff-locker/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-12-12-file-handoff-locker/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-12">2026-12-12</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">File Handoff by Locker: Just Drop It in the Shared Cloud, No Complicated Pickup</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d37.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-12-12-file-handoff-locker.en.agent.md">English</a> · <a href="/posts/2026-12-12-file-handoff-locker.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story, for Humans</h2>
+<p>A file handoff is a simple thing to begin with: both sides already have an agreed shared cloud folder, the sender drops the file in, and the recipient picks it up by location. What actually makes it hard is usually not the file, but designing a separate, complicated pickup scheme for a single handoff. The steps look formal, yet they do not put the file in the other side's hands any sooner; the shared folder was usable all along, and a simple thing has been made dumb.</p>
+<p>We were corrected on exactly this in an audit of a file handoff: the pickup practice had been overly formal, and the principal settled the proper route as dropping the file in the shared cloud for self-pickup. The point is not how completely the flow is written, but whether the file has really landed in the shared location both sides agreed on, and whether it opens. A file that is not yet in the locker is not a completed handoff, however formal the pickup design.</p>
+<p>The settled discipline: <strong>file handoff goes by locker — place the file directly in the shared cloud folder both sides agreed on, tell the other side the exact location, and let them pick it up by location; where the shared folder is usable, do not design a separate, complicated dedicated pickup flow for a single handoff; a handoff holds by the file actually landing in the agreed shared location, opening, and the exact location having been told.</strong></p>
+<p>This post's settled handling has three parts. Block the over-design: <strong>where the file has not yet been placed in the shared location and the plan still requires extra dedicated pickup steps although the shared folder is usable, block it first and go by locker instead — place the file directly in the shared location and tell the location.</strong> Trust the object itself: <strong>a handoff claimed complete while the file is not in the agreed shared location is a false handoff; a file in the locker that will not open, is damaged, or is incomplete is not an established handoff either.</strong> Make up the telling: <strong>where the file is in the shared location and opens, but plainly the other side was not told the exact location, tell it first, before the judgement can move on.</strong></p>
+<p>Part Two writes the whole judgement down hard: the seven judgement codes and their priority order, the conditions for a locker handoff, the handling of unstated information and of matters a scenario does not mention, and the sole handling for each kind of false handoff. Anyone (or any AI) handed a file-handoff scenario can return a single unique judgement, with no reliance on feel.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>Part Two: The Complete Runbook</h2>
+<h3>1. Locker Handoff Rules: Drop It in the Shared Cloud, Pick It Up by Location</h3>
+<ul>
+<li>The locker is the proper route: where both sides already have an agreed shared cloud folder and both can access it, the sender places the file directly in the agreed shared location and the recipient picks it up by the exact location told; a scenario that does not mention the shared folder is taken to meet this premise.</li>
+<li>No complicated pickup: where the shared folder is usable, a single handoff gets no extra dedicated pickup steps — for example a dedicated pickup code, manual release, a new tool or a new account, or a flow built just for that one handoff; such a plan, while the file has not yet been placed, is always blocked in favour of the locker.</li>
+<li>Trust the actual location, not the claim: a handoff is measured by the file actually landing in the agreed shared location; a file only on a local machine, only in some other location, or only said to have been sent, counts as not yet placed in the agreed shared location.</li>
+<li>It counts as handed over only if it opens: being in the shared location is not enough — the file must open, and must not be damaged or incomplete; a file already in the shared location whose openability is unstated must not be guessed at, and is handled as undetermined.</li>
+<li>Tell the exact location after placing: once the file is placed, tell the other side the exact location from which the file can be found directly; where plainly it was not told, make up the telling first, then judge again.</li>
+<li>Keep the unstated and the defaults apart: an unreadable record, whether the file is in the shared location unstated, or the file already in the shared location with its openability unstated, is handled as undetermined; a scenario that does not mention telling the location is taken to have told it, one that does not mention dedicated pickup steps is taken to have none with the plan treated as simple placement, and one that does not mention a claim of completion is taken to have claimed none.</li>
+</ul>
+<h3>2. Completion Definitions: The Agreed Shared Location, Actual Placement, and the Handoff</h3>
+<ul>
+<li>Agreed shared location: the location in the shared cloud folder both sides agreed on beforehand, accessible to both; the shared location in this post always means that agreed location, and some other shared location does not count.</li>
+<li>Actual placement: the file actually landing in the agreed shared location; a file only on a local machine, only in some other location, or only said to have been sent, is not actual placement.</li>
+<li>Opens: the file can be opened, and is not damaged or incomplete; a scenario that states in plain words that it opens, with no mention of damage or incompleteness, is taken to meet this definition.</li>
+<li>Dedicated pickup steps: extra pickup steps required although the shared folder is usable — for example a dedicated pickup code, manual release, a new tool or a new account, or a flow built just for a single handoff; simply placing the file in the shared location and telling the location is not a dedicated pickup step.</li>
+<li>Exact location told: the other side has been told the exact location from which the file can be found directly; a scenario that does not mention telling the location is taken to have told it, and only a plainly missing telling counts as not told.</li>
+<li>Handoff established: only where all three hold — the file actually in the agreed shared location, opening, and the other side told the exact location.</li>
+</ul>
+<h3>3. Conditions for Each Judgement</h3>
+<ul>
+<li>Undetermined holds when: the record cannot be read, or whether the file is in the shared location is unstated, or the file is already in the shared location but whether it opens is unstated, so the judgement under Section 1 cannot be completed.</li>
+<li>Over-design blocked holds when: the file has not yet been placed in the shared location, and the plan still requires extra dedicated pickup steps although the shared folder is usable, and the case is not undetermined.</li>
+<li>False handoff holds when: the handoff has been claimed complete, but the file is not in the agreed shared location, and none of the above applies.</li>
+<li>In the locker but will not open holds when: the file is in the shared location, but will not open, is damaged, or is incomplete, and none of the above applies.</li>
+<li>Location not told holds when: the file is in the shared location and opens, but plainly the other side was not told the exact location, and none of the above applies.</li>
+<li>Waiting to be placed holds when: the file has not yet been placed, no completion has been claimed, and the plan is simply to place it in the shared location with no dedicated pickup steps, and none of the above applies.</li>
+<li>Handoff established holds when: the file is actually in the agreed shared location, opens, and the exact location has been told, and none of the above applies.</li>
+</ul>
+<h3>4. Judgement Codes and Priority Order</h3>
+<p>Check each scenario in order and take the first code that holds:</p>
+<ol>
+<li>U Undetermined: the record cannot be read, or whether the file is in the shared location is unstated, or the file is already in the shared location but whether it opens is unstated → U; never force a judgement — complete the record, the location, and the openability first.</li>
+<li>O Over-design blocked: the file has not yet been placed in the shared location, and the plan still requires extra dedicated pickup steps although the shared folder is usable → O; block the complicated pickup and go by locker instead — place the file directly in the shared location and tell the location.</li>
+<li>F False handoff: the handoff has been claimed complete, but the file is not in the agreed shared location, and the case is not U or O → F; correct it to not yet handed off, place the file actually in the agreed shared location, then judge again.</li>
+<li>B In the locker but will not open: the file is in the shared location, but will not open, is damaged, or is incomplete → B; replace it with a file that opens and is complete, then judge again.</li>
+<li>N Location not told: the file is in the shared location and opens, but plainly the other side was not told the exact location → N; first make up the telling of the exact location, then judge again.</li>
+<li>W Waiting to be placed: the file has not yet been placed, no completion has been claimed, and the plan is simply to place it in the shared location with no dedicated pickup steps → W; place it in the shared location as planned and tell the location.</li>
+<li>P Handoff established: the file is actually in the agreed shared location, opens, and the exact location has been told → P; the handoff holds — the other side picks it up by location.</li>
+</ol>
+<h3>5. Handling the Gaps</h3>
+<ul>
+<li>Claimed complete and over-designed at once: where the file has not yet been placed and the plan still requires dedicated pickup steps, the case is O first by priority even if completion has been claimed — block the complicated pickup and place the file directly in the shared location; only where O does not hold does F come into turn.</li>
+<li>A complicated plan raised only after placement: O is limited to a file not yet placed; once the file is already in the shared location it is never O, and the actual state decides — will not open is B, plainly not told the location is N, opens and told is P.</li>
+<li>Only on a local machine, in some other location, or only said to have been sent: treat it as not yet placed in the agreed shared location; a plan with dedicated pickup steps is O, a claim of completion with no dedicated pickup steps is F, and no claim of completion with a simple plan is W.</li>
+<li>In the locker but openability unstated: treat it as undetermined, U; a file that can be seen is not thereby a file that opens — confirm the openability first, then judge.</li>
+<li>Opens but incomplete: treat it as in the locker but will not open, B; the definition of opening includes not being damaged or incomplete.</li>
+<li>Matters a scenario does not mention: telling the location not mentioned is taken as told, dedicated pickup steps not mentioned as none, and a claim of completion not mentioned as no claim; but whether the file is in the shared location, and, once it is, whether it opens, are outside these defaults — unstated, the case is U.</li>
+</ul>
+<h3>6. Honest Boundaries</h3>
+<ul>
+<li>The judgement trail is recorded: every handoff judgement records the file, the agreed shared location, whether it was actually placed, whether it opens, whether the exact location was told, and the result code; "sent" alone is not a completed record.</li>
+<li>A claim never upgrades: the same "sent" quoted many times, or a flow written ever so formally, does not become a file actually landing in the shared location; repetition and formality do not change the state of the object itself.</li>
+<li>The judgement ends at the handoff: this post judges whether the file was actually handed over to the agreed shared location, whether it opens, and whether the location was told, not the quality of the file's contents, and not whether the other side used it afterwards; those are handled separately.</li>
+<li>Anything short of established is never written as handed off: a handoff short of P is never written as completed; it is written by its code as undetermined, over-design blocked, false handoff, in the locker but will not open, location not told, or waiting to be placed.</li>
+</ul>
+<h3>7. Common Errors</h3>
+<ul>
+<li>Designing a dedicated pickup although the shared folder is usable: a pickup code, manual release, or a new tool added for a single handoff while the file has not yet been placed — O, go by locker instead.</li>
+<li>Claiming completion while the file is only on a local machine: "sent" has been said, yet the agreed shared location holds no file — F.</li>
+<li>Dropping it in the locker without checking: the file is in the shared location but damaged or incomplete — B.</li>
+<li>Placing it without saying where: the file opens, yet the other side does not know the exact location — N, make up the telling first.</li>
+<li>Judging completion without confirming whether it opens: already in the shared location, openability unstated — U, confirm first, then judge.</li>
+<li>Writing not yet placed as handed off: a simple plan, no claim of completion, the file not yet placed — that is only waiting to be placed, W.</li>
+</ul>
+<p>Data date: 2026-12-12. Source material: PlAIground Lab's own file-handoff audit records (2026-12-03, the principal correcting an overly formal pickup practice, settled as dropping the file in the shared cloud for self-pickup), de-identified.</p>
+<p>© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
