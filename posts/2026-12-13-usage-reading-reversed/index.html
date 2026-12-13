@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用量讀數反了先查讀取邏輯：儀表板數字要對照原始介面 — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="用量讀數反了先查讀取邏輯：儀表板數字要對照原始介面">
+<link rel="canonical" href="https://blog.plaigroundlab.com/posts/2026-12-13-usage-reading-reversed/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-13-usage-reading-reversed/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-13-usage-reading-reversed/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/">文章</a>
+      <a href="https://plaigroundlab.com">入口首頁</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="#" aria-pressed="true" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="/en/posts/2026-12-13-usage-reading-reversed/" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-13">2026-12-13</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">用量讀數反了先查讀取邏輯：儀表板數字要對照原始介面</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d38.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">給你的 AI：本篇另備乾淨 Markdown 的 agent 版，讀了就能照著做——<a href="/posts/2026-12-13-usage-reading-reversed.agent.md">中文版</a>・<a href="/posts/2026-12-13-usage-reading-reversed.en.agent.md">English</a></div>
+    <div class="post-body">
+
+<h2>前段：寫給人看的故事</h2>
+<p>儀表板最容易騙過人的，不是數字缺席，而是數字好端端地在那裡、標籤卻對錯了欄。用量同步腳本照舊的頁面結構讀數，頁面改版之後，欄位位置變了，腳本還是照舊位置抓值，於是把已用與剩餘讀反：儀表板一度顯示幾乎用滿，看起來像用量真的暴衝，實際上只是兩個數字交換了名字。</p>
+<p>我們在一次用量表讀數反轉的實查裡碰過這件事：回到原始介面逐欄對照，剩餘其實充足，反轉出在同步腳本的讀取邏輯，不在用量本身；欄位對應在同小時內修正並複驗。重點不在儀表板顯示得多肯定，而在它的已用與剩餘，有沒有對得上原始介面同一對象、同一池、同一週期的標籤。</p>
+<p>定版紀律是：<strong>凡用量讀數出現不合理的劇烈跳變，先對照原始介面並查讀取邏輯的欄位對應，不準照未驗讀數做決策或回報；已對照且儀表板與原始介面不符者，停用該讀數、修欄位對應、複驗後才恢復。</strong></p>
+<p>這篇的定版處置分三段。認異常：<strong>明文不合理的劇烈跳變，或與上一筆可信讀數相比已用比例變化達三十個百分點以上，或已用加剩餘偏離一百超過一個百分點，任一成立就是異常跳變。</strong>對原始介面：<strong>對照完成只認實查原始介面同一對象、同一池、同一週期，逐欄對照已用與剩餘標籤；異常還沒對照，就不準照該讀數決策或回報。</strong>分真假：<strong>已對照且相符，異常是真的；已對照卻不符，包括已用與剩餘反轉，是讀數錯誤，停用、修欄位對應、複驗後才恢復。</strong></p>
+<p>後段把整套判定寫死：六種判定代碼與優先序、異常跳變與原始介面對照的成立條件、資訊未明與情境未提及事項的處理，以及錯誤讀數的唯一處置。任何人（或任何 AI）拿到一個用量讀數情境，都能給出唯一判定，不靠感覺。</p>
+<p>PlAIground Lab 的其他產品：<a href="https://plaigroundlab.com">入口首頁</a>｜<a href="https://ideal-type.plaigroundlab.com">理想型</a>｜<a href="https://computequote.plaigroundlab.com/">ComputeQuote</a>｜<a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></p>
+<hr />
+<h2>以下為完整 runbook</h2>
+<h3>1. 用量讀數規則：異常先對原始介面，再查讀取邏輯</h3>
+<ul>
+<li>儀表板是二手讀數：儀表板上的已用與剩餘，是同步腳本照欄位對應抓回來的結果；原始介面同一對象、同一池、同一週期的標籤，才是對照的基準。</li>
+<li>異常跳變先停手：讀數出現異常跳變時，先對照原始介面並查讀取邏輯的欄位對應；對照完成之前，不準照該讀數做決策或回報。</li>
+<li>門檻寫死：明文不合理的劇烈跳變，或與上一筆可信讀數相比已用比例變化達三十個百分點以上，或已用加剩餘偏離一百超過一個百分點，任一成立，異常跳變成立。</li>
+<li>對照要逐欄：原始介面對照完成，只認實查原始介面同一對象、同一池、同一週期，逐欄對照已用與剩餘標籤；看別的對象、別的池、別的週期，或只看總數沒對標籤，都算對照未完成。</li>
+<li>不符就停用：已對照且儀表板與原始介面不符，包括已用與剩餘反轉，不論有無異常，都停用該讀數、修欄位對應、複驗後才恢復；不準把錯誤讀數換個說法繼續用。</li>
+<li>未明與預設分開：紀錄讀不到、異常有無未明、異常存在但是否已對照未明、或已對照但相符與否未明，照無法判定處理；情境未提及決策或回報意圖者視為無，未提及紀錄讀不到者視為讀得到。無異常時是否已對照未明，不判無法判定。</li>
+</ul>
+<h3>2. 異常跳變、原始介面對照與讀數的完成定義</h3>
+<ul>
+<li>異常跳變：明文不合理的劇烈跳變，或與上一筆可信讀數相比已用比例變化達三十個百分點以上，或已用加剩餘偏離一百超過一個百分點，任一成立即為異常存在。</li>
+<li>無異常：情境明文無異常跳變，或明文事實足以確認以上三項無一成立。情境既不能判定異常存在、也不能判定無異常者，異常有無未明。</li>
+<li>原始介面對照完成：實查原始介面同一對象、同一池、同一週期，逐欄對照已用與剩餘標籤，三項同一與逐欄對照齊全才算完成；缺任一者算對照未完成，照未對照處理。</li>
+<li>相符：對照完成後，儀表板的已用與剩餘逐欄對得上原始介面的標籤與數值。</li>
+<li>不符：對照完成後，儀表板的已用或剩餘對不上原始介面，包括已用與剩餘反轉。</li>
+<li>決策或回報意圖：明文要照該讀數做決策或回報，才算意圖成立；情境未提及者視為無。</li>
+</ul>
+<h3>3. 判定成立條件</h3>
+<ul>
+<li>無法判定的成立：紀錄讀不到，或異常有無未明，或異常存在但是否已對照未明，或已對照但相符與否未明，致使無法照第 1 節規則完成判定。無異常且是否已對照未明者，不屬本項。</li>
+<li>讀數錯誤確認的成立：已對照，且儀表板與原始介面不符，包括已用與剩餘反轉，不論有無異常，且不屬無法判定。</li>
+<li>未驗讀數決策攔下的成立：異常存在、未對照，且明文要照該讀數做決策或回報，且不屬以上各項。</li>
+<li>待對照的成立：異常存在、未對照，且未明文要照該讀數做決策或回報，且不屬以上各項。</li>
+<li>異常已驗為真的成立：異常存在，已對照且相符，且不屬以上各項。</li>
+<li>正常可用的成立：無異常，且未對照、是否已對照未明、或已對照且相符，且不屬以上各項。</li>
+</ul>
+<h3>4. 判定代碼與優先序</h3>
+<p>對每個情境依序檢查，取第一個成立的代碼：</p>
+<ol>
+<li>U 無法判定：紀錄讀不到，或異常有無未明，或異常存在但是否已對照未明，或已對照但相符與否未明 → U，不準硬判，先補齊紀錄、異常有無、對照狀態與相符與否再判定。無異常且是否已對照未明者，不歸 U。</li>
+<li>E 讀數錯誤確認：已對照，且儀表板與原始介面不符，包括已用與剩餘反轉，不論有無異常，且不屬 U → E，停用該讀數、修讀取邏輯的欄位對應、複驗後才恢復。</li>
+<li>B 未驗讀數決策攔下：異常存在、未對照，且明文要照該讀數做決策或回報，且不屬以上各項 → B，攔下決策與回報，先對照原始介面並查欄位對應。</li>
+<li>W 待對照：異常存在、未對照，且未明文要照該讀數做決策或回報，且不屬以上各項 → W，先對照原始介面，對照完成前不準照該讀數決策或回報。</li>
+<li>V 異常已驗為真：異常存在，已對照且相符，且不屬以上各項 → V，異常是真的，照已驗讀數處理。</li>
+<li>P 正常可用：無異常，且未對照、是否已對照未明、或已對照且相符，且不屬以上各項 → P，讀數正常可用。</li>
+</ol>
+<h3>5. 落差處置</h3>
+<ul>
+<li>無異常但已對照不符：照讀數錯誤確認處理，歸 E；異常門檻沒觸發，不代表欄位對應是對的，已對照不符不論有無異常都先歸 E。</li>
+<li>無異常且是否已對照未明：不歸 U，歸 P；只有異常存在時，對照狀態未明才歸 U。但已對照但相符與否未明者，不論有無異常，歸 U。</li>
+<li>異常存在、未對照，又想先回報再說：明文要照該讀數做決策或回報者歸 B，先攔下；沒有明文意圖者歸 W，待對照。情境未提及意圖者，視為無意圖。</li>
+<li>對照了別的池或別的週期：對照未完成，照未對照處理；異常存在時再看有無明文決策或回報意圖，分歸 B 或 W。</li>
+<li>已用加剩餘對不上一百：偏離一百超過一個百分點，異常跳變成立；不準把缺口當四捨五入帶過，先對照原始介面。</li>
+<li>情境有事項未提及：未提及決策或回報意圖者視為無，未提及紀錄讀不到者視為讀得到；但異常有無、異常存在時的對照狀態、已對照時的相符與否，不在此預設之內，未明即歸 U。</li>
+</ul>
+<h3>6. 誠實邊界</h3>
+<ul>
+<li>判定軌跡要留紀錄：每一筆讀數判定都要記下對象、池、週期、儀表板的已用與剩餘、異常有無、是否已對照原始介面、相符與否與結果代碼；只寫數字不算完成紀錄。</li>
+<li>讀數不準升級：同一筆錯誤讀數被重複引用多次、或儀表板顯示得再肯定，都不會變成對得上原始介面的讀數；引用次數與顯示方式不改變欄位對應。</li>
+<li>判定範圍只到讀數可信度：本篇判定讀數有無異常、有沒有對照原始介面、相符與否，不判定用量該怎麼分配，也不判定頁面為什麼改版；那些另行處理，不在本篇範圍。</li>
+<li>未驗不準寫成事實：未達 V 或 P 的讀數，一律不準寫成已確認的用量；照代碼寫明無法判定、讀數錯誤確認、未驗讀數決策攔下或待對照。</li>
+</ul>
+<h3>7. 常見錯誤清單</h3>
+<ul>
+<li>儀表板顯示幾乎用滿就先回報：異常存在、未對照、明文要照該讀數回報；歸 B，先攔下對原始介面。</li>
+<li>已用與剩餘反轉還繼續用：已對照不符卻不停用；歸 E，停用、修欄位對應、複驗後才恢復。</li>
+<li>異常跳變擱著不對照：異常存在、未對照、無明文決策或回報意圖；歸 W，先對照原始介面。</li>
+<li>對照相符還懷疑腳本：異常存在、已對照且逐欄相符；歸 V，異常是真的，照已驗讀數處理。</li>
+<li>異常有無沒寫就硬判：情境不能判定異常有無；歸 U，先補齊再判定。</li>
+<li>無異常卻因對照狀態未明判無法判定：無異常且是否已對照未明；歸 P，不歸 U。</li>
+</ul>
+<p>資料日期：2026-12-13。素材來源：PlAIground Lab 自家用量表讀數反轉實查紀錄（2026-12-05，頁面改版致同步腳本把已用與剩餘讀反、同小時內修正並複驗），去識別化整理。</p>
+<p>© PlAIground Lab。本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">你的理想型，長什麼樣子？</p>
+  <p class="housead-body">兩張臉選一張，一輪一輪選出你的偏好，最後生成你的理想型。</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">去玩理想型 →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">入口首頁</a></li><li><a href="https://ideal-type.plaigroundlab.com">理想型</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. 本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
