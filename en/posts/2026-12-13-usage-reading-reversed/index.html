@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Usage Readings Flip, Check the Reading Logic First: Dashboard Numbers Must Be Checked Against the Original Interface — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="When Usage Readings Flip, Check the Reading Logic First: Dashboard Numbers Must Be Checked Against the Original Interface">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-12-13-usage-reading-reversed/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-13-usage-reading-reversed/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-13-usage-reading-reversed/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-12-13-usage-reading-reversed/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-13">2026-12-13</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">When Usage Readings Flip, Check the Reading Logic First: Dashboard Numbers Must Be Checked Against the Original Interface</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d38.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-12-13-usage-reading-reversed.en.agent.md">English</a> · <a href="/posts/2026-12-13-usage-reading-reversed.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story, for Humans</h2>
+<p>The thing most likely to fool you in a dashboard is not a missing number, but a number sitting there in good order with its label matched to the wrong field. A usage sync script reads by the old page structure; after the page is redesigned, the fields have moved, yet the script still grabs values from the old positions, and so reads used and remaining in reverse: the dashboard for a while shows nearly full, looking as if usage really had surged, when in fact two numbers have only swapped names.</p>
+<p>We met exactly this in an audit of a reversed usage reading: checked field by field against the original interface, the remaining usage was in fact ample — the reversal was in the sync script's reading logic, not in the usage itself — and the field mapping was fixed and reverified within the same hour. The point is not how confidently the dashboard displays its numbers, but whether its used and remaining match the labels of the original interface for the same target, the same pool, and the same cycle.</p>
+<p>The settled discipline: <strong>wherever a usage reading shows an unreasonable, violent jump, check it against the original interface and inspect the reading logic's field mapping first, and never decide or report from an unverified reading; where the check is done and the dashboard does not match the original interface, take that reading out of use, fix the field mapping, and restore it only after reverification.</strong></p>
+<p>This post's settled handling has three parts. Recognise the anomaly: <strong>a plainly unreasonable, violent jump, or a used share changed by thirty percentage points or more against the last trusted reading, or used plus remaining deviating from one hundred by more than one percentage point — any one of these is an anomalous jump.</strong> Check the original interface: <strong>a completed check counts only on actually inspecting the original interface for the same target, the same pool, and the same cycle, comparing the used and remaining labels field by field; until an anomaly has been checked, never decide or report from that reading.</strong> Separate the real from the false: <strong>checked and matching, the anomaly is real; checked and not matching, including used and remaining reversed, it is a reading error — take it out of use, fix the field mapping, and restore it only after reverification.</strong></p>
+<p>Part Two writes the whole judgement down hard: the six judgement codes and their priority order, the conditions for an anomalous jump and for checking the original interface, the handling of unstated information and of matters a scenario does not mention, and the sole handling for an erroneous reading. Anyone (or any AI) handed a usage-reading scenario can return a single unique judgement, with no reliance on feel.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>Part Two: The Complete Runbook</h2>
+<h3>1. Usage Reading Rules: On an Anomaly, Check the Original Interface First, Then the Reading Logic</h3>
+<ul>
+<li>The dashboard is a second-hand reading: the used and remaining on the dashboard are what the sync script grabbed by its field mapping; the labels of the original interface, for the same target, the same pool, and the same cycle, are the baseline for the check.</li>
+<li>Stop first on an anomalous jump: where a reading shows an anomalous jump, check it against the original interface and inspect the reading logic's field mapping first; before the check is complete, never decide or report from that reading.</li>
+<li>The thresholds are written down hard: a plainly unreasonable, violent jump, or a used share changed by thirty percentage points or more against the last trusted reading, or used plus remaining deviating from one hundred by more than one percentage point — any one of these establishes an anomalous jump.</li>
+<li>The check goes field by field: a completed check of the original interface counts only on actually inspecting the original interface for the same target, the same pool, and the same cycle, comparing the used and remaining labels field by field; looking at another target, another pool, or another cycle, or looking only at a total without comparing the labels, counts as a check not completed.</li>
+<li>A mismatch takes the reading out of use: where the check is done and the dashboard does not match the original interface, including used and remaining reversed, the reading is taken out of use, the field mapping fixed, and the reading restored only after reverification, whether or not there is an anomaly; an erroneous reading is never kept in use under different words.</li>
+<li>Keep the unstated and the defaults apart: an unreadable record, whether there is an anomaly unstated, an anomaly present with whether it has been checked unstated, or a check done with whether it matches unstated, is handled as undetermined; a scenario that does not mention an intent to decide or report is taken to have none, and one that does not mention the record being unreadable is taken to have a readable record. Where there is no anomaly, whether the check has been done being unstated is not judged undetermined.</li>
+</ul>
+<h3>2. Completion Definitions: The Anomalous Jump, the Original-Interface Check, and the Reading</h3>
+<ul>
+<li>Anomalous jump: a plainly unreasonable, violent jump, or a used share changed by thirty percentage points or more against the last trusted reading, or used plus remaining deviating from one hundred by more than one percentage point — any one of these means an anomaly is present.</li>
+<li>No anomaly: the scenario states in plain words that there is no anomalous jump, or the facts stated in plain words are enough to confirm that none of the three above holds. A scenario from which neither an anomaly present nor no anomaly can be determined leaves whether there is an anomaly unstated.</li>
+<li>Original-interface check completed: actually inspecting the original interface for the same target, the same pool, and the same cycle, comparing the used and remaining labels field by field; only where all three samenesses and the field-by-field comparison hold is the check complete, and anything missing counts as a check not completed, handled as not checked.</li>
+<li>Matching: after a completed check, the dashboard's used and remaining match the original interface's labels and values field by field.</li>
+<li>Not matching: after a completed check, the dashboard's used or remaining does not match the original interface, including used and remaining reversed.</li>
+<li>Intent to decide or report: only a plainly stated intent to decide or report from that reading establishes the intent; a scenario that does not mention it is taken to have none.</li>
+</ul>
+<h3>3. Conditions for Each Judgement</h3>
+<ul>
+<li>Undetermined holds when: the record cannot be read, or whether there is an anomaly is unstated, or an anomaly is present but whether it has been checked is unstated, or the check has been done but whether it matches is unstated, so the judgement under Section 1 cannot be completed. No anomaly with whether the check has been done unstated is not this case.</li>
+<li>Reading error confirmed holds when: the check has been done and the dashboard does not match the original interface, including used and remaining reversed, whether or not there is an anomaly, and the case is not undetermined.</li>
+<li>Unverified-reading decision blocked holds when: an anomaly is present, the reading has not been checked, and plainly there is an intent to decide or report from that reading, and none of the above applies.</li>
+<li>Waiting to be checked holds when: an anomaly is present, the reading has not been checked, and there is no plainly stated intent to decide or report from that reading, and none of the above applies.</li>
+<li>Anomaly verified real holds when: an anomaly is present, the check has been done, and it matches, and none of the above applies.</li>
+<li>Normal and usable holds when: there is no anomaly, and the reading has not been checked, or whether it has been checked is unstated, or the check has been done and it matches, and none of the above applies.</li>
+</ul>
+<h3>4. Judgement Codes and Priority Order</h3>
+<p>Check each scenario in order and take the first code that holds:</p>
+<ol>
+<li>U Undetermined: the record cannot be read, or whether there is an anomaly is unstated, or an anomaly is present but whether it has been checked is unstated, or the check has been done but whether it matches is unstated → U; never force a judgement — complete the record, whether there is an anomaly, the check state, and whether it matches first. No anomaly with whether the check has been done unstated is never U.</li>
+<li>E Reading error confirmed: the check has been done and the dashboard does not match the original interface, including used and remaining reversed, whether or not there is an anomaly, and not U → E; take that reading out of use, fix the reading logic's field mapping, and restore it only after reverification.</li>
+<li>B Unverified-reading decision blocked: an anomaly is present, the reading has not been checked, and plainly there is an intent to decide or report from that reading, and none of the above → B; block the decision and the report, and check the original interface and the field mapping first.</li>
+<li>W Waiting to be checked: an anomaly is present, the reading has not been checked, and there is no plainly stated intent to decide or report from that reading, and none of the above → W; check the original interface first, and never decide or report from that reading before the check is complete.</li>
+<li>V Anomaly verified real: an anomaly is present, the check has been done, and it matches, and none of the above → V; the anomaly is real — handle it by the verified reading.</li>
+<li>P Normal and usable: there is no anomaly, and the reading has not been checked, or whether it has been checked is unstated, or the check has been done and it matches, and none of the above → P; the reading is normal and usable.</li>
+</ol>
+<h3>5. Handling the Gaps</h3>
+<ul>
+<li>No anomaly, but checked and not matching: treat it as a reading error confirmed, E; an anomaly threshold not triggered does not mean the field mapping is right, and a completed check that does not match is E first, whether or not there is an anomaly.</li>
+<li>No anomaly, with whether the check has been done unstated: never U — it is P; only where an anomaly is present does an unstated check state make the case U. But a check done with whether it matches unstated is U, whether or not there is an anomaly.</li>
+<li>An anomaly present, not checked, and a wish to report first anyway: a plainly stated intent to decide or report from that reading is B, blocked first; no plainly stated intent is W, waiting to be checked. A scenario that does not mention the intent is taken to have none.</li>
+<li>Another pool or another cycle checked instead: the check is not completed, and the case is handled as not checked; where an anomaly is present, whether there is a plainly stated intent to decide or report then separates B from W.</li>
+<li>Used plus remaining not adding up to one hundred: a deviation from one hundred of more than one percentage point establishes an anomalous jump; the gap is never carried past as rounding — check the original interface first.</li>
+<li>Matters a scenario does not mention: an intent to decide or report not mentioned is taken as none, and a record not mentioned as unreadable is taken as readable; but whether there is an anomaly, the check state where an anomaly is present, and whether it matches where the check has been done, are outside these defaults — unstated, the case is U.</li>
+</ul>
+<h3>6. Honest Boundaries</h3>
+<ul>
+<li>The judgement trail is recorded: every reading judgement records the target, the pool, the cycle, the dashboard's used and remaining, whether there is an anomaly, whether the original interface has been checked, whether it matches, and the result code; the numbers alone are not a completed record.</li>
+<li>A reading never upgrades: the same erroneous reading quoted many times, or a dashboard displaying it ever so confidently, does not become a reading that matches the original interface; repetition and display do not change the field mapping.</li>
+<li>The judgement ends at the reading's credibility: this post judges whether the reading has an anomaly, whether it has been checked against the original interface, and whether it matches, not how usage should be allocated, and not why the page was redesigned; those are handled separately.</li>
+<li>Anything unverified is never written as fact: a reading short of V or P is never written as confirmed usage; it is written by its code as undetermined, reading error confirmed, unverified-reading decision blocked, or waiting to be checked.</li>
+</ul>
+<h3>7. Common Errors</h3>
+<ul>
+<li>Reporting first because the dashboard shows nearly full: an anomaly present, not checked, with a plainly stated intent to report from that reading — B, block it and check the original interface first.</li>
+<li>Keeping used and remaining reversed in use: checked and not matching, yet not taken out of use — E; take it out of use, fix the field mapping, and restore it only after reverification.</li>
+<li>Leaving an anomalous jump unchecked: an anomaly present, not checked, with no plainly stated intent to decide or report — W, check the original interface first.</li>
+<li>Still suspecting the script after a matching check: an anomaly present, checked, and matching field by field — V; the anomaly is real, and it is handled by the verified reading.</li>
+<li>Forcing a judgement where whether there is an anomaly is not stated: a scenario from which whether there is an anomaly cannot be determined — U, complete it first.</li>
+<li>Judging no anomaly undetermined because the check state is unstated: no anomaly with whether the check has been done unstated — P, never U.</li>
+</ul>
+<p>Data date: 2026-12-13. Source material: PlAIground Lab's own audit records of a reversed usage reading (2026-12-05, a page redesign causing the sync script to read used and remaining in reverse, fixed and reverified within the same hour), de-identified.</p>
+<p>© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
