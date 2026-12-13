@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [用量讀數反了先查讀取邏輯：儀表板數字要對照原始介面（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-13-usage-reading-reversed/)
+- [When Usage Readings Flip, Check the Reading Logic First: Dashboard Numbers Must Be Checked Against the Original Interface (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-13-usage-reading-reversed/)
+- [Agent edition, 中文：2026-12-13-usage-reading-reversed](https://blog.plaigroundlab.com/posts/2026-12-13-usage-reading-reversed.agent.md)
+- [Agent edition, English: 2026-12-13-usage-reading-reversed](https://blog.plaigroundlab.com/posts/2026-12-13-usage-reading-reversed.en.agent.md)
 - [檔案交接走置物櫃：丟到共用雲端就好，不要搞複雜取件（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-12-file-handoff-locker/)
 - [File Handoff by Locker: Just Drop It in the Shared Cloud, No Complicated Pickup (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-12-file-handoff-locker/)
 - [Agent edition, 中文：2026-12-12-file-handoff-locker](https://blog.plaigroundlab.com/posts/2026-12-12-file-handoff-locker.agent.md)
