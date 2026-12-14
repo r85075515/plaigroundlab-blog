@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>靜格看不出來的跳格：逐段幀差掃描，逾倍數即斷點 — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="靜格看不出來的跳格：逐段幀差掃描，逾倍數即斷點">
+<link rel="canonical" href="https://blog.plaigroundlab.com/posts/2026-12-14-frame-diff-scan/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-14-frame-diff-scan/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-14-frame-diff-scan/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/">文章</a>
+      <a href="https://plaigroundlab.com">入口首頁</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="#" aria-pressed="true" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="/en/posts/2026-12-14-frame-diff-scan/" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-14">2026-12-14</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">靜格看不出來的跳格：逐段幀差掃描，逾倍數即斷點</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d39.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">給你的 AI：本篇另備乾淨 Markdown 的 agent 版，讀了就能照著做——<a href="/posts/2026-12-14-frame-diff-scan.agent.md">中文版</a>・<a href="/posts/2026-12-14-frame-diff-scan.en.agent.md">English</a></div>
+    <div class="post-body">
+
+<h2>前段：寫給人看的故事</h2>
+<p>靜格抽查只能證明被抽到的那幾格看起來沒有問題，證明不了格與格之間接得起來。跳格不在任何一格裡面，而在相鄰兩格的差異裡：單獨看每一格都正常，連續播放卻在某個時刻突然跳一下。抽格抽得再仔細，只要沒有量過格間差異，這種斷點就有機會從抽查的縫隙溜過去。</p>
+<p>我們在一次樣本動態複查裡碰過這件事：樣本以靜格抽查通過，動態看卻在單一時刻出現一次大幅跳格，該格與鄰格的差異是同段其他格的數倍；原判定撤回，成品判定改走機械掃描，不靠抽格印象放行。重點不在靜格看起來多正常，而在段內每一對相鄰格的差異，有沒有逐一量過、逐一跟同段的基準比過。</p>
+<p>定版紀律是：<strong>成品判定走逐段幀差機械掃描——逐段計算格與格之間的差異，任一格間差異超過同段中位數四倍即判斷點，不放行；靜格抽查通過，不準取代完整掃描。</strong></p>
+<p>這篇的定版處置分三段。逐段全掃：<strong>對每一個宣告的段、段內每一對相鄰格，用同一種差異量度計算格間差異，不抽樣；段與段之間宣告的切點不計入任一段。</strong>用同段中位數當基準：<strong>以該段全部格間差異的中位數為基準，偶數個時中位數是中間兩值平均，再逐一比較。</strong>逾倍數即斷點：<strong>任一格間差異超過同段中位數四倍就是斷點，恰好四倍不算；有斷點就退件、不放行，修復後重新完整掃描。</strong></p>
+<p>後段把整套判定寫死：六種判定代碼與優先序、掃描完成與斷點的成立條件、資訊未明與情境未提及事項的處理，以及靜格通過、抽樣掃描、宣告切點與中位數為零的唯一處置。任何人（或任何 AI）拿到一個幀差掃描情境，都能給出唯一判定，不靠感覺。</p>
+<p>PlAIground Lab 的其他產品：<a href="https://plaigroundlab.com">入口首頁</a>｜<a href="https://ideal-type.plaigroundlab.com">理想型</a>｜<a href="https://computequote.plaigroundlab.com/">ComputeQuote</a>｜<a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></p>
+<hr />
+<h2>以下為完整 runbook</h2>
+<h3>1. 逐段幀差掃描規則：機械掃描取代抽格印象</h3>
+<ul>
+<li>靜格抽查不是放行依據：靜格抽查看的是單格畫面，跳格出在相鄰兩格的差異裡；靜格通過不證明段內沒有斷點，也不準取代完整掃描。</li>
+<li>逐段、逐對、不抽樣：掃描要對每一個宣告的段、段內每一對相鄰格，用同一種差異量度計算格間差異；只抽樣、漏段、或量度不一，都不算掃描完成。</li>
+<li>基準是同段中位數：以該段全部格間差異的中位數為基準，偶數個時中位數是中間兩值平均，再逐一比較；只算全片中位數，不算掃描完成。</li>
+<li>宣告切點排除在外：段與段之間宣告的切點不計入任一段；切點上的大幅變化不是段內斷點，段內差異照樣逐一判定。</li>
+<li>逾倍數即斷點：掃描完成且任一格間差異超過同段中位數四倍，就是斷點，不論靜格是否通過；恰好四倍不算斷點。中位數為零時照字面判定：任一正差異即超過零的四倍，算斷點。</li>
+<li>未明與預設分開：紀錄讀不到、掃描狀態未明、或掃描完成但有無任一差異超過四倍未明，照無法判定處理；情境未提及放行意圖者視為無，未提及紀錄讀不到者視為讀得到。</li>
+</ul>
+<h3>2. 掃描、斷點與放行意圖的完成定義</h3>
+<ul>
+<li>格與幀：本篇的「格」與「幀」指同一件事，即影片的單一畫面；格間差異指段內相鄰兩格之間、用同一種差異量度算出的差異。</li>
+<li>掃描完成：對每一個宣告的段、段內每一對相鄰格（不抽樣）、用同一種差異量度計算格間差異，以該段全部格間差異的中位數為基準（偶數個時中位數是中間兩值平均），逐一比較；段與段之間宣告的切點不計入任一段。明文掃描完成且無相反事實者，照完成處理。</li>
+<li>掃描不完整：已嘗試掃描，但缺完成要件的任一項，包括只抽樣、只算全片中位數、漏段、量度不一；結果不算數。</li>
+<li>掃描狀態四類互斥：完成、已嘗試但不完整、未嘗試、未明。情境不能判定屬前三類何者，包括已嘗試但要件是否齊全不能判定者，算未明。</li>
+<li>斷點：掃描完成，且任一格間差異超過同段中位數四倍；恰好四倍不算斷點，中位數為零時任一正差異即超過零的四倍。</li>
+<li>放行意圖：明文要照靜格抽查或現有結果判定通過、放行或發布，才算意圖成立；情境未提及者視為無。</li>
+</ul>
+<h3>3. 判定成立條件</h3>
+<ul>
+<li>無法判定的成立：紀錄讀不到，或掃描狀態未明，或掃描完成但有無任一差異超過同段中位數四倍未明，致使無法照第 1 節規則完成判定。</li>
+<li>斷點確認的成立：掃描完成，且任一格間差異超過同段中位數四倍，不論靜格是否通過，且不屬無法判定。</li>
+<li>掃描不完整的成立：已嘗試掃描但不完整，不論有無放行意圖，且不屬以上各項。</li>
+<li>未掃描放行攔下的成立：未嘗試掃描，且明文有放行意圖，且不屬以上各項。</li>
+<li>待掃描的成立：未嘗試掃描，且無明文放行意圖，且不屬以上各項。</li>
+<li>掃描通過的成立：掃描完成，且全部格間差異皆未超過同段中位數四倍，宣告切點已排除，且不屬以上各項。</li>
+</ul>
+<h3>4. 判定代碼與優先序</h3>
+<p>對每個情境依序檢查，取第一個成立的代碼：</p>
+<ol>
+<li>U 無法判定：紀錄讀不到，或掃描狀態未明，或掃描完成但有無任一差異超過同段中位數四倍未明 → U，不準硬判，先補齊紀錄、掃描狀態與逾倍數結果再判定。</li>
+<li>F 斷點確認：掃描完成，且任一格間差異超過同段中位數四倍，不論靜格是否通過，且不屬 U → F，退件、不放行，修復後重新完整掃描。</li>
+<li>I 掃描不完整：已嘗試掃描但不完整，不論有無放行意圖，且不屬以上各項 → I，結果不算數，照規格重掃。</li>
+<li>B 未掃描放行攔下：未嘗試掃描，且明文有放行意圖，且不屬以上各項 → B，攔下放行，先做完整掃描。</li>
+<li>W 待掃描：未嘗試掃描，且無明文放行意圖，且不屬以上各項 → W，先做完整掃描，掃描完成前不準放行。</li>
+<li>P 掃描通過：掃描完成，且全部格間差異皆未超過同段中位數四倍，宣告切點已排除，且不屬以上各項 → P，機械掃描通過。</li>
+</ol>
+<h3>5. 落差處置</h3>
+<ul>
+<li>靜格通過但掃描有斷點：照斷點確認處理，歸 F；靜格抽查通過不抵銷段內逾倍數的格間差異，退件、不放行，修復後重新完整掃描。</li>
+<li>恰好四倍：不算斷點；斷點只認超過同段中位數四倍。掃描完成且全部差異皆未超過四倍、最大者恰好四倍者，歸 P。</li>
+<li>跳格只在宣告切點：段與段之間宣告的切點不計入任一段；掃描完成、段內全部差異皆未超過同段中位數四倍者，歸 P，不因切點上的變化判斷點。</li>
+<li>抽樣掃描沒抓到斷點：只抽樣就是缺完成要件，歸 I；抽樣結果再乾淨也不算數，照規格逐段、逐對重掃，不論有無放行意圖。</li>
+<li>中位數為零：照字面判定，零的四倍仍是零，任一正差異即超過零的四倍，算斷點、歸 F；掃描完成且全部差異皆為零者，無一超過，歸 P。</li>
+<li>情境有事項未提及：未提及放行意圖者視為無，未提及紀錄讀不到者視為讀得到；但掃描狀態、掃描完成時有無任一差異超過四倍，不在此預設之內，未明即歸 U。</li>
+</ul>
+<h3>6. 誠實邊界</h3>
+<ul>
+<li>判定軌跡要留紀錄：每一次掃描判定都要記下段數、差異量度、各段中位數、最大倍數與結果代碼；只寫通過或不通過不算完成紀錄。</li>
+<li>掃描通過不準升級：掃描通過只證明段內沒有機械斷點，不等於整片好看；靜格抽查通過、或抽樣結果乾淨，也都不會升級成完整掃描通過。</li>
+<li>判定範圍只到機械斷點：本篇判定有無機械斷點，不判定畫面美感、也不判定動態是否自然；那些仍要人看整片，另行處理，不在本篇範圍。</li>
+<li>未達 P 不準寫成已通過：未達 P 的情境，一律不準寫成掃描已通過；照代碼寫明無法判定、斷點確認、掃描不完整、未掃描放行攔下或待掃描。</li>
+</ul>
+<h3>7. 常見錯誤清單</h3>
+<ul>
+<li>靜格抽查通過就先放行：未嘗試掃描、明文要照靜格抽查放行；歸 B，先攔下做完整掃描。</li>
+<li>掃出斷點還拿靜格通過抵銷：掃描完成、任一差異超過同段中位數四倍；歸 F，退件、不放行，修復後重新完整掃描。</li>
+<li>每十格抽一格就當掃完：已嘗試但只抽樣，沒抓到斷點也一樣；歸 I，結果不算數，照規格重掃。</li>
+<li>拿宣告切點當斷點退件：跳格只在宣告切點、段內全部差異皆未超過四倍；歸 P，切點不計入任一段。</li>
+<li>恰好四倍就判斷點：斷點只認超過四倍，恰好四倍不算；全部未超過者歸 P。</li>
+<li>掃描狀態沒寫就硬判：情境不能判定掃描狀態；歸 U，先補齊再判定。</li>
+</ul>
+<p>資料日期：2026-12-14。素材來源：PlAIground Lab 自家樣本動態複查紀錄（2026-12-05，樣本以靜格抽查通過，動態看卻在單一時刻出現一次大幅跳格，原判定撤回並改走逐段幀差機械掃描），去識別化整理。</p>
+<p>© PlAIground Lab。本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">你的理想型，長什麼樣子？</p>
+  <p class="housead-body">兩張臉選一張，一輪一輪選出你的偏好，最後生成你的理想型。</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">去玩理想型 →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">入口首頁</a></li><li><a href="https://ideal-type.plaigroundlab.com">理想型</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. 本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
