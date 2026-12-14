@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Jump Still Frames Cannot Show: Per-Segment Frame-Difference Scanning, Where Exceeding the Multiple Means a Break — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="A Jump Still Frames Cannot Show: Per-Segment Frame-Difference Scanning, Where Exceeding the Multiple Means a Break">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-12-14-frame-diff-scan/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-14-frame-diff-scan/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-14-frame-diff-scan/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-12-14-frame-diff-scan/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-14">2026-12-14</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">A Jump Still Frames Cannot Show: Per-Segment Frame-Difference Scanning, Where Exceeding the Multiple Means a Break</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d39.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-12-14-frame-diff-scan.en.agent.md">English</a> · <a href="/posts/2026-12-14-frame-diff-scan.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story, for Humans</h2>
+<p>A still-frame spot check proves only that the frames it happened to pick look fine; it does not prove that the frames join up with one another. A jump lives in no single frame, but in the difference between two adjacent frames: each frame looks normal on its own, yet in continuous playback the picture suddenly jumps at one moment. However carefully the stills are picked, so long as the frame-to-frame differences have never been measured, a break of this kind has a chance to slip through the gaps in the spot check.</p>
+<p>We met exactly this in a dynamic recheck of a sample: the sample passed its still-frame spot check, yet watched in motion it showed one large jump at a single moment, that frame's difference from its neighbours running to several times the others in the same segment; the original judgement was withdrawn, and judging a finished piece moved to mechanical scanning, with no release on the impression of picked stills. The point is not how normal the stills look, but whether the difference for every adjacent pair of frames within a segment has been measured one by one and compared one by one against that segment's own baseline.</p>
+<p>The settled discipline: <strong>a finished piece is judged by per-segment mechanical frame-difference scanning — the difference between frames is computed segment by segment, and any frame-to-frame difference exceeding four times the same segment's median is judged a break and is not released; a passed still-frame spot check never stands in for a complete scan.</strong></p>
+<p>This post's settled handling has three parts. Scan every segment in full: <strong>for every declared segment and every adjacent pair of frames within it, compute the frame-to-frame difference with one and the same difference metric, with no sampling; the declared cuts between segments count toward no segment.</strong> Use the same segment's median as the baseline: <strong>take the median of all of that segment's frame-to-frame differences as the baseline — with an even count, the median is the average of the two middle values — and then compare one by one.</strong> Exceeding the multiple means a break: <strong>any frame-to-frame difference exceeding four times the same segment's median is a break, and exactly four times is not; a break means rejection and no release, with a fresh complete scan after the repair.</strong></p>
+<p>Part Two writes the whole judgement down hard: the six judgement codes and their priority order, the conditions for a completed scan and for a break, the handling of unstated information and of matters a scenario does not mention, and the sole handling for passed stills, a sampled scan, declared cuts, and a median of zero. Anyone (or any AI) handed a frame-difference scanning scenario can return a single unique judgement, with no reliance on feel.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>Part Two: The Complete Runbook</h2>
+<h3>1. Per-Segment Frame-Difference Scanning Rules: Mechanical Scanning Replaces the Impression of Picked Stills</h3>
+<ul>
+<li>A still-frame spot check is no basis for release: a spot check looks at single frames, while a jump lives in the difference between two adjacent frames; passed stills do not prove there is no break within a segment, and never stand in for a complete scan.</li>
+<li>Every segment, every pair, no sampling: the scan computes the frame-to-frame difference for every declared segment and every adjacent pair of frames within it, with one and the same difference metric; sampling only, a segment missed, or an inconsistent metric never counts as a completed scan.</li>
+<li>The baseline is the same segment's median: take the median of all of that segment's frame-to-frame differences as the baseline — with an even count, the median is the average of the two middle values — and then compare one by one; a whole-film median only never counts as a completed scan.</li>
+<li>Declared cuts are excluded: the declared cuts between segments count toward no segment; a large change at a cut is not a break within a segment, and the differences within segments are still judged one by one.</li>
+<li>Exceeding the multiple means a break: where the scan is complete and any frame-to-frame difference exceeds four times the same segment's median, that is a break, whether or not the stills passed; exactly four times is not a break. Where the median is zero, the judgement is literal: any positive difference exceeds four times zero and counts as a break.</li>
+<li>Keep the unstated and the defaults apart: an unreadable record, the scan state unstated, or a completed scan with whether any difference exceeds four times unstated, is handled as undetermined; a scenario that does not mention an intent to release is taken to have none, and one that does not mention the record being unreadable is taken to have a readable record.</li>
+</ul>
+<h3>2. Completion Definitions: The Scan, the Break, and the Intent to Release</h3>
+<ul>
+<li>Frames: a frame, in this post, is a single picture of the film; a frame-to-frame difference is the difference between two adjacent frames within a segment, computed with one and the same difference metric.</li>
+<li>Scan complete: for every declared segment and every adjacent pair of frames within it (no sampling), the frame-to-frame difference computed with one and the same difference metric, the median of all of that segment's frame-to-frame differences taken as the baseline (with an even count, the median is the average of the two middle values), and the comparison made one by one; the declared cuts between segments count toward no segment. A scan plainly stated complete, with no fact to the contrary, is handled as complete.</li>
+<li>Scan incomplete: a scan attempted, but missing any one of the requirements for completion, including sampling only, a whole-film median only, a segment missed, or an inconsistent metric; the result does not count.</li>
+<li>The four scan states are mutually exclusive: complete, attempted but incomplete, not attempted, and unstated. A scenario from which which of the first three holds cannot be determined, including a scan attempted with whether the requirements are all met undeterminable, counts as unstated.</li>
+<li>Break: the scan complete, and any frame-to-frame difference exceeding four times the same segment's median; exactly four times is not a break, and where the median is zero any positive difference exceeds four times zero.</li>
+<li>Intent to release: only a plainly stated intent to judge the piece passed, release it, or publish it on the still-frame spot check or the existing results establishes the intent; a scenario that does not mention it is taken to have none.</li>
+</ul>
+<h3>3. Conditions for Each Judgement</h3>
+<ul>
+<li>Undetermined holds when: the record cannot be read, or the scan state is unstated, or the scan is complete but whether any difference exceeds four times the same segment's median is unstated, so the judgement under Section 1 cannot be completed.</li>
+<li>Break confirmed holds when: the scan is complete and any frame-to-frame difference exceeds four times the same segment's median, whether or not the stills passed, and the case is not undetermined.</li>
+<li>Scan incomplete holds when: a scan has been attempted but is incomplete, whether or not there is an intent to release, and none of the above applies.</li>
+<li>Unscanned release blocked holds when: no scan has been attempted, and plainly there is an intent to release, and none of the above applies.</li>
+<li>Waiting to be scanned holds when: no scan has been attempted, and there is no plainly stated intent to release, and none of the above applies.</li>
+<li>Scan passed holds when: the scan is complete, every frame-to-frame difference does not exceed four times the same segment's median, the declared cuts excluded, and none of the above applies.</li>
+</ul>
+<h3>4. Judgement Codes and Priority Order</h3>
+<p>Check each scenario in order and take the first code that holds:</p>
+<ol>
+<li>U Undetermined: the record cannot be read, or the scan state is unstated, or the scan is complete but whether any difference exceeds four times the same segment's median is unstated → U; never force a judgement — complete the record, the scan state, and the over-the-multiple result first.</li>
+<li>F Break confirmed: the scan is complete and any frame-to-frame difference exceeds four times the same segment's median, whether or not the stills passed, and not U → F; reject it, do not release it, and run a fresh complete scan after the repair.</li>
+<li>I Scan incomplete: a scan attempted but incomplete, whether or not there is an intent to release, and none of the above → I; the result does not count — rescan to the specification.</li>
+<li>B Unscanned release blocked: no scan attempted, and plainly there is an intent to release, and none of the above → B; block the release and run a complete scan first.</li>
+<li>W Waiting to be scanned: no scan attempted, and no plainly stated intent to release, and none of the above → W; run a complete scan first, and never release before the scan is complete.</li>
+<li>P Scan passed: the scan is complete, every frame-to-frame difference does not exceed four times the same segment's median, the declared cuts excluded, and none of the above → P; the mechanical scan has passed.</li>
+</ol>
+<h3>5. Handling the Gaps</h3>
+<ul>
+<li>Stills passed, but the scan finds a break: treat it as a break confirmed, F; a passed still-frame spot check does not offset a frame-to-frame difference within a segment that exceeds the multiple — reject it, do not release it, and run a fresh complete scan after the repair.</li>
+<li>Exactly four times: not a break; a break counts only on exceeding four times the same segment's median. A completed scan where no difference exceeds four times and the largest is exactly four times is P.</li>
+<li>A jump only at a declared cut: the declared cuts between segments count toward no segment; a completed scan where every difference within the segments does not exceed four times the same segment's median is P, and no break is judged on the change at the cut.</li>
+<li>A sampled scan that caught no break: sampling only is missing a requirement for completion, and the case is I; however clean the sampled result, it does not count — rescan segment by segment and pair by pair to the specification, whether or not there is an intent to release.</li>
+<li>A median of zero: the judgement is literal — four times zero is still zero, so any positive difference exceeds four times zero, counts as a break, and is F; a completed scan where every difference is zero has none exceeding, and is P.</li>
+<li>Matters a scenario does not mention: an intent to release not mentioned is taken as none, and a record not mentioned as unreadable is taken as readable; but the scan state, and where the scan is complete whether any difference exceeds four times, are outside these defaults — unstated, the case is U.</li>
+</ul>
+<h3>6. Honest Boundaries</h3>
+<ul>
+<li>The judgement trail is recorded: every scan judgement records the number of segments, the difference metric, each segment's median, the largest multiple, and the result code; passed or not passed alone is not a completed record.</li>
+<li>A passed scan never upgrades: a passed scan proves only that there is no mechanical break within the segments, and does not mean the whole film looks good; a passed still-frame spot check, or a clean sampled result, never upgrades into a passed complete scan either.</li>
+<li>The judgement ends at the mechanical break: this post judges whether there is a mechanical break, not the beauty of the picture and not whether the motion is natural; those still take a person watching the whole film, and are handled separately.</li>
+<li>Anything short of P is never written as passed: a scenario short of P is never written as a scan already passed; it is written by its code as undetermined, break confirmed, scan incomplete, unscanned release blocked, or waiting to be scanned.</li>
+</ul>
+<h3>7. Common Errors</h3>
+<ul>
+<li>Releasing first because the still-frame spot check passed: no scan attempted, with a plainly stated intent to release on the still-frame spot check — B, block it and run a complete scan first.</li>
+<li>Offsetting a scanned break with passed stills: the scan complete, with a difference exceeding four times the same segment's median — F; reject it, do not release it, and run a fresh complete scan after the repair.</li>
+<li>Taking one frame in every ten as a finished scan: a scan attempted but sampled only, break caught or not — I; the result does not count, and the piece is rescanned to the specification.</li>
+<li>Rejecting a declared cut as a break: a jump only at a declared cut, with every difference within the segments not exceeding four times — P, the cut counting toward no segment.</li>
+<li>Judging exactly four times a break: a break counts only on exceeding four times, and exactly four times is not one; where none exceeds, the case is P.</li>
+<li>Forcing a judgement where the scan state is not stated: a scenario from which the scan state cannot be determined — U, complete it first.</li>
+</ul>
+<p>Data date: 2026-12-14. Source material: PlAIground Lab's own records of a dynamic recheck of a sample (2026-12-05, the sample passing its still-frame spot check yet showing one large jump at a single moment when watched in motion, the original judgement withdrawn and judging moved to per-segment mechanical frame-difference scanning), de-identified.</p>
+<p>© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
