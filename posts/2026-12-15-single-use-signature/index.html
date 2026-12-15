@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>簽章要隨令而走：單次簽章、限額、可逆三關 — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="簽章要隨令而走：單次簽章、限額、可逆三關">
+<link rel="canonical" href="https://blog.plaigroundlab.com/posts/2026-12-15-single-use-signature/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-15-single-use-signature/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-15-single-use-signature/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/">文章</a>
+      <a href="https://plaigroundlab.com">入口首頁</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="#" aria-pressed="true" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="/en/posts/2026-12-15-single-use-signature/" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-15">2026-12-15</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">簽章要隨令而走：單次簽章、限額、可逆三關</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d40.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">給你的 AI：本篇另備乾淨 Markdown 的 agent 版，讀了就能照著做——<a href="/posts/2026-12-15-single-use-signature.agent.md">中文版</a>・<a href="/posts/2026-12-15-single-use-signature.en.agent.md">English</a></div>
+    <div class="post-body">
+
+<h2>前段：寫給人看的故事</h2>
+<p>授權下屬執行涉及額度的指令時，最容易鬆掉的不是指令本身，而是核准憑據跟指令之間的連結。指令說得再清楚，如果核准只留在別處的一句話、或一張沒有跟本指令對應的舊憑據裡，執行端拿到指令時，仍然無法當場確認：這一次、這一筆、這個範圍，究竟有沒有被核准。憑據若能重複使用，問題更嚴重——一次核准會慢慢變成不限次數的通行證。</p>
+<p>我們自家的親簽台在啟用新版流程時，把這件事定版成機械規則：核准憑據採單次使用簽章，簽章須與指令同行、只限可逆動作、設有宣告上限，執行端驗證並消耗簽章後回報實際花費。重點不在信任誰，而在每一道指令提出時，簽章是否對應且尚未消耗、動作是否可逆、金額是否未超過宣告上限，能不能逐項核對。</p>
+<p>定版紀律是：<strong>簽章要隨令而走——單次使用、只限可逆動作、不得超過宣告上限；執行端驗證並消耗簽章後回報實際花費，沒有對應簽章同行的指令不執行，先覆核並要求簽章隨令補齊。</strong></p>
+<p>這篇的定版處置分三段。簽章同行：<strong>簽章須與本指令對應，且在本指令提出時、執行本指令之前尚未消耗；簽章不對應本指令，就等於無對應簽章同行，提出前已消耗的簽章不得重用。</strong>限額與可逆：<strong>只限明文可逆的動作，指令金額或實際花費任一明文金額超過宣告上限即越界，恰好等於宣告上限不算超限。</strong>執行閉合：<strong>執行端驗證簽章、消耗簽章、回報實際花費，三項齊備才算正確完成；沒有簽章同行時執行端覆核，是制度在運作，不是刁難。</strong></p>
+<p>後段把整套判定寫死：七種判定代碼與優先序、簽章狀態與金額測試的成立條件、資訊未明與情境未提及事項的處理，以及簽章不對應、簽章重用、恰好等於宣告上限與執行紀錄未閉合的唯一處置。任何人（或任何 AI）拿到一個簽章授權情境，都能給出唯一判定，不靠感覺。</p>
+<p>PlAIground Lab 的其他產品：<a href="https://plaigroundlab.com">入口首頁</a>｜<a href="https://ideal-type.plaigroundlab.com">理想型</a>｜<a href="https://computequote.plaigroundlab.com/">ComputeQuote</a>｜<a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></p>
+<hr />
+<h2>以下為完整 runbook</h2>
+<h3>1. 單次簽章規則：憑據隨令同行，不靠口頭信任</h3>
+<ul>
+<li>簽章須與指令同行：核准憑據採單次使用簽章，簽章須與本指令對應並隨令提出；留在別處的核准、或不對應本指令的簽章，都不算本指令的簽章。</li>
+<li>單次使用、不得重用：簽章狀態指本指令提出時、執行本指令之前的狀態；對應簽章在提出前已消耗者，屬於重用，攔下不執行。</li>
+<li>只限可逆動作：明文不可逆的動作不進這套簽章流程，不論簽章是否對應且未消耗，一律越界攔下。</li>
+<li>設有宣告上限：指令金額或實際花費，任一明文金額超過宣告上限即超限、越界攔下；恰好等於宣告上限不算超限。</li>
+<li>執行要閉合：執行端驗證簽章、消耗簽章、回報實際花費，三項齊備才算正確完成；明文缺任一項，執行紀錄未閉合。</li>
+<li>無簽章先覆核：無對應簽章同行時，執行端不執行、覆核並要求簽章隨令補齊；這是制度在運作，不是刁難。若已執行，亦不算有效執行，須升級回報。</li>
+<li>未明與預設分開：紀錄讀不到，或簽章狀態、可逆性、金額與宣告上限的關係、是否已執行任一未明，照無法判定處理；已執行時，驗證、消耗、實際花費回報三項任一未明亦然。情境未提及紀錄讀不到者，視為讀得到；其餘關鍵事項沒有預設。</li>
+</ul>
+<h3>2. 簽章狀態、金額、可逆性與執行閉合的定義</h3>
+<ul>
+<li>簽章狀態：指本指令提出時、執行本指令之前的狀態，四類互斥——無對應簽章同行、對應且未消耗、提出前已消耗、未明。簽章不對應本指令，算無對應簽章同行；不能判定屬前三類何者，算未明。</li>
+<li>金額與宣告上限的關係：指令金額或實際花費，任一明文金額超過宣告上限，算超限；明文金額恰好等於宣告上限不算超限，明文金額皆未超過宣告上限算未超限。指令金額與宣告上限的關係未明文寫出、也不能由明文事實判定者，算未明。</li>
+<li>可逆性：三類互斥——明文可逆、明文不可逆、未明。情境不能判定可逆或不可逆者，算未明。</li>
+<li>是否已執行：明文已執行、明文尚未執行、未明，三者互斥。</li>
+<li>執行閉合三項：已執行時，驗證簽章、消耗簽章、回報實際花費，每一項分別是明文已做、明文未做或未明；三項皆明文已做算齊備，明文缺任一項算未閉合，任一未明則先照無法判定處理。</li>
+<li>三關全過：簽章對應且未消耗、明文可逆、未超限，三者同時成立。</li>
+</ul>
+<h3>3. 判定成立條件</h3>
+<ul>
+<li>無法判定的成立：紀錄讀不到，或簽章狀態、可逆性、金額與宣告上限的關係、是否已執行任一未明；已執行時，驗證、消耗、實際花費回報三項任一未明亦然，致使無法照第 1 節規則完成判定。</li>
+<li>越界攔下的成立：明文不可逆，或任一明文金額超過宣告上限，不論簽章狀態，且不屬無法判定。</li>
+<li>簽章已消耗攔下的成立：對應簽章在提出前已消耗，屬於重用，且不屬以上各項。</li>
+<li>無簽章覆核的成立：無對應簽章同行，且不屬以上各項；執行端不執行、覆核並要求簽章隨令補齊，若已執行亦不算有效執行、須升級回報。</li>
+<li>執行紀錄未閉合的成立：簽章對應且未消耗、明文可逆、未超限、已執行，但驗證、消耗簽章、回報實際花費三項明文缺任一項，且不屬以上各項。</li>
+<li>待執行的成立：三關全過，且尚未執行，且不屬以上各項。</li>
+<li>正確完成的成立：三關全過、已執行，且驗證、消耗、回報實際花費三項齊備，且不屬以上各項。</li>
+</ul>
+<h3>4. 判定代碼與優先序</h3>
+<p>對每個情境依序檢查，取第一個成立的代碼：</p>
+<ol>
+<li>U 無法判定：紀錄讀不到，或簽章狀態、可逆性、金額與宣告上限的關係、是否已執行任一未明；已執行時驗證、消耗、實際花費回報三項任一未明亦然 → U，不準硬判，先補齊紀錄與未明事項再判定。</li>
+<li>X 越界攔下：明文不可逆，或任一明文金額超過宣告上限，不論簽章，且不屬 U → X，攔下不執行；不可逆或超限的指令不進這套簽章流程。</li>
+<li>R 簽章已消耗攔下：對應簽章在提出前已消耗，屬於重用，且不屬以上各項 → R，攔下不執行，須另行取得新的單次簽章。</li>
+<li>N 無簽章覆核：無對應簽章同行，且不屬以上各項 → N，執行端不執行、覆核並要求簽章隨令補齊，制度運作非刁難；若已執行亦不算有效執行、須升級回報。</li>
+<li>E 執行紀錄未閉合：簽章對應且未消耗、明文可逆、未超限、已執行，但驗證、消耗簽章、回報實際花費三項明文缺任一項，且不屬以上各項 → E，補齊缺漏的閉合紀錄前不準寫成正確完成。</li>
+<li>W 待執行：三關全過、尚未執行，且不屬以上各項 → W，可照簽章範圍執行，執行時驗證並消耗簽章、回報實際花費。</li>
+<li>P 正確完成：三關全過、已執行，且驗證、消耗、回報實際花費三項齊備，且不屬以上各項 → P，正確完成。</li>
+</ol>
+<h3>5. 落差處置</h3>
+<ul>
+<li>簽章不對應本指令：等於無對應簽章同行；在不屬 U、X、R 的前提下歸 N，執行端不執行、覆核並要求對應簽章隨令補齊。</li>
+<li>舊簽章再用一次：對應簽章在提出前已消耗就是重用；在不屬 U、X 的前提下歸 R，不因動作可逆、金額未超限而放行。</li>
+<li>恰好等於宣告上限：不算超限。簽章對應且未消耗、明文可逆、明文金額恰好等於宣告上限且尚未執行者，歸 W。</li>
+<li>實際花費超過宣告上限：任一明文金額超過宣告上限即超限，指令金額未超限也一樣；在不屬 U 的前提下歸 X。</li>
+<li>執行了但沒回報實際花費：三關全過、已執行、驗證與消耗皆明文已做、實際花費回報明文未做者，歸 E；回報是未明而非明文未做者，歸 U。</li>
+<li>無簽章卻已執行：不算有效執行；在不屬 U、X、R 的前提下歸 N，須升級回報，不因結果看似正常而補認。</li>
+<li>情境有事項未提及：未提及紀錄讀不到者視為讀得到；但簽章狀態、可逆性、金額與宣告上限的關係、是否已執行，以及已執行時的驗證、消耗、實際花費回報，不在此預設之內，未明即歸 U。</li>
+</ul>
+<h3>6. 誠實邊界</h3>
+<ul>
+<li>判定軌跡要留紀錄：每一次簽章判定都要記下簽章狀態、可逆性、金額與宣告上限的關係、是否已執行、閉合三項與結果代碼；只寫已核准或已執行不算完成紀錄。</li>
+<li>簽章不準升級：單次簽章只核准它對應的那一道指令、那一次執行，不升級成同類指令的長期授權，也不替不可逆或超限的指令開門。</li>
+<li>判定範圍只到授權與閉合：本篇判定簽章、限額、可逆與執行閉合，不判定指令內容本身是否明智；那仍要另行審查，不在本篇範圍。</li>
+<li>未達 P 不準寫成正確完成：未達 P 的情境，一律不準寫成已正確完成；照代碼寫明無法判定、越界攔下、簽章已消耗攔下、無簽章覆核、執行紀錄未閉合或待執行。</li>
+</ul>
+<h3>7. 常見錯誤清單</h3>
+<ul>
+<li>拿別道指令的簽章來用：簽章不對應本指令，等於無對應簽章同行；歸 N，先覆核並要求簽章隨令補齊。</li>
+<li>簽章用過再用一次：對應簽章在提出前已消耗；歸 R，攔下不執行，須另行取得新的單次簽章。</li>
+<li>有簽章就執行不可逆動作：明文不可逆，不論簽章；歸 X，不進這套簽章流程。</li>
+<li>恰好等於宣告上限就攔下：恰好等於不算超限；三關全過且尚未執行者歸 W。</li>
+<li>執行完不消耗簽章或不回報實際花費：閉合三項明文缺任一項；歸 E，補齊前不準寫成正確完成。</li>
+<li>金額與宣告上限的關係沒寫就硬判：關鍵事項未明；歸 U，先補齊再判定。</li>
+</ul>
+<p>資料日期：2026-12-15。素材來源：PlAIground Lab 自家親簽台新版啟用紀錄（2026-12-01，單次使用、限額、僅可逆、驗證後消耗並回報），去識別化整理。</p>
+<p>© PlAIground Lab。本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">你的理想型，長什麼樣子？</p>
+  <p class="housead-body">兩張臉選一張，一輪一輪選出你的偏好，最後生成你的理想型。</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">去玩理想型 →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">入口首頁</a></li><li><a href="https://ideal-type.plaigroundlab.com">理想型</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. 本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
