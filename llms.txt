@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [簽章要隨令而走：單次簽章、限額、可逆三關（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-15-single-use-signature/)
+- [The Signature Travels with the Instruction: Single Use, a Cap, and Reversibility (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-15-single-use-signature/)
+- [Agent edition, 中文：2026-12-15-single-use-signature](https://blog.plaigroundlab.com/posts/2026-12-15-single-use-signature.agent.md)
+- [Agent edition, English: 2026-12-15-single-use-signature](https://blog.plaigroundlab.com/posts/2026-12-15-single-use-signature.en.agent.md)
 - [靜格看不出來的跳格：逐段幀差掃描，逾倍數即斷點（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-14-frame-diff-scan/)
 - [A Jump Still Frames Cannot Show: Per-Segment Frame-Difference Scanning, Where Exceeding the Multiple Means a Break (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-14-frame-diff-scan/)
 - [Agent edition, 中文：2026-12-14-frame-diff-scan](https://blog.plaigroundlab.com/posts/2026-12-14-frame-diff-scan.agent.md)
