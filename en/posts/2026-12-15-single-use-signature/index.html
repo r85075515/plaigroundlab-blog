@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Signature Travels with the Instruction: Single Use, a Cap, and Reversibility — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="The Signature Travels with the Instruction: Single Use, a Cap, and Reversibility">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-12-15-single-use-signature/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-15-single-use-signature/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-15-single-use-signature/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-12-15-single-use-signature/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-15">2026-12-15</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">The Signature Travels with the Instruction: Single Use, a Cap, and Reversibility</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d40.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-12-15-single-use-signature.en.agent.md">English</a> · <a href="/posts/2026-12-15-single-use-signature.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story, for Humans</h2>
+<p>When a subordinate is authorised to carry out an instruction that involves a spending allowance, the part that loosens first is usually not the instruction itself, but the link between the approval credential and the instruction. However clearly the instruction is worded, if the approval lives only in a sentence kept somewhere else, or in an old credential that does not correspond to this instruction, the executing side still cannot confirm on the spot, when the instruction arrives, whether this time, this item, and this scope were actually approved. If the credential can be used again, the problem is worse — one approval slowly becomes a pass with no limit on the number of uses.</p>
+<p>When our own signing desk brought its new process into service, it settled this as a mechanical rule: the approval credential is a single-use signature, the signature must travel with the instruction, only reversible actions are allowed, a declared cap is set, and the executing side verifies and consumes the signature and then reports the actual cost. The point is not whom to trust, but whether, when each instruction is presented, the signature corresponds and has not yet been consumed, the action is reversible, and the amount does not exceed the declared cap can be checked item by item.</p>
+<p>The settled discipline: <strong>the signature travels with the instruction — single use, reversible actions only, and never above the declared cap; the executing side verifies and consumes the signature and reports the actual cost, and an instruction with no corresponding signature travelling with it is not executed, but reviewed first, with the signature required to be supplied with the instruction.</strong></p>
+<p>This post's settled handling has three parts. The signature travels with the instruction: <strong>the signature must correspond to this instruction and must not yet have been consumed when this instruction is presented, before this instruction is executed; a signature that does not correspond to this instruction is the same as no corresponding signature travelling with it, and a signature already consumed before presentation is never reused.</strong> The cap and reversibility: <strong>only plainly reversible actions are allowed, and any plainly stated amount, the instruction amount or the actual cost, exceeding the declared cap is out of bounds, while exactly equal to the declared cap does not count as over the cap.</strong> Closing the execution: <strong>the executing side verifies the signature, consumes the signature, and reports the actual cost, and only with all three present is the case correctly completed; where no signature travels with the instruction, the executing side's review is the system working, not obstruction.</strong></p>
+<p>Part Two writes the whole judgement down hard: the seven judgement codes and their priority order, the conditions for the signature state and the amount test, the handling of unstated information and of matters a scenario does not mention, and the sole handling for a signature that does not correspond, a reused signature, exactly equal to the declared cap, and an unclosed execution record. Anyone (or any AI) handed a signature-authorisation scenario can return a single unique judgement, with no reliance on feel.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>Part Two: The Complete Runbook</h2>
+<h3>1. Single-Use Signature Rules: The Credential Travels with the Instruction, Not on Verbal Trust</h3>
+<ul>
+<li>The signature must travel with the instruction: the approval credential is a single-use signature, and the signature must correspond to this instruction and be presented with it; an approval kept somewhere else, or a signature that does not correspond to this instruction, never counts as this instruction's signature.</li>
+<li>Single use, never reused: the signature state is the state when this instruction is presented, before this instruction is executed; a corresponding signature already consumed before presentation is a reuse, and is blocked and not executed.</li>
+<li>Reversible actions only: a plainly irreversible action never enters this signature process; whether or not the signature corresponds and is unconsumed, it is always blocked as out of bounds.</li>
+<li>A declared cap is set: any plainly stated amount, the instruction amount or the actual cost, exceeding the declared cap is over the cap and blocked as out of bounds; exactly equal to the declared cap does not count as over the cap.</li>
+<li>The execution must close: the executing side verifies the signature, consumes the signature, and reports the actual cost, and only with all three present is the case correctly completed; any one plainly missing means the execution record is unclosed.</li>
+<li>No signature, review first: where no corresponding signature travels with the instruction, the executing side does not execute it, but reviews it and requires the signature to be supplied with the instruction; this is the system working, not obstruction. If it has already been executed, it still does not count as a valid execution and must be escalated.</li>
+<li>Keep the unstated and the defaults apart: an unreadable record, or the signature state, the reversibility, the relation of the amount to the declared cap, or whether it has been executed unstated, is handled as undetermined; where it has been executed, any one of verification, consumption, and the actual-cost report unstated is handled the same way. A scenario that does not mention the record being unreadable is taken to have a readable record; the other key matters have no default.</li>
+</ul>
+<h3>2. Definitions: The Signature State, the Amount, Reversibility, and Closing the Execution</h3>
+<ul>
+<li>Signature state: the state when this instruction is presented, before this instruction is executed, in four mutually exclusive classes — no corresponding signature travelling with it, corresponding and unconsumed, already consumed before presentation, and unstated. A signature that does not correspond to this instruction counts as no corresponding signature travelling with it; which of the first three holds undeterminable counts as unstated.</li>
+<li>The relation of the amount to the declared cap: any plainly stated amount, the instruction amount or the actual cost, exceeding the declared cap counts as over the cap; a plainly stated amount exactly equal to the declared cap does not count as over the cap, and plainly stated amounts none of which exceeds the declared cap count as not over the cap. The relation of the instruction amount to the declared cap neither stated in plain words nor determinable from the facts stated in plain words counts as unstated.</li>
+<li>Reversibility: three mutually exclusive classes — plainly reversible, plainly irreversible, and unstated. A scenario from which reversible or irreversible cannot be determined counts as unstated.</li>
+<li>Whether it has been executed: plainly executed, plainly not yet executed, and unstated, the three mutually exclusive.</li>
+<li>The three closing items: where it has been executed, verifying the signature, consuming the signature, and reporting the actual cost are each plainly done, plainly not done, or unstated; all three plainly done counts as complete, any one plainly missing counts as unclosed, and any one unstated is handled as undetermined first.</li>
+<li>All three gates passed: the signature corresponding and unconsumed, plainly reversible, and not over the cap, all three holding at once.</li>
+</ul>
+<h3>3. Conditions for Each Judgement</h3>
+<ul>
+<li>Undetermined holds when: the record cannot be read, or the signature state, the reversibility, the relation of the amount to the declared cap, or whether it has been executed is unstated; where it has been executed, any one of verification, consumption, and the actual-cost report unstated likewise, so the judgement under Section 1 cannot be completed.</li>
+<li>Out of bounds, blocked holds when: plainly irreversible, or any plainly stated amount exceeding the declared cap, whatever the signature state, and the case is not undetermined.</li>
+<li>Signature already consumed, blocked holds when: the corresponding signature was already consumed before presentation, a reuse, and none of the above applies.</li>
+<li>No signature, review holds when: no corresponding signature travels with the instruction, and none of the above applies; the executing side does not execute it, but reviews it and requires the signature to be supplied with the instruction, and if it has already been executed it still does not count as a valid execution and must be escalated.</li>
+<li>Execution record unclosed holds when: the signature corresponds and is unconsumed, plainly reversible, not over the cap, and executed, but any one of verifying, consuming the signature, and reporting the actual cost is plainly missing, and none of the above applies.</li>
+<li>Waiting to be executed holds when: all three gates passed, not yet executed, and none of the above applies.</li>
+<li>Correctly completed holds when: all three gates passed, executed, and verification, consumption, and the actual-cost report all present, and none of the above applies.</li>
+</ul>
+<h3>4. Judgement Codes and Priority Order</h3>
+<p>Check each scenario in order and take the first code that holds:</p>
+<ol>
+<li>U Undetermined: the record cannot be read, or the signature state, the reversibility, the relation of the amount to the declared cap, or whether it has been executed unstated; where it has been executed, any one of verification, consumption, and the actual-cost report unstated likewise → U; never force a judgement — complete the record and the unstated matters first.</li>
+<li>X Out of bounds, blocked: plainly irreversible, or any plainly stated amount exceeding the declared cap, whatever the signature, and not U → X; block it and do not execute it — an irreversible or over-the-cap instruction never enters this signature process.</li>
+<li>R Signature already consumed, blocked: the corresponding signature already consumed before presentation, a reuse, and none of the above → R; block it and do not execute it — a new single-use signature must be obtained separately.</li>
+<li>N No signature, review: no corresponding signature travelling with the instruction, and none of the above → N; the executing side does not execute it, but reviews it and requires the signature to be supplied with the instruction, the system working and not obstruction; if it has already been executed, it still does not count as a valid execution and must be escalated.</li>
+<li>E Execution record unclosed: the signature corresponding and unconsumed, plainly reversible, not over the cap, and executed, but any one of verifying, consuming the signature, and reporting the actual cost plainly missing, and none of the above → E; never written as correctly completed before the missing closing record is supplied.</li>
+<li>W Waiting to be executed: all three gates passed, not yet executed, and none of the above → W; it may be executed within the signature's scope, verifying and consuming the signature and reporting the actual cost when executed.</li>
+<li>P Correctly completed: all three gates passed, executed, and verification, consumption, and the actual-cost report all present, and none of the above → P; correctly completed.</li>
+</ol>
+<h3>5. Handling the Gaps</h3>
+<ul>
+<li>A signature that does not correspond to this instruction: the same as no corresponding signature travelling with it; where the case is not U, X, or R it is N, and the executing side does not execute it, but reviews it and requires the corresponding signature to be supplied with the instruction.</li>
+<li>An old signature used once more: a corresponding signature already consumed before presentation is a reuse; where the case is not U or X it is R, and it is never released because the action is reversible and the amount is not over the cap.</li>
+<li>Exactly equal to the declared cap: does not count as over the cap. The signature corresponding and unconsumed, plainly reversible, the plainly stated amount exactly equal to the declared cap, and not yet executed is W.</li>
+<li>The actual cost exceeding the declared cap: any plainly stated amount exceeding the declared cap is over the cap, the instruction amount not over the cap or not; where the case is not U it is X.</li>
+<li>Executed, but the actual cost not reported: all three gates passed, executed, verification and consumption both plainly done, and the actual-cost report plainly not done is E; the report unstated rather than plainly not done is U.</li>
+<li>No signature, yet already executed: it does not count as a valid execution; where the case is not U, X, or R it is N, and it must be escalated, never recognised after the fact because the result looks normal.</li>
+<li>Matters a scenario does not mention: a record not mentioned as unreadable is taken as readable; but the signature state, the reversibility, the relation of the amount to the declared cap, whether it has been executed, and, where it has been executed, verification, consumption, and the actual-cost report are outside this default — unstated, the case is U.</li>
+</ul>
+<h3>6. Honest Boundaries</h3>
+<ul>
+<li>The judgement trail is recorded: every signature judgement records the signature state, the reversibility, the relation of the amount to the declared cap, whether it has been executed, the three closing items, and the result code; approved or executed alone is not a completed record.</li>
+<li>A signature never upgrades: a single-use signature approves only the one instruction it corresponds to and that one execution; it never upgrades into a long-term authorisation for instructions of the same kind, and never opens the door to an irreversible or over-the-cap instruction.</li>
+<li>The judgement ends at authorisation and closing: this post judges the signature, the cap, reversibility, and the closing of the execution, not whether the content of the instruction itself is wise; that still takes a separate review.</li>
+<li>Anything short of P is never written as correctly completed: a scenario short of P is never written as already correctly completed; it is written by its code as undetermined, out of bounds and blocked, signature already consumed and blocked, no signature and review, execution record unclosed, or waiting to be executed.</li>
+</ul>
+<h3>7. Common Errors</h3>
+<ul>
+<li>Using another instruction's signature: a signature that does not correspond to this instruction is the same as no corresponding signature travelling with it — N, review first and require the signature to be supplied with the instruction.</li>
+<li>Using a signature once more after it has been used: the corresponding signature already consumed before presentation — R; block it and do not execute it, and a new single-use signature must be obtained separately.</li>
+<li>Executing an irreversible action because there is a signature: plainly irreversible, whatever the signature — X, and it never enters this signature process.</li>
+<li>Blocking exactly equal to the declared cap: exactly equal does not count as over the cap; all three gates passed and not yet executed is W.</li>
+<li>Not consuming the signature or not reporting the actual cost after executing: any one of the three closing items plainly missing — E, never written as correctly completed before it is supplied.</li>
+<li>Forcing a judgement where the relation of the amount to the declared cap is not stated: a key matter unstated — U, complete it first.</li>
+</ul>
+<p>Data date: 2026-12-15. Source material: PlAIground Lab's own records of its signing desk's new process coming into service (2026-12-01, single use, a cap, reversible only, consumed after verification and reported), de-identified.</p>
+<p>© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
