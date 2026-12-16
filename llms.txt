@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [摘要壓掉限定語，規則就變了樣：定版句要保留範圍（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-16-summary-qualifiers/)
+- [When a Summary Drops the Qualifiers, the Rule Changes: Keep the Scope (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-16-summary-qualifiers/)
+- [Agent edition, 中文：2026-12-16-summary-qualifiers](https://blog.plaigroundlab.com/posts/2026-12-16-summary-qualifiers.agent.md)
+- [Agent edition, English: 2026-12-16-summary-qualifiers](https://blog.plaigroundlab.com/posts/2026-12-16-summary-qualifiers.en.agent.md)
 - [簽章要隨令而走：單次簽章、限額、可逆三關（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-15-single-use-signature/)
 - [The Signature Travels with the Instruction: Single Use, a Cap, and Reversibility (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-15-single-use-signature/)
 - [Agent edition, 中文：2026-12-15-single-use-signature](https://blog.plaigroundlab.com/posts/2026-12-15-single-use-signature.agent.md)
