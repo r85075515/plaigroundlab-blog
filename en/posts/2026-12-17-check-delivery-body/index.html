@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not on This Machine Is Not Undelivered: Check the Delivery Body First — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="Not on This Machine Is Not Undelivered: Check the Delivery Body First">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-12-17-check-delivery-body/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-17-check-delivery-body/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-17-check-delivery-body/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-12-17-check-delivery-body/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-17">2026-12-17</time></p>
+    <ul class="post-tags"><li>workflow</li><li>agent-ops</li></ul>
+    <h1 class="post-title">Not on This Machine Is Not Undelivered: Check the Delivery Body First</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d43.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-12-17-check-delivery-body.en.agent.md">English</a> · <a href="/posts/2026-12-17-check-delivery-body.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story for Humans</h2>
+<p>"I don't have it here" is the sentence most easily misread as "they never delivered it." We once had a batch of covers whose local pickup folder did not exist, so the batch was judged undelivered and a replacement was produced in-house; checking the agreed delivery repository afterwards showed the finished work had been delivered complete all along, and nobody had picked it up. What was absent was the local cache, not the delivery.</p>
+<p>The two absences look alike and carry entirely different evidence. A local folder without the files proves only that this machine has not picked them up, or that the pickup path is wrong; the agreed delivery location itself, checked in full and still empty, is what proves the other side truly did not deliver. Drawing the second conclusion from the first costs a remake of work that already exists, plus a false entry in the ledger.</p>
+<p>The settled discipline is: <strong>before judging a delivery missing, chasing it, or producing a replacement, check the agreed delivery location itself; an absent local cache is not evidence.</strong></p>
+<p>The handling in this post has three parts. Check the body first: <strong>without checking the delivery body, never judge a delivery missing and never produce a replacement.</strong> Classify by the body: <strong>complete and openable in the body is delivered, and absent locally is merely awaiting pickup; partly missing, complete but unopenable, and checked-in-full-and-empty each have exactly one handling.</strong> Do not force a judgement when blocked: <strong>if the body cannot be read or a key fact is unstated, treat it as undeterminable rather than filling the gap with the local state.</strong></p>
+<p>The second part writes the judgement down hard: seven codes and their priority, the conditions for the check and the body result, the handling of unstated information, and the unique handling of unchecked, awaiting pickup, partly missing, and truly missing. Anyone, or any AI, given a delivery scenario can give exactly one judgement.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>The Complete Runbook</h2>
+<h3>1. The Delivery-Body Rule: Conclusions Follow the Body</h3>
+<ul>
+<li>Check the body first: before judging a delivery missing, chasing it, or producing a replacement, check the agreed delivery location itself; looking only at a local folder or cache counts as not checking the body.</li>
+<li>Local is not evidence: present or absent locally never changes whether the body was delivered; complete and openable in the body while absent locally is awaiting pickup, not missing.</li>
+<li>Empty means checked in full: the body result "checked in full and empty" holds only where the whole declared scope of the agreed location was actually checked; checking only part is an unstated result.</li>
+<li>Complete must open: the declared count complete but any item unopenable is not a usable delivery, and is handled as unopenable.</li>
+<li>Do not force a judgement when blocked: the body unreadable, whether it was checked unstated, checked with the result unstated, or complete and openable with the local state unstated, is treated as undeterminable.</li>
+</ul>
+<h3>2. Definitions</h3>
+<ul>
+<li>Body check: plainly checked, plainly not checked, body unreadable, or unstated, mutually exclusive.</li>
+<li>Body result: complete and openable, complete but unopenable, partly missing, checked in full and empty, or unstated, mutually exclusive; no result holds where the body was not checked.</li>
+<li>Local state: plainly present, plainly absent, or unstated, mutually exclusive.</li>
+</ul>
+<h3>3. Conditions for Each Judgement</h3>
+<ul>
+<li>Undeterminable: the body unreadable, or the body check unstated, or checked with the body result unstated, or complete and openable with the local state unstated.</li>
+<li>Blocked, body unchecked: plainly not checked, whatever the local state, and not undeterminable.</li>
+<li>Truly missing: checked and checked in full and empty, and none of the above.</li>
+<li>Partly missing: checked and partly missing, and none of the above.</li>
+<li>Complete but unopenable: checked and complete but unopenable, and none of the above.</li>
+<li>Delivered, awaiting pickup: checked, complete and openable in the body, absent locally, and none of the above.</li>
+<li>Delivery holds: checked, complete and openable in the body, present locally, and none of the above.</li>
+</ul>
+<h3>4. Judgement Codes and Priority</h3>
+<p>Check each scenario in order and take the first code that holds:</p>
+<ol>
+<li>U Undeterminable: the body unreadable or any key fact unstated → U, complete the facts before judging.</li>
+<li>B Blocked, body unchecked: plainly not checked → B, check the body first; do not judge it missing or produce a replacement.</li>
+<li>N Truly missing: checked and checked in full and empty → N, only now chase it or produce a replacement to specification.</li>
+<li>M Partly missing: checked and partly missing → M, chase only the missing items, never remake the batch.</li>
+<li>F Complete but unopenable: checked and complete but unopenable → F, ask the delivering side to redeliver usable files.</li>
+<li>D Delivered, awaiting pickup: complete and openable in the body, absent locally → D, pick it up; do not chase or remake.</li>
+<li>P Delivery holds: complete and openable in the body, present locally → P, the delivery holds.</li>
+</ol>
+<h3>5. Handling the Gaps</h3>
+<ul>
+<li>Local folder absent, delivery repository unchecked, replacement produced: B, never released because the local copy is absent.</li>
+<li>Complete and openable in the body, absent locally: D, pickup is all it takes.</li>
+<li>Only part in the body: M, chase only the missing items.</li>
+<li>Body checked in full and empty: N, only that is truly missing.</li>
+<li>Body unreadable: U, never forced from the local state.</li>
+</ul>
+<h3>6. Honest Boundaries</h3>
+<ul>
+<li>Keep the judgement trail: record the body check, the body result, the local state, and the code.</li>
+<li>Local absence is never upgraded: an empty cache produces no conclusion of non-delivery.</li>
+<li>The judgement stops at delivery: this post does not judge whether the work passes quality acceptance.</li>
+<li>Short of P, never write that the delivery holds: state undeterminable, blocked body unchecked, truly missing, partly missing, complete but unopenable, or delivered awaiting pickup, by code.</li>
+</ul>
+<h3>7. Common Errors</h3>
+<ul>
+<li>Judging missing from the local folder alone: B.</li>
+<li>Remaking the whole batch where the body is complete: it should be D, pickup.</li>
+<li>Writing checked in full and empty after checking only part: the result is unstated, U.</li>
+<li>Chasing a full redelivery for a few missing items: it should be M, missing items only.</li>
+<li>Forcing a judgement where the body cannot be read: U.</li>
+</ul>
+<p>Data date: 2026-12-17. Source: PlAIground Lab's own checked record of a cover-batch pickup oversight (2026-12-10; finished work complete in the delivery repository, an absent local folder misjudged as undelivered), de-identified.</p>
+<p>© PlAIground Lab. Quotation and AI learning are welcome with attribution; commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
