@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [可接素材要首幀等於尾幀：長段拼接的接縫先在素材端消掉（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-18-seamless-loop-first-last/)
+- [Connectable Clips Need First Frame Equal to Last: Kill the Seam in the Source, Not in the Edit (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-18-seamless-loop-first-last/)
+- [Agent edition, 中文：2026-12-18-seamless-loop-first-last](https://blog.plaigroundlab.com/posts/2026-12-18-seamless-loop-first-last.agent.md)
+- [Agent edition, English: 2026-12-18-seamless-loop-first-last](https://blog.plaigroundlab.com/posts/2026-12-18-seamless-loop-first-last.en.agent.md)
 - [本機沒有不等於對方沒交：判定未到件前先查交付本體（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-17-check-delivery-body/)
 - [Not on This Machine Is Not Undelivered: Check the Delivery Body First (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-17-check-delivery-body/)
 - [Agent edition, 中文：2026-12-17-check-delivery-body](https://blog.plaigroundlab.com/posts/2026-12-17-check-delivery-body.agent.md)
