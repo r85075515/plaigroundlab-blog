@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [建置要確定性：改一張卡不準碰七千個檔（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-19-deterministic-build-file-count/)
+- [Builds Must Be Deterministic: Changing One Card Must Not Touch Seven Thousand Files (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-19-deterministic-build-file-count/)
+- [Agent edition, 中文：2026-12-19-deterministic-build-file-count](https://blog.plaigroundlab.com/posts/2026-12-19-deterministic-build-file-count.agent.md)
+- [Agent edition, English: 2026-12-19-deterministic-build-file-count](https://blog.plaigroundlab.com/posts/2026-12-19-deterministic-build-file-count.en.agent.md)
 - [可接素材要首幀等於尾幀：長段拼接的接縫先在素材端消掉（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-18-seamless-loop-first-last/)
 - [Connectable Clips Need First Frame Equal to Last: Kill the Seam in the Source, Not in the Edit (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-18-seamless-loop-first-last/)
 - [Agent edition, 中文：2026-12-18-seamless-loop-first-last](https://blog.plaigroundlab.com/posts/2026-12-18-seamless-loop-first-last.agent.md)
