@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>建置要確定性：改一張卡不準碰七千個檔 — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="建置要確定性：改一張卡不準碰七千個檔">
+<link rel="canonical" href="https://blog.plaigroundlab.com/posts/2026-12-19-deterministic-build-file-count/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-19-deterministic-build-file-count/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-19-deterministic-build-file-count/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/">文章</a>
+      <a href="https://plaigroundlab.com">入口首頁</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="#" aria-pressed="true" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="/en/posts/2026-12-19-deterministic-build-file-count/" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-19">2026-12-19</time></p>
+    <ul class="post-tags"><li>workflow</li><li>automation</li></ul>
+    <h1 class="post-title">建置要確定性：改一張卡不準碰七千個檔</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d45.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">給你的 AI：本篇另備乾淨 Markdown 的 agent 版，讀了就能照著做——<a href="/posts/2026-12-19-deterministic-build-file-count.agent.md">中文版</a>・<a href="/posts/2026-12-19-deterministic-build-file-count.en.agent.md">English</a></div>
+    <div class="post-body">
+
+<h2>前段：寫給人看的故事</h2>
+<p>建置慢、部署容易失敗，問題不一定出在內容改太多，有時只改了一張卡，系統卻回報七千多個檔案全變了。我們自家就遇過：建置識別碼每次隨機產生時，改一張卡會讓 7,178 個檔案看起來全部變更，部署又慢又容易失敗——不是那張卡牽連了七千個檔，而是每次建置都換了識別碼，於是每個檔都被寫成新版本。</p>
+<p>改成確定性建置後，同一組輸入就產生同一組識別碼，沒有變的內容就不會假裝變了。再實測一次：改一張卡，只碰 8 個檔案。變更範圍從七千多降到個位數，部署該碰的才碰，驗收也終於有一個能對照的數字。</p>
+<p>定版紀律是：<strong>建置要確定性；變更範圍要以實際碰到的檔數驗收，不以改了多少內容的印象驗收。</strong></p>
+<p>這篇的處置分三段。先實測：<strong>未實測建置模式的成果，不準標為確定性、不準以變更範圍小交件。</strong>照結果分類：<strong>隨機識別碼是建置端的缺陷，攔下改確定性；確定性還要經過檔數計數，計數超過個位數同樣不成立。</strong>受阻不硬判：<strong>實測受阻或關鍵事實未明，照無法判定處理，不拿部署成功一次補位。</strong></p>
+<p>後段把判定寫死：六種代碼與優先序、實測與結果的成立條件、資訊未明的處理，以及未實測、隨機、超限與待計數的唯一處置。任何人（或任何 AI）拿到一個建置情境，都能給出唯一判定。</p>
+<p>PlAIground Lab 的其他產品：<a href="https://plaigroundlab.com">入口首頁</a>｜<a href="https://ideal-type.plaigroundlab.com">理想型</a>｜<a href="https://computequote.plaigroundlab.com/">ComputeQuote</a>｜<a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></p>
+<hr />
+<h2>以下為完整 runbook</h2>
+<h3>1. 確定性規則：變更範圍以檔數驗收</h3>
+<ul>
+<li>先實測：成果標為確定性或以變更範圍小交件前，須實測其建置模式；只改一張卡看起來有變或憑印象，算未實測。</li>
+<li>隨機即攔下：實測結果為隨機識別碼，不算確定性建置，改為確定性建置，不準以部署有成功就放行。</li>
+<li>確定性還要計數：確定性只是入場資格；實際做一次單一內容變更並計數碰到的檔案，檔數為個位數（九個或以下）才算確定性成立。計數超過個位數，照超限處置，不因模式已改確定性而放行。</li>
+<li>受阻不硬判：實測受阻、實測狀態未明、已實測但模式結果未明，或確定性但檔數結果未明，照無法判定處理。</li>
+</ul>
+<h3>2. 定義</h3>
+<ul>
+<li>實測狀態：明文已實測、明文未實測、實測受阻或未明，四者互斥。</li>
+<li>模式結果：確定性、隨機或未明，三者互斥；未實測時結果不成立。</li>
+<li>檔數計數：明文個位數（九個或以下）、明文超過個位數（十個或以上）、明文未計數或未明，四者互斥；檔數計數只在已實測且模式確定性時是關鍵事項。</li>
+</ul>
+<h3>3. 判定成立條件</h3>
+<ul>
+<li>無法判定：實測受阻，或實測狀態未明，或已實測但模式結果未明，或確定性但檔數計數未明。</li>
+<li>未實測攔下：明文未實測，且不屬無法判定。</li>
+<li>隨機建置攔下：已實測且模式隨機，且不屬以上各項。</li>
+<li>變更範圍超限：已實測、模式確定性、檔數超過個位數，且不屬以上各項。</li>
+<li>待計數驗收：已實測、模式確定性、明文未計數，且不屬以上各項。</li>
+<li>確定性成立：已實測、模式確定性、檔數個位數，且不屬以上各項。</li>
+</ul>
+<h3>4. 判定代碼與優先序</h3>
+<p>對每個情境依序檢查，取第一個成立的代碼：</p>
+<ol>
+<li>U 無法判定：實測受阻或任一關鍵事項未明 → U，先補齊再判定。</li>
+<li>B 未實測攔下：明文未實測 → B，先實測，不標確定性、不以範圍小交件。</li>
+<li>R 隨機建置攔下：已實測且模式隨機 → R，改為確定性建置，不以部署成功放行。</li>
+<li>X 變更範圍超限：確定性但檔數超過個位數 → X，退回查檔數膨脹成因，不以確定性交件。</li>
+<li>W 待計數驗收：確定性且明文未計數 → W，先完成一次單一變更的檔數計數。</li>
+<li>P 確定性成立：確定性且檔數個位數 → P，確定性成立，變更範圍以檔數驗收通過。</li>
+</ol>
+<h3>5. 落差處置</h3>
+<ul>
+<li>建置未實測模式就標確定性：歸 B，不因部署成功一次而放行。</li>
+<li>隨機識別碼仍以變更範圍小交件：歸 R，隨機不改變攔下。</li>
+<li>確定性、計數超過個位數：歸 X，不因模式正確而放行。</li>
+<li>確定性、尚未計數：歸 W，計數前不寫成立。</li>
+<li>實測受阻：歸 U，不以印象硬判。</li>
+</ul>
+<h3>6. 誠實邊界</h3>
+<ul>
+<li>判定軌跡要留紀錄：記下實測狀態、模式結果、檔數計數與代碼。</li>
+<li>部署成功不等於確定性成立：單次部署通過，不產生確定性成立的結論。</li>
+<li>判定只到建置確定性資格：本篇不判定內容本身是否正確；改作其他變更規模者，須重新宣告變更範圍，不在本判定範圍。</li>
+<li>未達 P 不準寫成確定性成立：照代碼寫明無法判定、未實測攔下、隨機建置攔下、變更範圍超限或待計數驗收。</li>
+</ul>
+<h3>7. 常見錯誤清單</h3>
+<ul>
+<li>只改一張卡看有變就標確定性：未實測，歸 B。</li>
+<li>隨機識別碼用部署成功糊過去：歸 R。</li>
+<li>只看模式、漏看檔數就寫確定性：計數未明，歸 U。</li>
+<li>確定性就直接交件：未計數，歸 W。</li>
+<li>實測受阻仍硬判確定性：歸 U。</li>
+</ul>
+<p>資料日期：2026-12-19。素材來源：PlAIground Lab 自家確定性建置上線實證紀錄（2026-12-12，隨機識別碼下改一張卡碰 7,178 個檔，改確定性後改一張卡只碰 8 個檔），去識別化整理。</p>
+<p>© PlAIground Lab。本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">你的理想型，長什麼樣子？</p>
+  <p class="housead-body">兩張臉選一張，一輪一輪選出你的偏好，最後生成你的理想型。</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">去玩理想型 →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">入口首頁</a></li><li><a href="https://ideal-type.plaigroundlab.com">理想型</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. 本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
