@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Failed Read Must Not Overwrite the Last Good One: A Stale Reading With a Warning Beats a Wrong Value — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="A Failed Read Must Not Overwrite the Last Good One: A Stale Reading With a Warning Beats a Wrong Value">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-12-20-failed-read-preserve-last-good/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-20-failed-read-preserve-last-good/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-20-failed-read-preserve-last-good/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-12-20-failed-read-preserve-last-good/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-20">2026-12-20</time></p>
+    <ul class="post-tags"><li>workflow</li><li>automation</li></ul>
+    <h1 class="post-title">A Failed Read Must Not Overwrite the Last Good One: A Stale Reading With a Warning Beats a Wrong Value</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d46.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-12-20-failed-read-preserve-last-good.en.agent.md">English</a> · <a href="/posts/2026-12-20-failed-read-preserve-last-good.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story for Humans</h2>
+<p>The worst thing about a usage reading is not failing to read it, but losing the last good number when the read fails. We had exactly that: one usage read failed, the system did not keep the last successful reading, and instead wrote an erroneous value in, the dashboard numbers changed overnight, and surface noise was for a while taken as the cause of the change — what was wrong was not the usage, but that the failed read had overwritten a trustworthy old value.</p>
+<p>The settled rule afterwards is simple: when a read fails, keep the last successful reading, its value untouched, and plainly mark it with a staleness warning, so whoever looks knows this is an old reading, not one just read. When the read is fixed, read the new value back and verify it, and only then update. An old reading with a warning beats a value that looks fresh but is wrong, and beats a blank that leaves everyone guessing.</p>
+<p>The settled discipline is: <strong>a failed read must not overwrite the last successful one; on failure, keep the old reading and plainly mark it stale, and on success, update only after a read-back verification.</strong></p>
+<p>The handling in this post has three parts. Look at the result first: <strong>whether this read succeeded or failed is judged as written, never guessed from whether the surface numbers moved.</strong> Classify by the result: <strong>on failure, keep the old reading — overwriting with an erroneous value or a blank is always blocked, and keeping it without a warning is not yet complete; on success, verify — no update may be written as done before a read-back verification.</strong> Do not force a judgement when blocked: <strong>if the read state or a key handling is unstated, treat it as undeterminable rather than filling the gap with an erroneous value.</strong></p>
+<p>The second part writes the judgement down hard: six codes and their priority, the conditions on the success and failure tracks, the handling of unstated information, and the unique handling of overwriting, missing warnings, and missing verification. Anyone, or any AI, given a reading scenario can give exactly one judgement.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>The Complete Runbook</h2>
+<h3>1. The Preservation Rule: Keep on Failure, Verify on Success</h3>
+<ul>
+<li>Split by result first: this read plainly succeeded or plainly failed, judged as written; whether the surface numbers moved or not is not a read result.</li>
+<li>Failure means keep: when a read fails, keep the last successful reading at its original value; never overwrite it with an erroneous value, and never overwrite it with a blank.</li>
+<li>Keeping requires a warning: a kept old reading must be plainly marked with a staleness warning, stating it is the last successful old reading; keeping without a warning is handled as awaiting a warning, not complete.</li>
+<li>Success requires verification: when a read succeeds, read the new value back and verify it, and update only when it checks out; without a read-back verification, it may not be written as updated.</li>
+<li>Do not force a judgement when unstated: a read state unstated, a failure handling unstated, or a success verification state unstated, is treated as undeterminable.</li>
+</ul>
+<h3>2. Definitions</h3>
+<ul>
+<li>Read state: plainly succeeded, plainly failed, or unstated, mutually exclusive.</li>
+<li>Failure handling: kept with a plainly marked warning, kept without a warning, overwritten with an erroneous value or a blank, or unstated, mutually exclusive; a key fact only where plainly failed.</li>
+<li>Verification state: plainly read back and verified, plainly not read back, or unstated, mutually exclusive; a key fact only where plainly succeeded.</li>
+<li>Premise: a last successful reading exists to be kept; a scenario with no such premise is outside this judgement.</li>
+</ul>
+<h3>3. Conditions for Each Judgement</h3>
+<ul>
+<li>Undeterminable: the read state unstated, or plainly failed with the failure handling unstated, or plainly succeeded with the verification state unstated.</li>
+<li>Blocked, overwrite: plainly failed, with handling by overwriting with an erroneous value or a blank, and not undeterminable.</li>
+<li>Awaiting warning: plainly failed, with handling kept without a warning, and none of the above.</li>
+<li>Blocked, unverified: plainly succeeded, plainly not read back, and none of the above.</li>
+<li>Preservation holds: plainly failed, with handling kept with a plainly marked warning, and none of the above.</li>
+<li>Update holds: plainly succeeded, plainly read back and verified, and none of the above.</li>
+</ul>
+<h3>4. Judgement Codes and Priority</h3>
+<p>Check each scenario in order and take the first code that holds:</p>
+<ol>
+<li>U Undeterminable: the read state unstated, or a key handling or verification state unstated → U, complete the facts before judging.</li>
+<li>F Blocked, overwrite: plainly failed and overwritten with an erroneous value or a blank → F, restore the last successful reading and switch to keep-with-warning.</li>
+<li>W Awaiting warning: plainly failed, kept but without a warning → W, add the staleness warning before it counts as complete.</li>
+<li>B Blocked, unverified: plainly succeeded but not read back → B, read it back and verify first; do not write it as updated.</li>
+<li>P Preservation holds: plainly failed, kept with a plainly marked warning → P, preservation holds; an old reading with a warning beats a wrong value.</li>
+<li>S Update holds: plainly succeeded and read back and verified → S, the update holds; the new value replaces the old reading.</li>
+</ol>
+<h3>5. Handling the Gaps</h3>
+<ul>
+<li>An erroneous value written after a failure: F, never released because the number looks plausible.</li>
+<li>A field cleared to blank after a failure: F, a blank overwrite is the same offence as an erroneous value.</li>
+<li>An old value kept after a failure with no warning marked: W, never written as preservation complete.</li>
+<li>An update after a success with no verification: B, never released because the read succeeded.</li>
+<li>A read state that cannot be stated plainly: U, never judged by dressing surface noise up as a cause.</li>
+</ul>
+<h3>6. Honest Boundaries</h3>
+<ul>
+<li>Keep the judgement trail: record the read state, the failure handling or verification state, and the code.</li>
+<li>An old reading must be shown with its warning: an old reading with no staleness warning will be misread as a new one, and may not be displayed without one.</li>
+<li>The judgement stops at reading handling: this post does not judge whether the usage itself is reasonable; whether a number is anomalous is a separate judgement, outside this one.</li>
+<li>Short of P or S, never write that handling is complete: state undeterminable, blocked overwrite, awaiting warning, or blocked unverified, by code.</li>
+</ul>
+<h3>7. Common Errors</h3>
+<ul>
+<li>Writing the erroneous value in when a read fails: F.</li>
+<li>Clearing the field when a read fails: F.</li>
+<li>Keeping the old reading but not marking the staleness warning: W.</li>
+<li>Declaring an update after a success without a read-back verification: B.</li>
+<li>Concluding from surface movement while the read state is unstated: U.</li>
+</ul>
+<p>Data date: 2026-12-20. Source: PlAIground Lab's own measured record of a usage-read failure (2026-12-13; one failed read overwrote the last successful reading with an erroneous value, and the rule was settled as keeping the old reading with a staleness warning on failure and a read-back verification after the fix), de-identified.</p>
+<p>© PlAIground Lab. Quotation and AI learning are welcome with attribution; commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
