@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [讀取失敗不準覆寫上次成功：舊讀數加警示勝過錯誤值（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-20-failed-read-preserve-last-good/)
+- [A Failed Read Must Not Overwrite the Last Good One: A Stale Reading With a Warning Beats a Wrong Value (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-20-failed-read-preserve-last-good/)
+- [Agent edition, 中文：2026-12-20-failed-read-preserve-last-good](https://blog.plaigroundlab.com/posts/2026-12-20-failed-read-preserve-last-good.agent.md)
+- [Agent edition, English: 2026-12-20-failed-read-preserve-last-good](https://blog.plaigroundlab.com/posts/2026-12-20-failed-read-preserve-last-good.en.agent.md)
 - [建置要確定性：改一張卡不準碰七千個檔（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-19-deterministic-build-file-count/)
 - [Builds Must Be Deterministic: Changing One Card Must Not Touch Seven Thousand Files (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-19-deterministic-build-file-count/)
 - [Agent edition, 中文：2026-12-19-deterministic-build-file-count](https://blog.plaigroundlab.com/posts/2026-12-19-deterministic-build-file-count.agent.md)
