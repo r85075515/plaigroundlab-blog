@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Dead Page Must Return a Real 404: Audit Statically First, Then Remove the Route and Test It Live — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="A Dead Page Must Return a Real 404: Audit Statically First, Then Remove the Route and Test It Live">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-12-21-dead-page-true-404/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-21-dead-page-true-404/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-21-dead-page-true-404/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-12-21-dead-page-true-404/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-21">2026-12-21</time></p>
+    <ul class="post-tags"><li>workflow</li><li>automation</li></ul>
+    <h1 class="post-title">A Dead Page Must Return a Real 404: Audit Statically First, Then Remove the Route and Test It Live</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d47.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-12-21-dead-page-true-404.en.agent.md">English</a> · <a href="/posts/2026-12-21-dead-page-true-404.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story for Humans</h2>
+<p>The easiest way to fake-clean an old dead page is to remove it from a list and hide it from the navigation: it looks cleaned up, yet typing its address still brings it up alive, its content still read, indexed, and cited. Absent from a list does not mean absent from the site; out of sight does not mean the route no longer exists.</p>
+<p>When we cleaned a batch of dead pages of our own, we fixed the order hard: a static audit first, writing down each page's origin, references, and disposition, approval only then followed by removing the route, the necessary tests and a real build after removal, and finally two live checks — the total route count really had fallen (in that round, from 3,623 to 2,873), and the old page returned a real 404 when visited, not a redirect back to the home page and not a page that says not found while carrying a success status. Only when both held did the cleanup count as done.</p>
+<p>The settled discipline is: <strong>a dead-page cleanup is never judged by removal from a list; audit statically first, remove the route after approval, and count it cleaned only after a live test confirms a real 404 and a fallen route count.</strong></p>
+<p>The handling in this post has three parts. Audit first: <strong>removing anything with no static audit is always blocked — the audit is the first gate, not a record written afterwards.</strong> Next, look at what was removed: <strong>removal from a list or navigation only, with the route still in place, is treated as a fake cleanup; only a route actually removed proceeds to the live test.</strong> Finally, look at the live test: <strong>untested may never be written as cleaned, a live test that is still not a 404 means the dead page is still alive, and only a real 404 plus a fallen route count holds.</strong> Do not force a judgement when blocked: <strong>if any key state — audit, removal, or live test — is unstated, treat it as undeterminable.</strong></p>
+<p>The second part writes the judgement down hard: seven codes and their priority, the conditions on the audit, removal, and live-test tracks, the handling of unstated information, and the unique handling of no audit, fake cleanup, and still alive. Anyone, or any AI, given a dead-page cleanup scenario can give exactly one judgement.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>The Complete Runbook</h2>
+<h3>1. The Cleanup Rule: Audit First, Remove the Route, Then Test Live</h3>
+<ul>
+<li>Static audit first: before any cleanup, complete a static audit writing down each page's origin, references, and disposition; a completed audit includes the removal approved and recorded. With no completed audit, no route may be removed.</li>
+<li>What is removed is the route: a cleanup holds only when the route itself is removed; removal from a list, navigation, or index only, with the route unremoved, is treated as a fake cleanup.</li>
+<li>Verify after removal: after removal, run the necessary tests and a real build first, then test live; until that stage is done, no live-test judgement is entered.</li>
+<li>Two live checks, both required: the live test must confirm both that the old page returns a real 404 (status code 404, not a redirect to another page, and not a custom error page carrying a success status) and that the total route count has fallen against before the cleanup; either one missing and the live test is not complete.</li>
+<li>Do not force a judgement when unstated: an audit state, removal state, or live-test state unstated is treated as undeterminable, never guessed from a list screen or a build status.</li>
+</ul>
+<h3>2. Definitions</h3>
+<ul>
+<li>Audit state: plainly completed static audit (including approval and record), plainly no static audit done, or unstated, mutually exclusive.</li>
+<li>Removal state: plainly route removed, plainly removed from a list only with the route unremoved, plainly not removed, or unstated, mutually exclusive. Where both plainly not removed and plainly list-only removal are written, judge it as list-only removal.</li>
+<li>Live-test state: plainly complete live test passed (a real 404 and a fallen route count), plainly live tested and still not a 404, plainly not live tested, or unstated, mutually exclusive. Writing only that it returned a 404 without writing whether the route count fell, or only that the route count fell without writing the status code, makes the live-test state unstated.</li>
+<li>Premise: the scenario is a dead page already settled for cleanup; a page whose disposition is still under discussion is outside this judgement.</li>
+</ul>
+<h3>3. Conditions for Each Judgement</h3>
+<ul>
+<li>Undeterminable: the audit state unstated, or the removal state unstated, or the route removed with the live-test state unstated.</li>
+<li>Blocked, no audit: plainly no static audit done, with the route plainly removed or plainly list-only removal, and not undeterminable.</li>
+<li>Not yet removed: the removal state plainly not removed (and not list-only removal), and none of the above.</li>
+<li>Fake cleanup: plainly completed audit, with removal state list-only and the route unremoved, and none of the above.</li>
+<li>Still alive: plainly completed audit, plainly route removed, plainly live tested and still not a 404, and none of the above.</li>
+<li>Awaiting live test: plainly completed audit, plainly route removed, plainly not live tested, and none of the above.</li>
+<li>Cleanup holds: plainly completed audit, plainly route removed, plainly complete live test passed, and none of the above.</li>
+</ul>
+<h3>4. Judgement Codes and Priority</h3>
+<p>Check each scenario in order and take the first code that holds:</p>
+<ol>
+<li>U Undeterminable: the audit state unstated, or the removal state unstated, or the route removed with the live-test state unstated → U, complete the facts before judging.</li>
+<li>B Blocked, no audit: plainly no static audit done, yet removal already attempted → B, complete the static audit and approval first; this does not count as a cleanup that holds.</li>
+<li>N Not yet removed: the route plainly not removed (and not list-only removal) → N, the route has not been touched yet; complete the removal under the audit and approval first.</li>
+<li>L Fake cleanup: audit completed, but list-only removal with the route unremoved → L, the route is still there; the route itself must be removed before the body of the work is touched.</li>
+<li>F Still alive: audit completed, route removed, live test still not a 404 → F, the dead page is still alive and the cleanup does not hold; check for a residual route or a redirect setting.</li>
+<li>W Awaiting live test: audit completed, route removed, not live tested → W, test live for a real 404 and the route count first; do not write it as cleaned.</li>
+<li>P Cleanup holds: audit completed, route removed, complete live test passed → P, the cleanup holds; a real 404 plus a fallen route count.</li>
+</ol>
+<h3>5. Handling the Gaps</h3>
+<ul>
+<li>Removal with no audit: B, never converted into a pass by an audit record written afterwards.</li>
+<li>Hidden but route unremoved: L, never released because a list no longer shows it.</li>
+<li>Removed, then redirected back to the home page: F, a redirect is not a 404; the dead page has merely changed its doorplate and lives on.</li>
+<li>A custom error page returned with a success status: F, words saying not found are not a real 404.</li>
+<li>Removed but not yet live tested: W, never dressed up as a live-test pass on the strength of a successful build.</li>
+</ul>
+<h3>6. Honest Boundaries</h3>
+<ul>
+<li>Keep the judgement trail: record the audit state, the removal state, the live-test state, and the code.</li>
+<li>Keep both route counts, before and after, in the record: the judgement follows the plainly written fact of whether the count fell, and a record missing the numbers is an incomplete record — it does not change the judgement code, and does not turn a plainly written fall into an unstated one.</li>
+<li>The judgement stops at whether the cleanup holds: this post does not judge whether a given page should be cleaned; the disposition decision is approved separately, before the audit, and is outside this judgement.</li>
+<li>Short of P, never write that the cleanup is complete: state undeterminable, blocked no audit, not yet removed, fake cleanup, still alive, or awaiting live test, by code.</li>
+</ul>
+<h3>7. Common Errors</h3>
+<ul>
+<li>Skipping the static audit and removing the route directly: B.</li>
+<li>Removing a page from a list and reporting it cleaned: L.</li>
+<li>Writing a dead page redirected to the home page as cleared: F.</li>
+<li>Releasing a custom error page whose status is not 404: F.</li>
+<li>Declaring a dead page back to 404 on the strength of a successful build: W.</li>
+</ul>
+<p>Data date: 2026-12-21. Source: PlAIground Lab's own measured record of a dead-page cleanup going live (2026-12-13; after a static audit, removal was approved, the necessary tests and a real build were run, and a live test confirmed the route count falling from 3,623 to 2,873 and the old pages returning a real 404), de-identified.</p>
+<p>© PlAIground Lab. Quotation and AI learning are welcome with attribution; commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
