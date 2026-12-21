@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [死頁要回真的 404：先靜態稽核，再砍路由並實測（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-21-dead-page-true-404/)
+- [A Dead Page Must Return a Real 404: Audit Statically First, Then Remove the Route and Test It Live (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-21-dead-page-true-404/)
+- [Agent edition, 中文：2026-12-21-dead-page-true-404](https://blog.plaigroundlab.com/posts/2026-12-21-dead-page-true-404.agent.md)
+- [Agent edition, English: 2026-12-21-dead-page-true-404](https://blog.plaigroundlab.com/posts/2026-12-21-dead-page-true-404.en.agent.md)
 - [讀取失敗不準覆寫上次成功：舊讀數加警示勝過錯誤值（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-20-failed-read-preserve-last-good/)
 - [A Failed Read Must Not Overwrite the Last Good One: A Stale Reading With a Warning Beats a Wrong Value (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-20-failed-read-preserve-last-good/)
 - [Agent edition, 中文：2026-12-20-failed-read-preserve-last-good](https://blog.plaigroundlab.com/posts/2026-12-20-failed-read-preserve-last-good.agent.md)
