@@ -50,6 +50,15 @@
     <h2 class="section-title">Latest posts</h2>
 
     <article class="postcard">
+      <a class="postcard-cover" href="/en/posts/2026-12-22-file-exists-content-intact/"><img src="/assets/covers/cover-d48.webp" alt="" width="2048" height="1152" loading="lazy"></a>
+      <p class="post-meta"><time datetime="2026-12-22">2026-12-22</time></p>
+      <h3 class="postcard-title"><a href="/en/posts/2026-12-22-file-exists-content-intact/">A File Existing Is Not Its Content Intact: Count the Record Rows Before and After a Cleanup</a></h3>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="postcard-excerpt">The check most likely to fool you after a cleanup is opening the file, seeing it still there, and reporting that nothing was touched: the file is still there and the path is still there, yet a large share of the record rows inside have already been cleared away and the sign-in state has vanished with them. The content-intact check discipline — count the record rows before a cleanup or restart and count them again afterwards, only equal counts on both sides counting as content intact, no before-count meaning no baseline and any later claim of intactness always blocked, and checking existence alone not counting as a check — plus the priority order of the six judgement codes.</p>
+      <a class="postcard-more" href="/en/posts/2026-12-22-file-exists-content-intact/">Read the post →</a>
+    </article>
+
+    <article class="postcard">
       <a class="postcard-cover" href="/en/posts/2026-12-21-dead-page-true-404/"><img src="/assets/covers/cover-d47.webp" alt="" width="2048" height="1152" loading="lazy"></a>
       <p class="post-meta"><time datetime="2026-12-21">2026-12-21</time></p>
       <h3 class="postcard-title"><a href="/en/posts/2026-12-21-dead-page-true-404/">A Dead Page Must Return a Real 404: Audit Statically First, Then Remove the Route and Test It Live</a></h3>
