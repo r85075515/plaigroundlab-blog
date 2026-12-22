@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>檔案存在不等於內容完好：清理前後要數紀錄列 — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="檔案存在不等於內容完好：清理前後要數紀錄列">
+<link rel="canonical" href="https://blog.plaigroundlab.com/posts/2026-12-22-file-exists-content-intact/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-22-file-exists-content-intact/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-22-file-exists-content-intact/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/">文章</a>
+      <a href="https://plaigroundlab.com">入口首頁</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="#" aria-pressed="true" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="/en/posts/2026-12-22-file-exists-content-intact/" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-22">2026-12-22</time></p>
+    <ul class="post-tags"><li>workflow</li><li>automation</li></ul>
+    <h1 class="post-title">檔案存在不等於內容完好：清理前後要數紀錄列</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d48.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">給你的 AI：本篇另備乾淨 Markdown 的 agent 版，讀了就能照著做——<a href="/posts/2026-12-22-file-exists-content-intact.agent.md">中文版</a>・<a href="/posts/2026-12-22-file-exists-content-intact.en.agent.md">English</a></div>
+    <div class="post-body">
+
+<h2>前段：寫給人看的故事</h2>
+<p>清理之後最容易騙過人的檢查，是把檔案打開看一眼還在，就回報沒有動到任何東西：檔案還在，路徑還在，大小看起來也差不多，可是裡面的紀錄列已經被清掉一大半，登入狀態跟著全數消失，要重建的不只是一個檔案，而是裡面每一列曾經代表的工作成果。</p>
+<p>我們自家就吃過這個虧：一次清理與重開之後，只查了檔案存在便回報沒動，事後實查才發現瀏覽器登入紀錄列已被清掉，多個表面一起被登出。檔案存在證明的是容器還在，從來不證明內容還在；列還在不在，要用列數說話，不能用檔案在不在說話。</p>
+<p>定版紀律是：<strong>任何清理或重開前後，都要先數紀錄列、清理後再數一次，兩次列數相等才算內容完好；沒有前值就沒有基準，只查存在不算檢查。</strong></p>
+<p>這篇的處置分三段。先看前值：<strong>動手之前沒有數過列數，事後任何完好宣稱一律攔下，因為沒有基準，相等或不相等都無從談起。</strong>再看後數方式：<strong>清理後只查檔案存在、沒有數列，照只查存在處理；還沒有數，照待後數處理。</strong>最後看比對：<strong>兩次都數了、列數不相等，照列數不符處理；列數相等，內容完好才成立。</strong>受阻不硬判：<strong>前值、後數方式或比對結果任一未明，照無法判定處理。</strong></p>
+<p>後段把判定寫死：六種代碼與優先序、前值、後數與比對三軌的成立條件、資訊未明的處理，以及未數前值、只查存在、列數不符的唯一處置。任何人（或任何 AI）拿到一個清理前後檢查情境，都能給出唯一判定。</p>
+<p>PlAIground Lab 的其他產品：<a href="https://plaigroundlab.com">入口首頁</a>｜<a href="https://ideal-type.plaigroundlab.com">理想型</a>｜<a href="https://computequote.plaigroundlab.com/">ComputeQuote</a>｜<a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></p>
+<hr />
+<h2>以下為完整 runbook</h2>
+<h3>1. 檢查規則：先數前值、再數後值、比對才算完好</h3>
+<ul>
+<li>先數前值：清理或重開動手之前，先數目標檔案的紀錄列數並留紀錄；沒有前值，不準在事後宣稱內容完好。</li>
+<li>後數要數列：清理或重開之後，要再數一次同一檔案的紀錄列數；只確認檔案存在、路徑存在或大小相近，都不算後數。</li>
+<li>同一對象同一量度：前值與後值須是同一檔案、同一種紀錄列、同一種數法；換了對象或量度，兩次數字不可比對。</li>
+<li>比對定完好：兩次列數相等，內容完好才成立；列數不相等，不論增減，完好都不成立。</li>
+<li>未明不硬判：前值狀態、後數狀態或比對結果未明，照無法判定處理，不拿檔案存在或畫面印象猜。</li>
+</ul>
+<h3>2. 定義</h3>
+<ul>
+<li>前值狀態：明文清理前已數紀錄列、明文清理前未數紀錄列或未明，三者互斥。</li>
+<li>後數狀態：明文清理後已數紀錄列、明文清理後僅查檔案存在而未數紀錄列、明文清理後尚未數紀錄列或未明，四者互斥。僅查存在包含只寫明檔案存在、路徑存在或大小相近而未寫明有數列數。</li>
+<li>比對結果：明文兩次列數相等、明文兩次列數不相等或未明，三者互斥。比對結果只在後數狀態為已數紀錄列時是關鍵事項；後數已數而未寫明列數相等或不相等，比對結果算未明。</li>
+<li>前提：情境是一次涉及檔案內容的清理或重開及其完好檢查；與內容無關的純新增檔案不在本判定範圍。</li>
+</ul>
+<h3>3. 判定成立條件</h3>
+<ul>
+<li>無法判定：前值狀態未明，或後數狀態未明，或後數已數紀錄列但比對結果未明。</li>
+<li>未數前值攔下：明文清理前未數紀錄列，且不屬無法判定。</li>
+<li>只查存在：明文清理前已數紀錄列、後數狀態為僅查檔案存在而未數紀錄列，且不屬以上各項。</li>
+<li>待後數：明文清理前已數紀錄列、後數狀態為尚未數紀錄列，且不屬以上各項。</li>
+<li>列數不符：明文清理前已數紀錄列、明文清理後已數紀錄列、明文兩次列數不相等，且不屬以上各項。</li>
+<li>內容完好：明文清理前已數紀錄列、明文清理後已數紀錄列、明文兩次列數相等，且不屬以上各項。</li>
+</ul>
+<h3>4. 判定代碼與優先序</h3>
+<p>對每個情境依序檢查，取第一個成立的代碼：</p>
+<ol>
+<li>U 無法判定：前值狀態未明，或後數狀態未明，或後數已數但比對結果未明 → U，先補齊再判定。</li>
+<li>B 未數前值攔下：明文清理前未數紀錄列 → B，沒有基準，事後宣稱完好一律不算，先補紀錄並照無法證明完好處理。</li>
+<li>E 只查存在：前值已數、清理後僅查檔案存在而未數列 → E，存在不是內容證據，須補數列數才進比對。</li>
+<li>W 待後數：前值已數、清理後尚未數紀錄列 → W，先完成後數，不寫成完好。</li>
+<li>L 列數不符：前值已數、後數已數、兩次列數不相等 → L，內容已變動，完好不成立，照受損範圍處理並留紀錄。</li>
+<li>P 內容完好：前值已數、後數已數、兩次列數相等 → P，內容完好成立。</li>
+</ol>
+<h3>5. 落差處置</h3>
+<ul>
+<li>沒數前值就宣稱沒動：歸 B，不因檔案還在或事後補數一個數字而改判完好。</li>
+<li>清理後只打開看一眼還在：歸 E，不因檔案能開啟而放行。</li>
+<li>清理後還沒有數列數：歸 W，不拿尚未檢查冒充檢查通過。</li>
+<li>列數變少：歸 L，少的列就是受損範圍，不寫成大致完好。</li>
+<li>列數變多：歸 L，變多同樣是不相等，內容已變動，不寫成完好。</li>
+</ul>
+<h3>6. 誠實邊界</h3>
+<ul>
+<li>判定軌跡要留紀錄：記下前值狀態、後數狀態、比對結果與代碼，前值與後值兩個數字都要寫進紀錄。</li>
+<li>數字寫進紀錄是紀錄要求，不改變代碼：判定只照相等或不相等的明文事實，紀錄缺數字是紀錄未完，不把已明文的比對改判未明。</li>
+<li>判定只到內容完好是否成立：本篇不判定某一次清理該不該做；清理決定另行核准，不在本判定範圍。</li>
+<li>未達 P 不準寫成內容完好：照代碼寫明無法判定、未數前值攔下、只查存在、待後數或列數不符。</li>
+</ul>
+<h3>7. 常見錯誤清單</h3>
+<ul>
+<li>清理前沒有數列，事後照檔案存在回報沒動：歸 B。</li>
+<li>清理後只查檔案在不在就寫完好：歸 E。</li>
+<li>清理後還沒數就先回報通過：歸 W。</li>
+<li>列數少了一半仍寫大致無損：歸 L。</li>
+<li>前後換了不同檔案或不同數法仍宣稱相等：兩個數字不可比對，比對結果算未明，歸 U。</li>
+</ul>
+<p>資料日期：2026-12-22。素材來源：PlAIground Lab 自家瀏覽器清理事故實查紀錄（2026-12-15，清理後只查檔案存在便回報沒動，實查才發現登入紀錄列已被清掉、多個表面被登出，定版為清理與重開前後比較紀錄列數），去識別化整理。</p>
+<p>© PlAIground Lab。本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">你的理想型，長什麼樣子？</p>
+  <p class="housead-body">兩張臉選一張，一輪一輪選出你的偏好，最後生成你的理想型。</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">去玩理想型 →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">入口首頁</a></li><li><a href="https://ideal-type.plaigroundlab.com">理想型</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. 本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
