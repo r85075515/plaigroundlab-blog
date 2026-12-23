@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acceptance Must Look at the Surface the User Actually Sees: Another Dashboard Going Green Does Not Count — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="Acceptance Must Look at the Surface the User Actually Sees: Another Dashboard Going Green Does Not Count">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-12-23-verify-user-actual-surface/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-23-verify-user-actual-surface/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-23-verify-user-actual-surface/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-12-23-verify-user-actual-surface/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-23">2026-12-23</time></p>
+    <ul class="post-tags"><li>workflow</li><li>automation</li></ul>
+    <h1 class="post-title">Acceptance Must Look at the Surface the User Actually Sees: Another Dashboard Going Green Does Not Count</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d49.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-12-23-verify-user-actual-surface.en.agent.md">English</a> · <a href="/posts/2026-12-23-verify-user-actual-surface.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story for Humans</h2>
+<p>The easiest moment to look in the wrong place during acceptance is when every dashboard is showing green: the synchronisation completed, the status reads normal, the numbers line up — and so the report goes out as live. Yet the surface the user actually opens is still holding the old data: its date is stuck days back and not one line of its content has changed. What went green is someone else's surface; what stayed old is the one the user looks at every day, and a single word — done — pasted the two together.</p>
+<p>We took exactly this loss ourselves: acceptance verified a different dashboard and took the synchronisation to be complete, and only a later in-place check found that the surface the user actually sees was still carrying the old data. The problem was not whether the synchronisation had been done; it was that the surface acceptance had been looking at, from start to finish, was never the surface the user sees. Another dashboard going green proves that surface is fine; it never proves the user's surface has changed.</p>
+<p>The settled discipline is: <strong>acceptance must check content and date freshness on the surface the user actually uses; verifying a different surface, reading only a build status, or taking a self-report is not acceptance.</strong></p>
+<p>The handling in this post has three parts. Name the surface first: <strong>an acceptance target that is another surface rather than the user's actual surface is treated as the wrong surface, and however good that surface looks, it does not count.</strong> Next, look at the live check: <strong>a target surface not yet personally loaded and checked is treated as awaiting a live check, and self-reports and build statuses do not stand in for it.</strong> Finally, look at the content: <strong>a whole surface still at the old version is treated as old version unchanged; content that changed but whose items or values do not match, or whose date is stale, is treated as a content mismatch; and only content that matches with a fresh date makes acceptance hold.</strong> Do not force a judgement when blocked: <strong>if the surface, the live check, or the content is unstated, treat it as undeterminable.</strong></p>
+<p>The second part writes the judgement down hard: six codes and their priority, the conditions on the surface, live-check, and content tracks, the handling of unstated information, and the unique handling of the wrong surface, the old version unchanged, and the content mismatch. Anyone, or any AI, given a surface-acceptance scenario can give exactly one judgement.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>The Complete Runbook</h2>
+<h3>1. The Acceptance Rule: Name the Surface First, Load It Yourself, and Read Content and Date Together</h3>
+<ul>
+<li>Name the surface first: confirm first that the acceptance target is the very surface the user actually uses; verifying another dashboard, a back-end screen, or another page, however good the result looks, is not acceptance.</li>
+<li>Load it and check it yourself: the verifier personally loads that surface and looks at its actual content; a self-report of completion, a successful build status, or someone else's relayed result is not a live check.</li>
+<li>Read content and date together: the content on the actual surface must match the claim and its date must be fresh; seeing that the layout changed, without checking content and date, is not a pass.</li>
+<li>Keep old and mismatched apart: a whole surface still at the old version is one thing, and content that changed but whose details are wrong or whose date is stale is another; record and handle the two separately.</li>
+<li>Do not force a judgement when unstated: a surface state, live-check state, or content result unstated is treated as undeterminable, never guessed from another surface's green light or a screen impression.</li>
+</ul>
+<h3>2. Definitions</h3>
+<ul>
+<li>Surface state: plainly the acceptance target is the surface the user actually uses, plainly the acceptance target is another surface (a different dashboard, another page, or a back-end screen), or unstated, mutually exclusive. Checking only another surface and not the user's actual surface makes the surface state another surface.</li>
+<li>Live-check state: plainly the target surface was personally loaded and its content checked in place, plainly the target surface has not yet been checked in place, or unstated, mutually exclusive. The live-check state is judged on the target surface, and checking a different surface does not count; writing only a build status, a self-report of completion, or a relayed result, without writing that the surface was personally loaded, does not count as checked.</li>
+<li>Content result: plainly the content matches the claim and its date is fresh, plainly the content is still the pre-change old version unchanged, plainly the content does not match the claim (the content changed but its items or values differ from the claim, or its date is stale), or unstated, mutually exclusive. The content result is a key fact only where the surface state is the user's actual surface and the live-check state is checked. Old version unchanged and content mismatch are mutually exclusive: a whole surface still at the pre-change version is old version unchanged; a version that changed but whose details are wrong or whose date is stale is a content mismatch.</li>
+<li>Premise: the scenario is one acceptance of a surface claimed to have changed or been synchronised; an internal check unrelated to the user's surface is outside this judgement.</li>
+</ul>
+<h3>3. Conditions for Each Judgement</h3>
+<ul>
+<li>Undeterminable: the surface state unstated, or the live-check state unstated, or the actual surface checked with the content result unstated.</li>
+<li>Wrong surface: plainly the acceptance target is another surface, with that other surface plainly checked in place, and not undeterminable.</li>
+<li>Awaiting live check: plainly the target surface not yet checked in place, and none of the above.</li>
+<li>Old version unchanged: plainly the acceptance target is the user's actual surface, plainly checked in place, plainly the content still the old version unchanged, and none of the above.</li>
+<li>Content mismatch: plainly the acceptance target is the user's actual surface, plainly checked in place, plainly the content does not match the claim, and none of the above.</li>
+<li>Live check passed: plainly the acceptance target is the user's actual surface, plainly checked in place, plainly the content matches the claim and its date is fresh, and none of the above.</li>
+</ul>
+<h3>4. Judgement Codes and Priority</h3>
+<p>Check each scenario in order and take the first code that holds:</p>
+<ol>
+<li>U Undeterminable: the surface state unstated, or the live-check state unstated, or the actual surface checked with the content result unstated → U, complete the facts before judging.</li>
+<li>O Wrong surface: the acceptance target is another surface and that other surface was checked in place → O, another surface going green never makes acceptance hold; check the user's actual surface instead.</li>
+<li>W Awaiting live check: the target surface not yet checked in place → W, complete the live check first; do not write it as accepted.</li>
+<li>L Old version unchanged: the actual surface checked, with the content still the old version unchanged → L, the change has not taken effect and acceptance does not hold.</li>
+<li>M Content mismatch: the actual surface checked, with the content not matching the claim → M, handle it by the scope of the mismatch; do not write it as passed.</li>
+<li>P Live check passed: the actual surface checked, with the content matching the claim and its date fresh → P, acceptance holds.</li>
+</ol>
+<h3>5. Handling the Gaps</h3>
+<ul>
+<li>Verifying a different surface and then reporting the synchronisation complete: O, never converted into a pass because that surface is all green.</li>
+<li>Reading only a successful build status and claiming the page is live: the target surface was never personally loaded, so it is not a live check, W.</li>
+<li>The actual surface still entirely on the old data: L, never written as mostly updated.</li>
+<li>The actual surface on a new version but with values that do not line up, or a date stuck on an old day: M, never released as a minor blemish.</li>
+<li>No record of which surface was checked at all: U, never guessed from context.</li>
+</ul>
+<h3>6. Honest Boundaries</h3>
+<ul>
+<li>Keep the judgement trail: record the surface state, the live-check state, the content result, and the code, and write the checked items and the date of the content result into the record.</li>
+<li>A record missing items is an incomplete record and does not change the code: the judgement follows the plainly written facts of surface, live check, and content, and a record missing its checked items does not turn a plainly written content result into an unstated one.</li>
+<li>The judgement stops at whether acceptance holds: this post does not judge whether a given change should be made; the change decision is handled separately and is outside this judgement.</li>
+<li>Short of P, never write that acceptance passed: state undeterminable, wrong surface, awaiting live check, old version unchanged, or content mismatch, by code.</li>
+</ul>
+<h3>7. Common Errors</h3>
+<ul>
+<li>A back-end dashboard all green, reported as the user's surface being synchronised: O.</li>
+<li>A build showing success, claimed as the page having changed, without ever opening it personally: W.</li>
+<li>The user's surface with its date stuck days back, still written as updated: a whole old version is L; a changed version with a stale date is M, split by the plainly written facts.</li>
+<li>Content values differing from the claim, still written as acceptance passed: M.</li>
+<li>An acceptance record that never says which surface was checked: U.</li>
+</ul>
+<p>Data date: 2026-12-23. Source: PlAIground Lab's own measured record of a surface synchronisation check (2026-12-15; a different dashboard was verified and the synchronisation taken to be complete, while the surface the user actually sees still held the old data, settled as acceptance checking content and date freshness on the surface the user actually uses), de-identified.</p>
+<p>© PlAIground Lab. Quotation and AI learning are welcome with attribution; commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
