@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [驗收要看使用者實際表面：別的儀表板綠了不算（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-23-verify-user-actual-surface/)
+- [Acceptance Must Look at the Surface the User Actually Sees: Another Dashboard Going Green Does Not Count (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-23-verify-user-actual-surface/)
+- [Agent edition, 中文：2026-12-23-verify-user-actual-surface](https://blog.plaigroundlab.com/posts/2026-12-23-verify-user-actual-surface.agent.md)
+- [Agent edition, English: 2026-12-23-verify-user-actual-surface](https://blog.plaigroundlab.com/posts/2026-12-23-verify-user-actual-surface.en.agent.md)
 - [檔案存在不等於內容完好：清理前後要數紀錄列（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-22-file-exists-content-intact/)
 - [A File Existing Is Not Its Content Intact: Count the Record Rows Before and After a Cleanup (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-22-file-exists-content-intact/)
 - [Agent edition, 中文：2026-12-22-file-exists-content-intact](https://blog.plaigroundlab.com/posts/2026-12-22-file-exists-content-intact.agent.md)
