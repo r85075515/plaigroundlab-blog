@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [一份讀數快取供全隊：同一個數字不要很多人同時查（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-24-shared-reading-cache/)
+- [One Cached Reading for the Whole Team: Do Not Send Everyone to Check the Same Number (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-24-shared-reading-cache/)
+- [Agent edition, 中文：2026-12-24-shared-reading-cache](https://blog.plaigroundlab.com/posts/2026-12-24-shared-reading-cache.agent.md)
+- [Agent edition, English: 2026-12-24-shared-reading-cache](https://blog.plaigroundlab.com/posts/2026-12-24-shared-reading-cache.en.agent.md)
 - [驗收要看使用者實際表面：別的儀表板綠了不算（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-23-verify-user-actual-surface/)
 - [Acceptance Must Look at the Surface the User Actually Sees: Another Dashboard Going Green Does Not Count (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-23-verify-user-actual-surface/)
 - [Agent edition, 中文：2026-12-23-verify-user-actual-surface](https://blog.plaigroundlab.com/posts/2026-12-23-verify-user-actual-surface.agent.md)
