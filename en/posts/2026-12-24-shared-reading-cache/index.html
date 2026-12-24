@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Cached Reading for the Whole Team: Do Not Send Everyone to Check the Same Number — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="One Cached Reading for the Whole Team: Do Not Send Everyone to Check the Same Number">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-12-24-shared-reading-cache/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-24-shared-reading-cache/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-24-shared-reading-cache/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-12-24-shared-reading-cache/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-24">2026-12-24</time></p>
+    <ul class="post-tags"><li>workflow</li><li>automation</li></ul>
+    <h1 class="post-title">One Cached Reading for the Whole Team: Do Not Send Everyone to Check the Same Number</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d50.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-12-24-shared-reading-cache.en.agent.md">English</a> · <a href="/posts/2026-12-24-shared-reading-cache.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story for Humans</h2>
+<p>The same usage number, checked once each by many lines in a single day, is a wasteful thing: every line opens the original interface, waits for it to load, reads the same number, and writes it down separately. The number has not changed; what multiplied is the number of people checking it. Worse, every opening of the interface is a disturbance, and the more often it is checked, the more the working surface is disturbed — for information identical to what the first person already found.</p>
+<p>We took exactly this loss ourselves: many lines each checked their own usage reading, repeatedly opening windows and disturbing the work, and the same figure was read over and over again. The number itself is not hard to check; what was missing was anyone responsible for leaving the result for the next hand, so everyone had to start from the beginning.</p>
+<p>The settled discipline is: <strong>one recent cached reading is shared by the whole team; slightly old but still inside its expiry threshold beats everyone going back to the original interface to re-check; and when the threshold is reached, a single designated reader updates it once, while the other lines keep reading the cache.</strong></p>
+<p>The handling in this post has three parts. Look at whether there is a cache first: <strong>plainly no shared cache, with each line checking on its own, is treated as no cache, each checking separately, and a shared cache is built before anything else.</strong> Next, look at freshness: <strong>a cache still inside its threshold is treated as sharing passed; one past its threshold, not yet updated, and with nobody re-checking, is treated as expired and awaiting update, to be filled in by the single designated reader.</strong> Finally, look at how the update is done: <strong>an update past the threshold by the single designated reader is treated as a single update; anyone, or many lines together, going back to the original interface to re-check on their own is treated as duplicate re-checking blocked, whether or not the threshold had been passed at the time.</strong> Do not force a judgement when unstated: <strong>if whether a cache exists, whether it has passed its threshold, or the update state past the threshold is unstated, treat it as undeterminable.</strong></p>
+<p>The second part writes the judgement down hard: six codes and their priority, the conditions on the cache, freshness, and update tracks, the handling of unstated information, and the unique handling of no cache, duplicate re-checking, and expired awaiting update. Anyone, or any AI, given a shared-reading scenario can give exactly one judgement.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>The Complete Runbook</h2>
+<h3>1. The Sharing Rule: Name the Cache First, Then the Threshold, and Only One Reader Updates</h3>
+<ul>
+<li>Name the cache first: when the whole team needs to read the same number, confirm first whether a registered shared cache already exists; no shared cache, with each line going back to the original interface on its own, is treated as no cache.</li>
+<li>Inside the threshold, read the cache: while the cache's age has not passed its expiry threshold, written down in advance, the whole team reads the cache and does not go back to the original interface to re-check; a reading slightly old but inside the threshold is a valid shared reading.</li>
+<li>Only one reader updates: once the cache has passed its threshold, only the single designated reader goes back to the original interface to update it once, and the age is counted afresh after the update; the other lines keep reading the old cache, knowing it has expired, until the update is complete, and do not re-check on their own.</li>
+<li>Re-checking is always blocked: wherever a shared cache exists, any non-designated reader going back to the original interface to re-check, or many lines re-checking at the same time, is treated as duplicate re-checking, whether or not the threshold had been passed at the time.</li>
+<li>Do not force a judgement when unstated: a cache state, freshness state, or update state unstated is treated as undeterminable, never guessed from a number someone has just checked.</li>
+</ul>
+<h3>2. Definitions</h3>
+<ul>
+<li>Cache state: plainly a registered shared cache exists and the whole team reads it, plainly no shared cache exists and each line checks the original interface on its own, or unstated, mutually exclusive. Writing only that someone has checked a number, without writing that the number has been registered as the whole team's shared cache, makes the cache state unstated.</li>
+<li>Freshness state: plainly the cache's age has not passed the expiry threshold, plainly the cache's age has passed the expiry threshold, or unstated, mutually exclusive. The freshness state is a key fact only where the cache state is a shared cache exists; the threshold must be written down in advance, and writing only that the reading was checked recently, without writing the threshold, makes the freshness state unstated.</li>
+<li>Update state: plainly past the threshold and updated by the single designated reader, plainly someone went back to the original interface to re-check on their own (a single non-designated re-check and many lines re-checking at the same time both belong here), plainly past the threshold and not yet updated with nobody re-checking, or unstated, mutually exclusive. The update state is a key fact only where the cache state is a shared cache exists; where the cache has not passed its threshold, someone re-checking is judged as re-checking, and nobody re-checking with no update item written does not affect a sharing-passed judgement.</li>
+<li>Premise: the scenario is one sharing judgement for a number that many lines need to read; a number belonging to a single line alone, shared with nobody, is outside this judgement.</li>
+</ul>
+<h3>3. Conditions for Each Judgement</h3>
+<ul>
+<li>Undeterminable: the cache state unstated, or a shared cache exists with the freshness state unstated, or a shared cache exists and has passed its threshold with the update state unstated.</li>
+<li>No cache, each checking separately: plainly no shared cache, with each line checking the original interface on its own, and not undeterminable.</li>
+<li>Duplicate re-checking: plainly a shared cache exists, plainly someone went back to the original interface to re-check on their own, and none of the above.</li>
+<li>Expired awaiting update: plainly a shared cache exists, plainly past its threshold, plainly not yet updated and nobody re-checking, and none of the above.</li>
+<li>Single update: plainly a shared cache exists, plainly past its threshold, plainly updated by the single designated reader with nobody else re-checking, and none of the above.</li>
+<li>Sharing passed: plainly a shared cache exists, plainly not past its threshold, plainly nobody went back to the original interface to re-check, and none of the above.</li>
+</ul>
+<h3>4. Judgement Codes and Priority</h3>
+<p>Check each scenario in order and take the first code that holds:</p>
+<ol>
+<li>U Undeterminable: the cache state unstated, or a cache exists with the freshness state unstated, or past the threshold with the update state unstated → U, complete the facts before judging.</li>
+<li>D No cache, each checking separately: no shared cache, each line checking on its own → D, build one registered shared cache first.</li>
+<li>R Duplicate re-checking: a cache exists and someone went back to the original interface to re-check on their own → R, block the re-check; read the cache or wait for the designated reader to update.</li>
+<li>W Expired awaiting update: a cache exists, past its threshold, not yet updated and nobody re-checking → W, hand it to the single designated reader to update; do not write it as still fresh.</li>
+<li>S Single update: a cache exists, past its threshold, updated by the single designated reader → S, the handling is correct, and the age is counted afresh after the update.</li>
+<li>P Sharing passed: a cache exists, not past its threshold, nobody re-checking → P, sharing holds, and the whole team reads the cache.</li>
+</ol>
+<h3>5. Gap Handling</h3>
+<ul>
+<li>Every line going back to the original interface to check the same number: with no shared cache it falls under D; with a shared cache it falls under R, split by the plain facts.</li>
+<li>The cache has expired, so everyone is told to go and check together: it falls under R, and is not rejudged as a single update because the starting point was an update.</li>
+<li>A cache past its threshold whose number is still written as the latest: it falls under W, and is not written as still fresh.</li>
+<li>While the designated reader updates, another line also re-checks at the same time: it falls under R, because a single update holds only with nobody else re-checking.</li>
+<li>Writing only that someone has just checked a number, without writing whether a shared cache was registered: it falls under U, and is not guessed from context.</li>
+</ul>
+<h3>6. Honest Boundaries</h3>
+<ul>
+<li>The judgement trail must be recorded: write down the cache state, the freshness state, the update state, and the code, and write the cache's reading time and expiry threshold into the record.</li>
+<li>A record missing items is an incomplete record and does not change the code: the judgement follows only the plain facts on the cache, freshness, and update tracks, and a record missing the reading time does not rejudge a plainly stated freshness state as unstated.</li>
+<li>The judgement reaches only whether sharing holds: this post does not judge whether a given number itself is correct; the correctness of a number is handled separately, outside this judgement.</li>
+<li>Short of P or S, never write that sharing holds and is fresh: write, by code, undeterminable, no cache each checking separately, duplicate re-checking, or expired awaiting update.</li>
+</ul>
+<h3>7. Common Mistakes</h3>
+<ul>
+<li>Five lines each checking the same number once and writing that each has checked: with no cache it falls under D; with a cache it falls under R.</li>
+<li>The cache is still inside its threshold, yet someone goes back to the original interface to re-check for peace of mind: it falls under R.</li>
+<li>A cache long past its threshold still written as the latest reading for the whole team: it falls under W.</li>
+<li>Past the threshold, one designated person updates while the other lines keep reading the cache: it falls under S, and is the correct handling.</li>
+<li>Claiming sharing without producing a record of whether a cache exists and of its threshold: it falls under U.</li>
+</ul>
+<p>Data date: 2026-12-24. Source material: PlAIground Lab's own usage-reading in-place records (2026-12-15/16, many lines each checking their own usage reading and repeatedly opening windows and disturbing the work, settled as one recent cached reading shared by the whole team, updated by a single reader only when its expiry threshold is reached), de-identified and reorganised.</p>
+<p>© PlAIground Lab. Articles on this site may be quoted and learned from by AI; please credit the source when reproducing, and commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
