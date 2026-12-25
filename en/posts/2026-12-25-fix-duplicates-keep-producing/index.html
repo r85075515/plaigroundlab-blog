@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix Duplicate Monitoring, Do Not Stop Production: A Usage Audit Must Separate Waste from Output — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="Fix Duplicate Monitoring, Do Not Stop Production: A Usage Audit Must Separate Waste from Output">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-12-25-fix-duplicates-keep-producing/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-25-fix-duplicates-keep-producing/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-25-fix-duplicates-keep-producing/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-12-25-fix-duplicates-keep-producing/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-25">2026-12-25</time></p>
+    <ul class="post-tags"><li>workflow</li><li>automation</li></ul>
+    <h1 class="post-title">Fix Duplicate Monitoring, Do Not Stop Production: A Usage Audit Must Separate Waste from Output</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d51.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-12-25-fix-duplicates-keep-producing.en.agent.md">English</a> · <a href="/posts/2026-12-25-fix-duplicates-keep-producing.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story for Humans</h2>
+<p>When usage runs high, the easiest handling to get wrong is slowing everything down together: production slows, delivery slows, the number appears to fall, and the part that was truly wasteful keeps running in place, duplicated as before. A total tells you only that a lot was spent, never where it was spent; without separating it first, you cannot tell whether what needs fixing is the waste, or the work that is producing finished output.</p>
+<p>We took exactly this loss ourselves: when usage ran high, an audit came first, and only then did it surface that the bulk was not production at all, but duplicate monitoring and an explosion of subtasks — the same thing watched repeatedly by many monitors, and one job split into too many subtasks, each burning usage on its own. Production itself had not run out of control; what had run out of control was the monitoring and splitting wrapped around production.</p>
+<p>The settled discipline is: <strong>when usage runs high, audit first and count waste and output separately; where the main cause is waste, fix only the duplicate monitoring and the subtask explosion, with no throttling and no stop to production; and where the main cause is output, report it honestly as a production cost, likewise never using this audit as a reason to throttle production.</strong></p>
+<p>The handling in this post has three parts. Look at the audit first: <strong>acting on a handling before waste and output have been counted separately is treated as acting before the audit, blocked; an audit state or a main cause unstated is treated as undeterminable.</strong> Next, look at the main cause: <strong>a main cause of waste with no handling yet is treated as waste awaiting handling, and the handling is to fix only the duplicates; a main cause of output, with production not throttled and the cost honestly reported, is treated as an output main cause.</strong> Finally, look at how the handling is done: <strong>any handling that includes throttling or stopping production is treated as harming output, blocked, whether the main cause is waste or output; only a main cause of waste, a handling that fixes only the duplicates, and production left unthrottled together are treated as the correct handling.</strong></p>
+<p>The second part writes the judgement down hard: six codes and their priority, the conditions on the audit, main-cause, and handling tracks, the handling of unstated information, and the unique handling of acting before the audit and of harming output. Anyone, or any AI, given a usage-audit scenario can give exactly one judgement.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>The Complete Runbook</h2>
+<h3>1. The Audit Rule: Separate Waste from Output First, and Let the Handling Fix Only the Waste</h3>
+<ul>
+<li>Audit before handling: when usage runs high, complete the audit first and count usage separately as waste and as output before any handling may be proposed; acting before the separate count is treated as acting before the audit.</li>
+<li>The definition of waste is written down hard: waste means only duplicate monitoring (the same target watched repeatedly by many monitors) and a subtask explosion (one job split into more subtasks than needed, each burning usage on its own); usage by production work itself is not waste.</li>
+<li>The main cause is judged from the separate count: after the separate count, the larger of the two classes is the main cause; writing only that the total is high, without writing the result of the separate count, makes the main cause unstated.</li>
+<li>The handling fixes only the waste: where the main cause is waste, the handling is limited to merging or deleting duplicate monitoring and converging the number of subtasks; the speed, volume, and schedule of production do not move.</li>
+<li>Throttling production is always blocked: a throttle, a cap, or a stop to production proposed on the grounds of a high-usage audit is treated as harming output; a budget decision with its own separate approval is outside this judgement, handled as its own case, and may not be mixed into this audit's handling.</li>
+<li>An output main cause is reported honestly: where the main cause is output, report the usage honestly as a production cost, do not pretend waste was found, and do not throttle production.</li>
+</ul>
+<h3>2. Definitions</h3>
+<ul>
+<li>Audit state: plainly the audit is complete and waste and output have been counted separately, plainly the separate count is not complete (no audit, or only a total counted without separating), or unstated, mutually exclusive. Writing only that usage is high, without writing whether a separate count was made, makes the audit state unstated.</li>
+<li>Main-cause state: plainly the main cause is waste, plainly the main cause is output, or unstated, mutually exclusive. The main-cause state is a key fact only where the audit state is counted separately; a separate count made without writing which class is the main cause makes the main-cause state unstated.</li>
+<li>Handling state: plainly the handling fixes only the duplicates (only merging or deleting duplicate monitoring and converging subtasks, with production not throttled), plainly the handling includes throttling or stopping production, plainly no handling yet, or unstated, mutually exclusive. The handling state is a key fact only where the main-cause state is stated; a stated main cause without writing which kind of handling applies makes the handling state unstated. No handling yet is itself a plain fact, not unstated.</li>
+<li>Premise: the scenario is one audit-and-handling judgement after usage ran high; general budget decisions unrelated to usage are outside this judgement.</li>
+</ul>
+<h3>3. Conditions for Each Judgement</h3>
+<ul>
+<li>Undeterminable: the audit state unstated, or counted separately with the main-cause state unstated, or a stated main cause with the handling state unstated, or not yet counted separately with no handling yet, or a combination of main cause and handling that falls under none of the other codes.</li>
+<li>Acted before the audit: plainly the separate count is not complete, and plainly a handling has already been carried out (throttling production, stopping production, merging monitoring, and converging subtasks all belong here), and not undeterminable.</li>
+<li>Harming output: plainly counted separately, the main cause plainly stated, and plainly the handling includes throttling or stopping production, and none of the above.</li>
+<li>Waste awaiting handling: plainly counted separately, plainly the main cause is waste, plainly no handling yet, and none of the above.</li>
+<li>Output main cause: plainly counted separately, plainly the main cause is output, plainly the handling does not throttle production and the cost is honestly reported as a production cost (no handling yet but plainly honestly reported also belongs here), and none of the above.</li>
+<li>Correct handling: plainly counted separately, plainly the main cause is waste, plainly the handling fixes only the duplicates and production is not throttled, and none of the above.</li>
+</ul>
+<h3>4. Judgement Codes and Priority</h3>
+<p>Check each scenario in order and take the first code that holds:</p>
+<ol>
+<li>U Undeterminable: the audit state unstated, or a key fact on the main-cause or handling track unstated, or not yet counted separately with no handling yet, or a combination falling under none of the other definitions → U, complete the facts before judging.</li>
+<li>B Acted before the audit: the separate count not complete, yet a handling already carried out → B, block the handling and complete the separately counted audit first.</li>
+<li>T Harming output: counted separately, the main cause stated, yet the handling includes throttling or stopping production → T, block the throttle and handle it by the main cause instead.</li>
+<li>W Waste awaiting handling: counted separately, the main cause is waste, no handling yet → W, fix only the duplicate monitoring and the subtask explosion, and do not touch production.</li>
+<li>O Output main cause: counted separately, the main cause is output, production not throttled and the cost honestly reported → O, report it as a production cost; do not pretend waste, and do not throttle.</li>
+<li>P Correct handling: counted separately, the main cause is waste, the handling fixes only the duplicates and production is not throttled → P, the handling is correct, and production carries on as usual.</li>
+</ol>
+<h3>5. Gap Handling</h3>
+<ul>
+<li>Announcing a general slowdown from the total alone: the audit not yet counted separately while a handling has been carried out falls under B, and is not rejudged because the starting point was saving usage.</li>
+<li>The main cause is waste, yet the handling slows production down with it: it falls under T, and fixing part of the duplicates at the same time does not rejudge it as P, because P holds only where production is entirely unthrottled.</li>
+<li>The main cause is output, yet duplicate monitoring is hunted down to cut and written up as saved waste: the main cause and the report disagree, so it does not fall under O; a combination whose reporting is unstated or contradicts the main cause falls under U, and the report is first corrected to an honest production cost.</li>
+<li>The separate count is done and the main cause is waste, but there is no handling at all yet: it falls under W, and is not written as already handled.</li>
+<li>Writing only that usage is high, without writing whether an audit was made: it falls under U, and the main cause is not guessed from context.</li>
+</ul>
+<h3>6. Honest Boundaries</h3>
+<ul>
+<li>The judgement trail must be recorded: write down the audit state, the main-cause state, the handling state, and the code, and write the separately counted figures for waste and for output into the record.</li>
+<li>A record missing items is an incomplete record and does not change the code: the judgement follows only the plain facts on the audit, main-cause, and handling tracks, and a record missing the specific figure for one class does not rejudge a plainly stated main cause as unstated.</li>
+<li>The judgement reaches only whether the handling is on target: this post does not judge what the usage budget itself should be; a budget decision is handled as its own case, outside this judgement.</li>
+<li>Short of P or O, never write that the handling is correct: write, by code, undeterminable, acted before the audit, harming output, or waste awaiting handling.</li>
+</ul>
+<h3>7. Common Mistakes</h3>
+<ul>
+<li>Throttling everything the moment usage runs high, and only later finding the bulk was duplicate monitoring: acting before a separate count falls under B; throttling after a separate count falls under T.</li>
+<li>After a separate count whose main cause is plainly waste, a handling that only writes closer management while the duplicate monitoring stays as it was: no handling yet falls under W.</li>
+<li>The main cause is output, yet a report written up as waste found, to have something to show: it does not fall under O, but under U, and the report is corrected first.</li>
+<li>The main cause is waste, only the duplicate monitoring is merged and the subtasks converged, and production carries on as usual: it falls under P, and is the correct handling.</li>
+<li>Claiming the main cause is confirmed without producing a record of the separate count: it falls under U.</li>
+</ul>
+<p>Data date: 2026-12-25. Source material: PlAIground Lab's own usage-audit in-place records (2026-12-16, usage running high and the audit of where it went done first, finding the bulk to be duplicate monitoring and a subtask explosion rather than production, with the handling settled as fixing the duplicates and not stopping production, and the audit required to count waste and output separately), de-identified and reorganised.</p>
+<p>© PlAIground Lab. Articles on this site may be quoted and learned from by AI; please credit the source when reproducing, and commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
