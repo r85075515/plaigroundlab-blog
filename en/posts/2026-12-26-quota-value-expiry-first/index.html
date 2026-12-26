@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Quota by Value and Expiry: High-Value Capacity Does Only Irreplaceable Work — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="Order Quota by Value and Expiry: High-Value Capacity Does Only Irreplaceable Work">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-12-26-quota-value-expiry-first/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-26-quota-value-expiry-first/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-26-quota-value-expiry-first/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-12-26-quota-value-expiry-first/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-26">2026-12-26</time></p>
+    <ul class="post-tags"><li>workflow</li><li>automation</li></ul>
+    <h1 class="post-title">Order Quota by Value and Expiry: High-Value Capacity Does Only Irreplaceable Work</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d52.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-12-26-quota-value-expiry-first.en.agent.md">English</a> · <a href="/posts/2026-12-26-quota-value-expiry-first.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story for Humans</h2>
+<p>When several kinds of quota are on hand at once, the easiest assignment to waste is using whichever one is handy: odd jobs burn the most precious quota first, and by the time the work that only it can do arrives, the quota is no longer enough; meanwhile, capacity close to expiry is used by no one, and when its time comes the whole batch evaporates. In total, everything looks spent — the order was simply exactly reversed.</p>
+<p>We took exactly this loss ourselves: the irreplaceability and the expiry risk of different capacities differ a great deal, and if assignment does not separate them first, precious capacity is spent on odd jobs that other capacity could also do, while capacity close to expiry sits idle until it expires. The problem was not that the total was insufficient; it was that, before assignment, each job had not first answered two questions: whether only one kind of capacity can do it, and which capacity expires soonest.</p>
+<p>The settled discipline is: <strong>classify before assigning, with each job first marked plainly as irreplaceable or replaceable; high-value quota is kept only for irreplaceable work, and replaceable work is burned first on soon-expiring or general capacity; assigning before classification is complete is blocked as assigned before classification.</strong></p>
+<p>The handling in this post has three parts. Look at classification first: <strong>a plain assignment already made before classification is complete is treated as assigned before classification, blocked; a classification state unstated is treated as undeterminable.</strong> Next, look at assignment: <strong>classified with no assignment yet is treated as awaiting assignment.</strong> Finally, look at whether the assignment is on target: <strong>high-value quota assigned to replaceable work is treated as precious misuse, blocked; high-value not misused, yet replaceable work using unexpired capacity while soon-expiring capacity sits idle, is treated as expiry inverted; only high-value doing only irreplaceable work, with soon-expiring capacity burned first on replaceable work, is treated as the correct assignment.</strong></p>
+<p>The second part writes the judgement down hard: six codes and their priority, the conditions on the classification, assignment, and expiry-order tracks, the handling of unstated information, and the unique handling of assigned before classification and of precious misuse. Anyone, or any AI, given a quota-assignment scenario can give exactly one judgement.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>The Complete Runbook</h2>
+<h3>1. The Assignment Rule: Classify First, Then Assign by Value and Expiry</h3>
+<ul>
+<li>Classify before assigning: before assignment, each job is marked plainly as irreplaceable (only one kind of high-value capacity can do it) or replaceable (other capacity can also do it); assigning before classification is complete is treated as assigned before classification.</li>
+<li>High-value does only irreplaceable work: high-value quota may be assigned only to irreplaceable work; assigning high-value quota to replaceable work is treated as precious misuse.</li>
+<li>Burn the soon-expiring first: replaceable work is assigned first to soon-expiring capacity or general capacity; replaceable work using unexpired capacity while soon-expiring capacity sits idle is treated as expiry inverted.</li>
+<li>Classification is judged by capability, not by convenience: whether a job is irreplaceable or replaceable is judged by whether other capacity can complete the same job, not by which capacity is handy or free at the moment.</li>
+<li>The expiry order does not overturn the value order: burning the soon-expiring first applies only to the choice of capacity for replaceable work; irreplaceable work is still carried by high-value quota, and is not reassigned to capacity that cannot do it merely because that capacity expires soon.</li>
+<li>No assignment yet is not yet waste established: classified with no assignment yet is treated as awaiting assignment, and the assignment is completed before any talk of waste.</li>
+</ul>
+<h3>2. Definitions</h3>
+<ul>
+<li>Classification state: plainly classification is complete (every job awaiting assignment has been marked irreplaceable or replaceable), plainly classification is not complete (unclassified, or only part of the jobs marked), or unstated, mutually exclusive. Writing only that there is a lot of quota or a lot of work, without writing whether classification was made, makes the classification state unstated.</li>
+<li>Assignment state: plainly the correct assignment (high-value does only irreplaceable work, and replaceable work is carried first by soon-expiring or general capacity), plainly precious misuse (high-value assigned to replaceable work), plainly expiry inverted (high-value not misused, yet replaceable work used unexpired capacity and soon-expiring capacity sat idle), plainly no assignment yet, or unstated, mutually exclusive. The assignment state is a key fact only where the classification state is complete; classification complete without writing which kind of assignment applies makes the assignment state unstated. No assignment yet is itself a plain fact, not unstated. Where a scenario matches the surface descriptions of both precious misuse and expiry inverted, the assignment state is judged as precious misuse, because precious misuse precedes expiry inverted in priority.</li>
+<li>Premise: the scenario is one quota-assignment judgement involving at least one kind of high-value capacity and at least one job awaiting assignment; general scheduling unrelated to quota assignment is outside this judgement.</li>
+</ul>
+<h3>3. Conditions for Each Judgement</h3>
+<ul>
+<li>Undeterminable: the classification state unstated, or classified with the assignment state unstated, or unclassified with no assignment yet, or an assignment combination that falls under none of the other codes.</li>
+<li>Assigned before classification: plainly classification is not complete, and plainly an assignment has already been made (assignment to any capacity belongs here), and not undeterminable.</li>
+<li>Precious misuse: plainly classified, plainly the assignment state is precious misuse, and none of the above.</li>
+<li>Expiry inverted: plainly classified, plainly the assignment state is expiry inverted (and not precious misuse), and none of the above.</li>
+<li>Awaiting assignment: plainly classified, plainly no assignment yet, and none of the above.</li>
+<li>Correct assignment: plainly classified, plainly the assignment state is the correct assignment, and none of the above.</li>
+</ul>
+<h3>4. Judgement Codes and Priority</h3>
+<p>Check each scenario in order and take the first code that holds:</p>
+<ol>
+<li>U Undeterminable: the classification state unstated, or classified with the assignment state unstated, or unclassified with no assignment yet, or a combination falling under none of the other definitions → U, complete the facts before judging.</li>
+<li>B Assigned before classification: classification not complete, yet an assignment already made → B, block the assignment and complete the classification first.</li>
+<li>M Precious misuse: classified, yet high-value assigned to replaceable work → M, block the misuse and reassign the replaceable work to soon-expiring or general capacity.</li>
+<li>D Expiry inverted: classified, high-value not misused, yet replaceable work used unexpired capacity and soon-expiring capacity sat idle → D, change it so soon-expiring capacity is burned first.</li>
+<li>W Awaiting assignment: classified, no assignment yet → W, complete the assignment by value and expiry.</li>
+<li>P Correct assignment: classified, high-value does only irreplaceable work and soon-expiring capacity is burned first on replaceable work → P, the assignment is correct; carry it out as written.</li>
+</ol>
+<h3>5. Gap Handling</h3>
+<ul>
+<li>Writing only that there is a lot of work and a lot of quota, without writing whether classification was made: it falls under U, and classification is not guessed from context.</li>
+<li>Classification made for only part of the jobs, with the rest already assigned: classification not complete with an assignment already made falls under B, and is not rejudged because the classified part was correct.</li>
+<li>High-value assigned to replaceable work, with soon-expiring capacity also idle: it falls under M, not D, because M precedes D in priority, and the assignment state is judged as precious misuse.</li>
+<li>High-value does only irreplaceable work, yet replaceable work is given to unexpired capacity while soon-expiring capacity is left to expire: it falls under D, not P, because P holds only where the expiry order is also correct.</li>
+<li>Classification done, with no assignment at all yet: it falls under W, and is not written as already assigned, nor as waste established.</li>
+</ul>
+<h3>6. Honest Boundaries</h3>
+<ul>
+<li>The judgement trail must be recorded: write down the classification state, the assignment state, and the code, and write each job's classification and carrying capacity into the record.</li>
+<li>A record missing items is an incomplete record and does not change the code: the judgement follows only the plain facts on classification and assignment, and a record missing one job's expiry time does not rejudge a plainly stated assignment state as unstated.</li>
+<li>The judgement reaches only whether the assignment is on target: this post does not judge how much quota in total should be bought or ordered; quota purchasing is handled as its own case, outside this judgement.</li>
+<li>Short of P, never write that the assignment is correct: write, by code, undeterminable, assigned before classification, precious misuse, expiry inverted, or awaiting assignment.</li>
+</ul>
+<h3>7. Common Mistakes</h3>
+<ul>
+<li>Using whichever capacity is handy, with precious quota burned first on odd jobs: assigning before classification falls under B; classified yet still assigning high-value to replaceable work falls under M.</li>
+<li>Classification done, the main matter plainly replaceable work, yet soon-expiring capacity is kept while unexpired capacity is used first: it falls under D.</li>
+<li>Classification done but no assignment yet, yet claiming the value order is already arranged: it falls under W.</li>
+<li>High-value does only irreplaceable work, and replaceable work is burned first on soon-expiring capacity: it falls under P, and is the correct assignment.</li>
+<li>Claiming classification is complete without producing a classification record: it falls under U.</li>
+</ul>
+<p>Data date: 2026-12-26. Source material: PlAIground Lab's own multi-pool quota value-order settled records (2026-12-18, the irreplaceability and expiry risk of different capacities differing, assignment first separating what only it can do from what others can also do, high-value capacity kept only for irreplaceable work, and soon-expiring or replaceable capacity burned first), de-identified and reorganised.</p>
+<p>© PlAIground Lab. Articles on this site may be quoted and learned from by AI; please credit the source when reproducing, and commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
