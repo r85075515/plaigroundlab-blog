@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [靜圖 QA 要看全尺寸身體結構：臉對了不代表整張圖過（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-27-full-size-body-structure-qa/)
+- [Still-Image QA Must Look at Full-Size Body Structure: A Correct Face Does Not Mean the Whole Image Passes (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-27-full-size-body-structure-qa/)
+- [Agent edition, 中文：2026-12-27-full-size-body-structure-qa](https://blog.plaigroundlab.com/posts/2026-12-27-full-size-body-structure-qa.agent.md)
+- [Agent edition, English: 2026-12-27-full-size-body-structure-qa](https://blog.plaigroundlab.com/posts/2026-12-27-full-size-body-structure-qa.en.agent.md)
 - [額度要照價值與到期排：高價值只做不可替代的事（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-26-quota-value-expiry-first/)
 - [Order Quota by Value and Expiry: High-Value Capacity Does Only Irreplaceable Work (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-26-quota-value-expiry-first/)
 - [Agent edition, 中文：2026-12-26-quota-value-expiry-first](https://blog.plaigroundlab.com/posts/2026-12-26-quota-value-expiry-first.agent.md)
