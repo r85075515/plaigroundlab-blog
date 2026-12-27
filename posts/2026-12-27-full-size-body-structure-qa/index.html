@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>靜圖 QA 要看全尺寸身體結構：臉對了不代表整張圖過 — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="靜圖 QA 要看全尺寸身體結構：臉對了不代表整張圖過">
+<link rel="canonical" href="https://blog.plaigroundlab.com/posts/2026-12-27-full-size-body-structure-qa/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-27-full-size-body-structure-qa/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-27-full-size-body-structure-qa/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/">文章</a>
+      <a href="https://plaigroundlab.com">入口首頁</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="#" aria-pressed="true" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="/en/posts/2026-12-27-full-size-body-structure-qa/" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-27">2026-12-27</time></p>
+    <ul class="post-tags"><li>workflow</li><li>automation</li></ul>
+    <h1 class="post-title">靜圖 QA 要看全尺寸身體結構：臉對了不代表整張圖過</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d53.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">給你的 AI：本篇另備乾淨 Markdown 的 agent 版，讀了就能照著做——<a href="/posts/2026-12-27-full-size-body-structure-qa.agent.md">中文版</a>・<a href="/posts/2026-12-27-full-size-body-structure-qa.en.agent.md">English</a></div>
+    <div class="post-body">
+
+<h2>前段：寫給人看的故事</h2>
+<p>一批靜圖最容易騙過審查的一刻，是每一張的臉都對、接觸點也對：縮圖一排看過去整整齊齊，於是整批被寫成全數通過。真正把其中一張放到全尺寸一看，身體比例偏了、肢體接合處融在一起、多出一截不該有的肢體——這些缺陷在縮圖裡根本看不見，在臉部裁切裡更不在畫面內。通過寫下去的那一刻，錯的不是眼睛，是檢視的尺寸與範圍。</p>
+<p>我們自家就吃過這個虧：一批靜圖只查了臉與接觸點便被誤判全過，放大後才發現身體比例與肢體結構嚴重變形。臉對，只證明臉那一塊對；一張圖要算過，姿勢、肢體數量與接合、融合、比例，每一項都要在全尺寸下逐張看過，任一項有結構錯誤，整張就退件，不留局部通過。</p>
+<p>定版紀律是：<strong>靜圖 QA 逐張以全尺寸檢視，檢查項目寫死為姿勢、肢體數量與接合、融合與比例四組；四組全查且無結構缺陷才算通過，任一結構錯誤即整張退件；只以縮圖、臉部或裁切等不完整檢視便宣稱通過，照不完整冒充通過攔下。</strong></p>
+<p>這篇的判定分三段。先看完整性：<strong>完整性未明，照無法判定處理；尚未檢視，照尚未檢視處理。</strong>再看不完整檢視的結論：<strong>不完整卻已宣稱通過，照不完整冒充通過攔下；不完整且尚未下結論，照不完整待補檢處理。</strong>最後看完整檢視的結論：<strong>完整檢視查出結構缺陷，照結構缺陷整張退件；完整檢視四組全查且無缺陷，才照全尺寸通過處理。</strong></p>
+<p>後段把判定寫死：六種代碼與優先序、完整性與結論的成立條件、資訊未明的處理，以及不完整冒充通過的唯一處置。任何人（或任何 AI）拿到一個靜圖 QA 情境，都能給出唯一判定。</p>
+<p>PlAIground Lab 的其他產品：<a href="https://plaigroundlab.com">入口首頁</a>｜<a href="https://ideal-type.plaigroundlab.com">理想型</a>｜<a href="https://computequote.plaigroundlab.com/">ComputeQuote</a>｜<a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></p>
+<hr />
+<h2>以下為完整 runbook</h2>
+<h3>1. 檢視規則：逐張全尺寸，四組項目全查</h3>
+<ul>
+<li>逐張全尺寸：每一張靜圖都要以全尺寸逐張檢視；以縮圖、臉部裁切、局部裁切或只查接觸點檢視，皆屬不完整檢視。</li>
+<li>四組項目寫死：檢查項目為姿勢、肢體數量與接合、融合、比例四組；全尺寸但只查了其中一部分項目，仍屬不完整檢視。</li>
+<li>任一結構錯誤整張退件：四組任一組查出結構錯誤，該張照結構缺陷退件，不寫局部通過、不以其他組正確抵銷。</li>
+<li>臉對不等於整張過：臉部與接觸點正確只是四組檢查的一部分，不能單獨成立通過。</li>
+<li>不完整不準宣稱通過：不完整檢視下宣稱通過或放行，照不完整冒充通過攔下，先補完完整檢視再下結論。</li>
+<li>尚未檢視不算結論：明文尚未檢視，照尚未檢視處理，不寫成通過，也不寫成缺陷。</li>
+</ul>
+<h3>2. 定義</h3>
+<ul>
+<li>完整性狀態：明文完整（逐張全尺寸，且姿勢、肢體數量與接合、融合、比例四組全查）、明文不完整（縮圖、臉部、裁切或接觸點等局部檢視，或全尺寸但只查四組中的一部分）、明文尚未檢視或未明，四者互斥。只寫整批看起來很好、未寫檢視尺寸與項目範圍，完整性狀態算未明。</li>
+<li>結論狀態：明文通過（無結構缺陷並已放行）、明文缺陷退件（查出結構缺陷並退件）、明文尚未下結論或未明，四者互斥。結論狀態在完整性為完整時，以通過或缺陷退件為關鍵事項；完整而未寫明屬於通過或缺陷退件哪一種，結論狀態算未明。尚未下結論是明文事實的一種，不算未明；不完整且尚未下結論，照不完整待補檢判定，不照無法判定判定。</li>
+<li>前提：情境是一次靜圖 QA 判定，涉及至少一張靜圖；與靜圖結構 QA 無關的一般審美喜好不在本判定範圍。</li>
+</ul>
+<h3>3. 判定成立條件</h3>
+<ul>
+<li>無法判定：完整性狀態未明，或完整但結論狀態未明，或組合未落入其餘各代碼的定義。</li>
+<li>不完整冒充通過：明文不完整，且明文已宣稱通過或放行，且不屬無法判定。</li>
+<li>結構缺陷退件：明文完整、明文結論為缺陷退件，且不屬以上各項。</li>
+<li>不完整待補檢：明文不完整、明文尚未下結論，且不屬以上各項。</li>
+<li>尚未檢視：明文尚未檢視，且不屬以上各項。</li>
+<li>全尺寸通過：明文完整、明文結論為通過（四組全查且無結構缺陷），且不屬以上各項。</li>
+</ul>
+<h3>4. 判定代碼與優先序</h3>
+<p>對每個情境依序檢查，取第一個成立的代碼：</p>
+<ol>
+<li>U 無法判定：完整性未明，或完整但結論未明，或組合未落入其餘定義 → U，先補齊再判定。</li>
+<li>B 不完整冒充通過：不完整檢視卻已宣稱通過 → B，攔下通過，先補完完整檢視。</li>
+<li>F 結構缺陷退件：完整檢視查出結構缺陷 → F，整張退件。</li>
+<li>I 不完整待補檢：不完整檢視且尚未下結論 → I，補完全尺寸與四組項目再判定。</li>
+<li>W 尚未檢視：明文尚未檢視 → W，先完成檢視。</li>
+<li>P 全尺寸通過：完整檢視四組全查且無缺陷 → P，通過，照此放行。</li>
+</ol>
+<h3>5. 落差處置</h3>
+<ul>
+<li>只寫整批看起來很好，沒寫檢視尺寸與項目：歸 U，不從上下文猜完整性。</li>
+<li>只看臉與接觸點的縮圖便宣稱全數通過：歸 B，不因臉部正確而改判。</li>
+<li>全尺寸只查了姿勢與比例，肢體與融合還沒查，也還沒下結論：歸 I，補查其餘項目，不寫成已通過。</li>
+<li>完整檢視查出多出一截肢體或接合融合：歸 F，整張退件，不因臉部正確而改判 P。</li>
+<li>明文還沒有開始檢視：歸 W，不寫成待補檢，因為待補檢須已有不完整檢視的事實。</li>
+</ul>
+<h3>6. 誠實邊界</h3>
+<ul>
+<li>判定軌跡要留紀錄：記下完整性狀態、結論狀態與代碼，每一張的檢視尺寸與四組檢查結果都要寫進紀錄。</li>
+<li>紀錄缺項是紀錄未完，不改變代碼：判定只照完整性與結論的明文事實，紀錄缺了某一張的檔名，不把已明文的完整性改判未明。</li>
+<li>判定只到結構是否過關：本篇不判定審美喜好與風格取捨；喜好另案處理，不在本判定範圍。</li>
+<li>未達 P 不準寫成全尺寸通過：照代碼寫明無法判定、不完整冒充通過、結構缺陷退件、不完整待補檢或尚未檢視。</li>
+</ul>
+<h3>7. 常見錯誤清單</h3>
+<ul>
+<li>縮圖一排看過去整齊便整批放行：歸 B，臉對不等於整張過。</li>
+<li>全尺寸查到肢體數量錯誤，仍因臉部正確寫局部通過：歸 F，任一結構錯誤整張退件。</li>
+<li>全尺寸只查了一部分項目便先擱著等結論：歸 I。</li>
+<li>還沒開始檢視便宣稱已在 QA 中並接近通過：歸 W。</li>
+<li>逐張全尺寸、四組全查、無任何結構缺陷：歸 P，是全尺寸通過。</li>
+<li>拿不出檢視尺寸與項目紀錄便宣稱已完整檢視：歸 U。</li>
+</ul>
+<p>資料日期：2026-12-27。素材來源：PlAIground Lab 自家靜圖 QA 漏檢與全尺寸身體結構閘門實查紀錄（2026-12-18，一批靜圖只查臉與接觸點便誤判全過，放大後發現身體比例與肢體結構嚴重變形，定版為逐張全尺寸檢查姿勢、肢體數量與接合、融合與比例，任一結構錯誤即整張退件），去識別化整理。</p>
+<p>© PlAIground Lab。本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">你的理想型，長什麼樣子？</p>
+  <p class="housead-body">兩張臉選一張，一輪一輪選出你的偏好，最後生成你的理想型。</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">去玩理想型 →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">入口首頁</a></li><li><a href="https://ideal-type.plaigroundlab.com">理想型</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. 本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
