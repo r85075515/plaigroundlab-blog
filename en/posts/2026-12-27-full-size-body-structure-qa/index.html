@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still-Image QA Must Look at Full-Size Body Structure: A Correct Face Does Not Mean the Whole Image Passes — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="Still-Image QA Must Look at Full-Size Body Structure: A Correct Face Does Not Mean the Whole Image Passes">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-12-27-full-size-body-structure-qa/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-27-full-size-body-structure-qa/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-27-full-size-body-structure-qa/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-12-27-full-size-body-structure-qa/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-27">2026-12-27</time></p>
+    <ul class="post-tags"><li>workflow</li><li>automation</li></ul>
+    <h1 class="post-title">Still-Image QA Must Look at Full-Size Body Structure: A Correct Face Does Not Mean the Whole Image Passes</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d53.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-12-27-full-size-body-structure-qa.en.agent.md">English</a> · <a href="/posts/2026-12-27-full-size-body-structure-qa.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story for Humans</h2>
+<p>The easiest moment for a batch of still images to fool a review is when every face is right and every contact point is right: a row of thumbnails looks neat and orderly, and so the whole batch is written down as all passed. Open one of them at full size, in person, and the body proportions are off, the limb joints have melted together, and there is an extra length of limb that should not be there at all — defects that simply cannot be seen in a thumbnail, and that are not even inside the frame in a face crop. At the moment the pass was written down, what was wrong was not the eyes; it was the size and the scope of the inspection.</p>
+<p>We took exactly this loss ourselves: a batch of stills was checked only for faces and contact points and was misjudged as all passed, and only on enlargement did the body proportions and limb structure turn out to be severely deformed. A correct face proves only that the face region is correct; for an image to count as passed, posture, limb count and joints, fusion, and proportions must each be looked at, image by image, at full size, and any one structural error rejects the whole image, with no partial pass left behind.</p>
+<p>The settled discipline is: <strong>still-image QA inspects every image at full size, with the check items written down hard as the four groups of posture, limb count and joints, fusion, and proportions; only all four groups checked with no structural defect counts as a pass, any one structural error rejects the whole image, and claiming a pass on an incomplete inspection such as thumbnails, faces, or crops is blocked as an incomplete inspection claimed as a pass.</strong></p>
+<p>The handling in this post has three parts. Look at completeness first: <strong>a completeness state unstated is treated as undeterminable; plainly not yet inspected is treated as not yet inspected.</strong> Next, look at the conclusion on an incomplete inspection: <strong>incomplete yet already claimed as passed is blocked as an incomplete inspection claimed as a pass; incomplete with no conclusion yet is treated as incomplete awaiting completion.</strong> Finally, look at the conclusion on a complete inspection: <strong>a complete inspection that finds a structural defect rejects the whole image as a structural-defect rejection; only a complete inspection with all four groups checked and no defect is treated as a full-size pass.</strong></p>
+<p>The second part writes the judgement down hard: six codes and their priority, the conditions on the completeness and conclusion tracks, the handling of unstated information, and the unique handling of an incomplete inspection claimed as a pass. Anyone, or any AI, given a still-image QA scenario can give exactly one judgement.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>The Complete Runbook</h2>
+<h3>1. The Inspection Rule: Every Image at Full Size, All Four Groups Checked</h3>
+<ul>
+<li>Every image at full size: each still image is inspected, one by one, at full size; inspection by thumbnail, face crop, partial crop, or contact points only is an incomplete inspection.</li>
+<li>The four groups written down hard: the check items are the four groups of posture, limb count and joints, fusion, and proportions; full size with only part of the groups checked is still an incomplete inspection.</li>
+<li>Any one structural error rejects the whole image: a structural error found in any one of the four groups rejects that image as a structural-defect rejection, with no partial pass written and no offset from the other groups being correct.</li>
+<li>A correct face does not mean the whole image passes: a correct face and correct contact points are only part of the four-group check, and cannot establish a pass on their own.</li>
+<li>Incomplete may not claim a pass: claiming a pass or a release on an incomplete inspection is blocked as an incomplete inspection claimed as a pass, and the complete inspection is finished before any conclusion.</li>
+<li>Not yet inspected is not a conclusion: plainly not yet inspected is treated as not yet inspected, and is written neither as a pass nor as a defect.</li>
+</ul>
+<h3>2. Definitions</h3>
+<ul>
+<li>Completeness state: plainly complete (every image at full size, and all four groups of posture, limb count and joints, fusion, and proportions checked), plainly incomplete (a partial inspection such as thumbnails, faces, crops, or contact points, or full size with only part of the four groups checked), plainly not yet inspected, or unstated, mutually exclusive. Writing only that the whole batch looks good, without writing the inspection size and the scope of items, makes the completeness state unstated.</li>
+<li>Conclusion state: plainly a pass (no structural defect and already released), plainly a defect rejection (a structural defect found and the image rejected), plainly no conclusion yet, or unstated, mutually exclusive. The conclusion state is a key fact where completeness is complete, in the form of a pass or a defect rejection; complete without writing which of those applies makes the conclusion state unstated. No conclusion yet is itself a plain fact, not unstated; incomplete with no conclusion yet is judged as incomplete awaiting completion, not as undeterminable.</li>
+<li>Premise: the scenario is one still-image QA judgement involving at least one still image; general aesthetic preference unrelated to still-image structural QA is outside this judgement.</li>
+</ul>
+<h3>3. Conditions for Each Judgement</h3>
+<ul>
+<li>Undeterminable: the completeness state unstated, or complete with the conclusion state unstated, or a combination that falls under none of the other codes.</li>
+<li>Incomplete claimed as a pass: plainly incomplete, and plainly already claimed as passed or released, and not undeterminable.</li>
+<li>Structural-defect rejection: plainly complete, plainly the conclusion is a defect rejection, and none of the above.</li>
+<li>Incomplete awaiting completion: plainly incomplete, plainly no conclusion yet, and none of the above.</li>
+<li>Not yet inspected: plainly not yet inspected, and none of the above.</li>
+<li>Full-size pass: plainly complete, plainly the conclusion is a pass (all four groups checked and no structural defect), and none of the above.</li>
+</ul>
+<h3>4. Judgement Codes and Priority</h3>
+<p>Check each scenario in order and take the first code that holds:</p>
+<ol>
+<li>U Undeterminable: completeness unstated, or complete with the conclusion unstated, or a combination falling under none of the other definitions → U, complete the facts before judging.</li>
+<li>B Incomplete claimed as a pass: an incomplete inspection already claimed as passed → B, block the pass and finish the complete inspection first.</li>
+<li>F Structural-defect rejection: a complete inspection finds a structural defect → F, reject the whole image.</li>
+<li>I Incomplete awaiting completion: an incomplete inspection with no conclusion yet → I, complete the full size and the four groups before judging.</li>
+<li>W Not yet inspected: plainly not yet inspected → W, complete the inspection first.</li>
+<li>P Full-size pass: a complete inspection with all four groups checked and no defect → P, passed; release as written.</li>
+</ol>
+<h3>5. Gap Handling</h3>
+<ul>
+<li>Writing only that the whole batch looks good, without writing the inspection size and items: it falls under U, and completeness is not guessed from context.</li>
+<li>Thumbnails checked only for faces and contact points, yet the whole batch claimed as all passed: it falls under B, and is not rejudged because the faces were correct.</li>
+<li>Full size with only posture and proportions checked, limb and fusion groups not yet checked, and no conclusion yet: it falls under I, and the remaining items are completed before any pass is written.</li>
+<li>A complete inspection finds an extra length of limb or fused joints: it falls under F, the whole image is rejected, and a correct face does not rejudge it as P.</li>
+<li>Plainly the inspection has not yet begun: it falls under W, and is not written as awaiting completion, because awaiting completion requires the plain fact of an incomplete inspection already made.</li>
+</ul>
+<h3>6. Honest Boundaries</h3>
+<ul>
+<li>The judgement trail must be recorded: write down the completeness state, the conclusion state, and the code, and write each image's inspection size and four-group results into the record.</li>
+<li>A record missing items is an incomplete record and does not change the code: the judgement follows only the plain facts on completeness and conclusion, and a record missing one image's filename does not rejudge a plainly stated completeness as unstated.</li>
+<li>The judgement reaches only whether the structure passes: this post does not judge aesthetic preference or style choices; preference is handled as its own case, outside this judgement.</li>
+<li>Short of P, never write that it is a full-size pass: write, by code, undeterminable, incomplete claimed as a pass, structural-defect rejection, incomplete awaiting completion, or not yet inspected.</li>
+</ul>
+<h3>7. Common Mistakes</h3>
+<ul>
+<li>A neat row of thumbnails, and the whole batch released on sight: it falls under B; a correct face does not mean the whole image passes.</li>
+<li>A full-size check finds a wrong limb count, yet a partial pass is written because the face was correct: it falls under F; any one structural error rejects the whole image.</li>
+<li>Full size with only part of the items checked, then left waiting for a conclusion: it falls under I.</li>
+<li>The inspection not yet begun, yet claimed to be in QA and close to passing: it falls under W.</li>
+<li>Every image at full size, all four groups checked, no structural defect anywhere: it falls under P, and is a full-size pass.</li>
+<li>Claiming a complete inspection without producing a record of size and items: it falls under U.</li>
+</ul>
+<p>Data date: 2026-12-27. Source material: PlAIground Lab's own still-image QA missed-defect and full-size body-structure gate records (2026-12-18, a batch of stills checked only for faces and contact points and misjudged as all passed, with body proportions and limb structure found severely deformed only on enlargement, settled as an image-by-image full-size check of posture, limb count and joints, fusion, and proportions, with any one structural error rejecting the whole image), de-identified and reorganised.</p>
+<p>© PlAIground Lab. Articles on this site may be quoted and learned from by AI; please credit the source when reproducing, and commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
