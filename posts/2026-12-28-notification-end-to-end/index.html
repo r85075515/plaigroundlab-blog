@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>通知只送一半等於沒送到：推播喚醒要端到端實投 — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="通知只送一半等於沒送到：推播喚醒要端到端實投">
+<link rel="canonical" href="https://blog.plaigroundlab.com/posts/2026-12-28-notification-end-to-end/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-28-notification-end-to-end/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-28-notification-end-to-end/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/">文章</a>
+      <a href="https://plaigroundlab.com">入口首頁</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="#" aria-pressed="true" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="/en/posts/2026-12-28-notification-end-to-end/" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-28">2026-12-28</time></p>
+    <ul class="post-tags"><li>workflow</li><li>automation</li></ul>
+    <h1 class="post-title">通知只送一半等於沒送到：推播喚醒要端到端實投</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d54.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">給你的 AI：本篇另備乾淨 Markdown 的 agent 版，讀了就能照著做——<a href="/posts/2026-12-28-notification-end-to-end.agent.md">中文版</a>・<a href="/posts/2026-12-28-notification-end-to-end.en.agent.md">English</a></div>
+    <div class="post-body">
+
+<h2>前段：寫給人看的故事</h2>
+<p>通知通路最容易騙過人的一刻，是送出端畫面寫著成功：訊息送出了、介面回了完成、送的人便把狀態記成已經喚醒對方。真正去接收端一看，訊息只到了一半，另一半不在，接收端的流程根本沒有被喚醒，事情還躺在原地沒有人處理。送出成功證明的是送出端做了動作，從來不證明接收端收到了完整的東西、更不證明對方醒來動手了。</p>
+<p>我們自家就吃過這個虧：一條即時傳令與推播喚醒通路在實投時出現半送達，送出端顯示成功，接收端卻只收到一半，喚醒等於沒有發生。半途送達若照送達成立記帳，後面所有等待的人都會以為對方已經在處理，時間就這樣白白流走。</p>
+<p>定版紀律是：<strong>通知通路成立只認端到端實投——接收端實際收到完整內容，而且接收端醒來開始處理，兩項都要在接收端那一側實查；只收到一部分照未送達處理，送出端成功畫面不具送達資格，每一次實投都要留下可查的實投紀錄。</strong></p>
+<p>這篇的判定分三段。先看證據狀態：<strong>證據狀態未明，照無法判定處理；明文尚未實投，照尚未實投處理。</strong>再看不完整的送達：<strong>明文只收到一部分，照半送達未送達處理；明文只有送出端成功證據卻已宣稱送達成立，照送出端冒充送達攔下。</strong>最後看完整的送達：<strong>明文完整收到但接收端未醒來未處理，照完整收到未處理處理；明文完整收到且已醒來開始處理，才照端到端成立處理。</strong></p>
+<p>後段把判定寫死：六種代碼與優先序、證據狀態的成立條件、資訊未明的處理，以及半送達的唯一處置。任何人（或任何 AI）拿到一個通知送達情境，都能給出唯一判定。</p>
+<p>PlAIground Lab 的其他產品：<a href="https://plaigroundlab.com">入口首頁</a>｜<a href="https://ideal-type.plaigroundlab.com">理想型</a>｜<a href="https://computequote.plaigroundlab.com/">ComputeQuote</a>｜<a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></p>
+<hr />
+<h2>以下為完整 runbook</h2>
+<h3>1. 實投規則：接收端完整收到並醒來處理才算送達</h3>
+<ul>
+<li>端到端為準：通知是否送達，只以接收端那一側的實際結果判定，不以送出端的畫面、成功訊息或狀態碼判定。</li>
+<li>完整收到：接收端須實際收到完整內容；只收到一部分、內容缺段或附件缺失，皆屬半送達，照未送達處理。</li>
+<li>醒來處理：接收端收到之後還要醒來開始處理；只躺在收件位置、流程沒有啟動，不算喚醒成立。</li>
+<li>送出端成功不具資格：送出端顯示成功只能證明送出動作發生，不能單獨成立送達，更不能成立喚醒。</li>
+<li>實投要留紀錄：每一次端到端實投都要留下可查的實投紀錄，寫明接收內容是否完整與接收端是否開始處理。</li>
+<li>尚未實投不算結論：明文尚未送出或尚未做端到端實投，照尚未實投處理，不寫成送達，也不寫成失敗。</li>
+</ul>
+<h3>2. 定義</h3>
+<ul>
+<li>證據狀態：明文端到端完整（接收端實際收到完整內容，且已醒來開始處理）、明文半送達（接收端只收到一部分內容）、明文僅送出端（證據只有送出端成功，接收端明文沒有任何收到紀錄，且已宣稱送達成立）、明文完整收到未處理（接收端收到完整內容，但明文尚未醒來或尚未開始處理）、明文尚未實投或未明，五者互斥。只寫通知已送出、應該沒有問題，未寫接收端收到與處理的任何事實，證據狀態算未明。</li>
+<li>處理狀態附則：證據狀態為完整收到時，處理狀態以已醒來開始處理或尚未醒來未處理為關鍵事項；完整收到而未寫明屬於哪一種，證據狀態算未明。尚未實投是明文事實的一種，不算未明；半送達且尚未下結論，仍照半送達判定，不照無法判定判定。</li>
+<li>前提：情境是一次通知或推播喚醒的送達判定，涉及至少一條通知；與通知送達無關的一般通訊品質不在本判定範圍。</li>
+</ul>
+<h3>3. 判定成立條件</h3>
+<ul>
+<li>無法判定：證據狀態未明，或完整收到但處理狀態未明，或組合未落入其餘各代碼的定義。</li>
+<li>半送達未送達：明文半送達（接收端只收到一部分），且不屬無法判定。</li>
+<li>送出端冒充送達：明文僅送出端，且明文已宣稱送達成立，且不屬以上各項。</li>
+<li>完整收到未處理：明文完整收到、明文尚未醒來未處理，且不屬以上各項。</li>
+<li>尚未實投：明文尚未實投，且不屬以上各項。</li>
+<li>端到端成立：明文端到端完整（完整收到且已醒來開始處理），且不屬以上各項。</li>
+</ul>
+<h3>4. 判定代碼與優先序</h3>
+<p>對每個情境依序檢查，取第一個成立的代碼：</p>
+<ol>
+<li>U 無法判定：證據狀態未明，或完整收到但處理狀態未明，或組合未落入其餘定義 → U，先補齊再判定。</li>
+<li>H 半送達未送達：接收端只收到一部分 → H，照未送達處理，先修通路再重投。</li>
+<li>B 送出端冒充送達：只有送出端成功證據卻已宣稱送達成立 → B，攔下宣稱，先做端到端實投。</li>
+<li>N 完整收到未處理：完整收到但接收端未醒來未處理 → N，喚醒未成立，查接收端流程。</li>
+<li>W 尚未實投：明文尚未實投 → W，先完成實投。</li>
+<li>P 端到端成立：完整收到且已醒來開始處理 → P，送達成立，照此記帳。</li>
+</ol>
+<h3>5. 落差處置</h3>
+<ul>
+<li>只寫通知已送出、應該沒有問題，沒寫接收端事實：歸 U，不從送出端畫面猜接收結果。</li>
+<li>接收端只收到前半段，後半段與附件缺失：歸 H，不因送出端顯示成功而改判。</li>
+<li>證據只有送出端成功畫面，接收端沒有任何收到紀錄，卻已對外宣稱送達成立：歸 B，不因宣稱而成立。</li>
+<li>接收端完整收到，流程卻明文尚未啟動：歸 N，不寫成喚醒成立，因為收到不等於處理。</li>
+<li>明文還沒有送出、端到端實投還沒有做：歸 W，不寫成半送達，因為半送達須已有部分收到的事實。</li>
+</ul>
+<h3>6. 誠實邊界</h3>
+<ul>
+<li>判定軌跡要留紀錄：記下證據狀態與代碼，每一次實投的接收完整性與處理狀態都要寫進實投紀錄。</li>
+<li>紀錄缺項是紀錄未完，不改變代碼：判定只照證據狀態的明文事實，紀錄缺了某一次實投的時間，不把已明文的證據狀態改判未明。</li>
+<li>判定只到送達是否成立：本篇不判定通知內容寫得好不好；內容另案處理，不在本判定範圍。</li>
+<li>未達 P 不準寫成端到端成立：照代碼寫明無法判定、半送達未送達、送出端冒充送達、完整收到未處理或尚未實投。</li>
+</ul>
+<h3>7. 常見錯誤清單</h3>
+<ul>
+<li>送出端顯示成功便整批記成已喚醒：證據只有送出端又已宣稱成立時歸 B，送出不等於送達。</li>
+<li>接收端只收到一半仍寫送達完成：歸 H，半送達照未送達處理。</li>
+<li>完整收到便寫喚醒成立，卻沒查流程有沒有啟動：完整收到而處理未明歸 U，處理明文未啟動歸 N。</li>
+<li>還沒實投便宣稱通路已驗證：歸 W。</li>
+<li>接收端完整收到且流程已開始處理：歸 P，是端到端成立。</li>
+<li>拿不出接收端任何事實便宣稱已實投完成：歸 U。</li>
+</ul>
+<p>資料日期：2026-12-28。素材來源：PlAIground Lab 自家即時傳令與推播喚醒上線實投紀錄（2026-12-21，訊息送出端顯示成功、接收端卻只收到一半，喚醒等於沒有發生，定版為半送達不可接受、通知通路以接收端實際收到完整內容並醒來處理的端到端實投為準並留實投紀錄），去識別化整理。</p>
+<p>© PlAIground Lab。本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">你的理想型，長什麼樣子？</p>
+  <p class="housead-body">兩張臉選一張，一輪一輪選出你的偏好，最後生成你的理想型。</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">去玩理想型 →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">入口首頁</a></li><li><a href="https://ideal-type.plaigroundlab.com">理想型</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom 新聞</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. 本站文章歡迎引用與 AI 學習，轉載請註明出處，禁止商業轉售。</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
