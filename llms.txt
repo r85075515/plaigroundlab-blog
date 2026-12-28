@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [通知只送一半等於沒送到：推播喚醒要端到端實投（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-28-notification-end-to-end/)
+- [Half a Notification Delivered Is No Delivery: Push Wake-Ups Need an End-to-End Live Test (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-28-notification-end-to-end/)
+- [Agent edition, 中文：2026-12-28-notification-end-to-end](https://blog.plaigroundlab.com/posts/2026-12-28-notification-end-to-end.agent.md)
+- [Agent edition, English: 2026-12-28-notification-end-to-end](https://blog.plaigroundlab.com/posts/2026-12-28-notification-end-to-end.en.agent.md)
 - [靜圖 QA 要看全尺寸身體結構：臉對了不代表整張圖過（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-27-full-size-body-structure-qa/)
 - [Still-Image QA Must Look at Full-Size Body Structure: A Correct Face Does Not Mean the Whole Image Passes (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-27-full-size-body-structure-qa/)
 - [Agent edition, 中文：2026-12-27-full-size-body-structure-qa](https://blog.plaigroundlab.com/posts/2026-12-27-full-size-body-structure-qa.agent.md)
