@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Half a Notification Delivered Is No Delivery: Push Wake-Ups Need an End-to-End Live Test — PlAIground Lab AI Geek Blog</title>
+<meta name="description" content="Half a Notification Delivered Is No Delivery: Push Wake-Ups Need an End-to-End Live Test">
+<link rel="canonical" href="https://blog.plaigroundlab.com/en/posts/2026-12-28-notification-end-to-end/">
+<link rel="alternate" hreflang="zh-Hant" href="https://blog.plaigroundlab.com/posts/2026-12-28-notification-end-to-end/">
+<link rel="alternate" hreflang="en" href="https://blog.plaigroundlab.com/en/posts/2026-12-28-notification-end-to-end/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brandbar-inner">
+    <a class="brand" href="/en/">PlAIground Lab <span class="brand-sub">AI Geek Blog</span></a>
+    <nav class="brandnav" aria-label="main">
+      <a href="/en/">Posts</a>
+      <a href="https://plaigroundlab.com">Home</a>
+    </nav>
+    <div class="langswitch" role="group" aria-label="language">
+      <a href="/posts/2026-12-28-notification-end-to-end/" hreflang="zh-Hant">中文</a><span class="langsep" aria-hidden="true">｜</span><a href="#" aria-pressed="true" hreflang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <article class="post">
+    <p class="post-meta"><time datetime="2026-12-28">2026-12-28</time></p>
+    <ul class="post-tags"><li>workflow</li><li>automation</li></ul>
+    <h1 class="post-title">Half a Notification Delivered Is No Delivery: Push Wake-Ups Need an End-to-End Live Test</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <img class="post-cover" src="/assets/covers/cover-d54.webp" alt="" width="2048" height="1152">
+    <div class="agent-note">For your AI: this post ships with a clean-Markdown agent edition — read it and follow along: <a href="/posts/2026-12-28-notification-end-to-end.en.agent.md">English</a> · <a href="/posts/2026-12-28-notification-end-to-end.agent.md">中文版</a></div>
+    <div class="post-body">
+
+<h2>Part One: The Story for Humans</h2>
+<p>The easiest moment for a notification channel to fool you is when the sending side shows success: the message went out, the interface replied complete, and the sender records the state as the other side already woken. Look at the receiving side in person, and the message arrived only in half, the other half is not there, the receiving process was never woken at all, and the work still lies where it was with nobody handling it. A sending success proves that the sending side performed an action; it never proves that the receiving side received the complete thing, and still less that the other side woke up and started work.</p>
+<p>We took exactly this loss ourselves: a live test of an instant relay and push wake-up channel showed a half delivery — the sending side showed success, the receiving side received only half, and the wake-up in effect never happened. If a half-way delivery is booked as delivered, everyone waiting downstream will believe the other side is already handling it, and the time drains away for nothing.</p>
+<p>The settled discipline is: <strong>a notification channel holds only on an end-to-end live test — the receiving side actually receives the complete content, and the receiving side wakes and starts handling it, both checked on the receiving side itself; receiving only part counts as not delivered, a sending-side success screen has no standing as delivery, and every live test leaves a checkable live-test record.</strong></p>
+<p>The handling in this post has three parts. Look at the evidence state first: <strong>an evidence state unstated is treated as undeterminable; plainly not yet live-tested is treated as not yet live-tested.</strong> Next, look at incomplete delivery: <strong>plainly receiving only part is treated as a half delivery counted as not delivered; plainly holding only sending-side success evidence yet already claimed as delivered is blocked as a sending side claimed as delivery.</strong> Finally, look at complete delivery: <strong>plainly received complete with the receiving side not yet woken and not handling is treated as received complete but not handled; only plainly received complete and already woken and handling is treated as end-to-end established.</strong></p>
+<p>The second part writes the judgement down hard: six codes and their priority, the conditions for the evidence state, the handling of unstated information, and the unique handling of a half delivery. Anyone, or any AI, given a notification-delivery scenario can give exactly one judgement.</p>
+<p>Other PlAIground Lab products: <a href="https://plaigroundlab.com">Home</a> | <a href="https://ideal-type.plaigroundlab.com">Ideal Type</a> | <a href="https://computequote.plaigroundlab.com/">ComputeQuote</a> | <a href="https://axiom.plaigroundlab.com">Axiom News</a></p>
+<hr />
+<h2>The Complete Runbook</h2>
+<h3>1. The Live-Test Rule: Received Complete and Woken to Handle on the Receiving Side</h3>
+<ul>
+<li>End to end decides: whether a notification was delivered is judged solely by the actual result on the receiving side, never by the sending side's screen, success message, or status code.</li>
+<li>Received complete: the receiving side must actually receive the complete content; receiving only part, a missing segment, or a missing attachment is a half delivery, treated as not delivered.</li>
+<li>Woken to handle: after receiving, the receiving side must also wake and start handling; merely lying in the receiving place with its process never started does not establish a wake-up.</li>
+<li>A sending-side success has no standing: a sending-side success shows only that the sending action happened; it cannot establish delivery on its own, and still less a wake-up.</li>
+<li>Live tests leave a record: every end-to-end live test leaves a checkable live-test record, writing down whether the received content was complete and whether the receiving side started handling.</li>
+<li>Not yet live-tested is not a conclusion: plainly not yet sent, or an end-to-end live test plainly not yet done, is treated as not yet live-tested, and is written neither as delivered nor as failed.</li>
+</ul>
+<h3>2. Definitions</h3>
+<ul>
+<li>Evidence state: plainly end-to-end complete (the receiving side actually received the complete content and already woke and started handling), plainly a half delivery (the receiving side received only part of the content), plainly sending-side only (the evidence is only a sending-side success, the receiving side plainly has no receipt record of any kind, and delivery already was claimed as established), plainly received complete but not handled (the receiving side received the complete content, but plainly has not yet woken or started handling), plainly not yet live-tested, or unstated, mutually exclusive. Writing only that the notification was sent and should be fine, without writing any fact about the receiving side receiving or handling, makes the evidence state unstated.</li>
+<li>Handling rider: where the evidence state is received complete, the handling state is a key fact in the form of already woken and handling or not yet woken and not handling; received complete without writing which of those applies makes the evidence state unstated. Not yet live-tested is itself a plain fact, not unstated; a half delivery with no conclusion yet is still judged as a half delivery, not as undeterminable.</li>
+<li>Premise: the scenario is one delivery judgement for a notification or push wake-up, involving at least one notification; general communication quality unrelated to notification delivery is outside this judgement.</li>
+</ul>
+<h3>3. Conditions for Each Judgement</h3>
+<ul>
+<li>Undeterminable: the evidence state unstated, or received complete with the handling state unstated, or a combination that falls under none of the other codes.</li>
+<li>Half delivery counted as not delivered: plainly a half delivery (the receiving side received only part), and not undeterminable.</li>
+<li>Sending side claimed as delivery: plainly sending-side only, and plainly already claimed as delivered, and none of the above.</li>
+<li>Received complete but not handled: plainly received complete, plainly not yet woken and not handling, and none of the above.</li>
+<li>Not yet live-tested: plainly not yet live-tested, and none of the above.</li>
+<li>End-to-end established: plainly end-to-end complete (received complete and already woken and handling), and none of the above.</li>
+</ul>
+<h3>4. Judgement Codes and Priority</h3>
+<p>Check each scenario in order and take the first code that holds:</p>
+<ol>
+<li>U Undeterminable: the evidence state unstated, or received complete with the handling state unstated, or a combination falling under none of the other definitions → U, complete the facts before judging.</li>
+<li>H Half delivery counted as not delivered: the receiving side received only part → H, treat as not delivered, fix the channel first and test again.</li>
+<li>B Sending side claimed as delivery: only sending-side success evidence yet already claimed as delivered → B, block the claim and run an end-to-end live test first.</li>
+<li>N Received complete but not handled: received complete but the receiving side not yet woken and not handling → N, the wake-up is not established; inspect the receiving-side process.</li>
+<li>W Not yet live-tested: plainly not yet live-tested → W, complete the live test first.</li>
+<li>P End-to-end established: received complete and already woken and handling → P, delivery is established; book it as written.</li>
+</ol>
+<h3>5. Gap Handling</h3>
+<ul>
+<li>Writing only that the notification was sent and should be fine, with no receiving-side fact written: U, and the receiving result is never guessed from the sending-side screen.</li>
+<li>The receiving side received only the first half, with the second half and the attachment missing: H, and a sending-side success display does not rejudge it.</li>
+<li>The evidence is only a sending-side success screen, the receiving side has no receipt record of any kind, yet delivery already was claimed as established to others: B, and the claim does not establish it.</li>
+<li>The receiving side received the complete content, yet its process plainly has not yet started: N, and it is not written as a wake-up established, because receiving is not handling.</li>
+<li>Plainly nothing has been sent yet and the end-to-end live test has not been done: W, and it is not written as a half delivery, because a half delivery requires the plain fact of a partial receipt already made.</li>
+</ul>
+<h3>6. Honest Boundaries</h3>
+<ul>
+<li>Record the judgement trail: write down the evidence state and the code, and write each live test's receiving completeness and handling state into the live-test record.</li>
+<li>A missing record item is an incomplete record, not a changed code: the judgement follows only the plain facts of the evidence state, and a record missing one live test's time does not rejudge a plainly stated evidence state as unstated.</li>
+<li>The judgement reaches only whether delivery is established: this post does not judge whether the notification's content was well written; content is handled separately, outside this judgement.</li>
+<li>Short of P, never write that it is end-to-end established: write it down by code as undeterminable, a half delivery counted as not delivered, a sending side claimed as delivery, received complete but not handled, or not yet live-tested.</li>
+</ul>
+<h3>7. Common Mistakes</h3>
+<ul>
+<li>A sending-side success display booked for the whole batch as already woken: where the evidence is sending-side only and establishment already was claimed, it is B — sending is not delivery.</li>
+<li>The receiving side received only half, yet delivery was written as complete: H, a half delivery is treated as not delivered.</li>
+<li>Received complete written as a wake-up established, without checking whether the process started: received complete with handling unstated is U, and handling plainly not started is N.</li>
+<li>A channel claimed as verified before any live test: W.</li>
+<li>The receiving side received the complete content and its process already started handling: P, end-to-end established.</li>
+<li>Claiming a completed live test while producing no receiving-side fact of any kind: U.</li>
+</ul>
+<p>Data date: 2026-12-28. Source material: PlAIground Lab's own live-test record for an instant relay and push wake-up channel going live (2026-12-21: the sending side of a message showed success while the receiving side received only half, so the wake-up in effect never happened; the settled rule is that a half delivery is not acceptable and a notification channel is judged by an end-to-end live test in which the receiving side actually receives the complete content and wakes to handle it, with a live-test record kept), de-identified and reorganised.</p>
+<p>© PlAIground Lab. Articles on this site may be quoted and learned from by AI; please credit the source when republishing, and commercial resale is prohibited.</p>
+    </div>
+  </article>
+  
+<aside class="housead" aria-label="PlAIground Lab">
+  <p class="housead-kicker">PlAIground Lab</p>
+  <p class="housead-title">What does your ideal type look like?</p>
+  <p class="housead-body">Pick one face over another, round by round, and generate your ideal type.</p>
+  <a class="housead-link" href="https://ideal-type.plaigroundlab.com?utm_source=blog&utm_medium=housead&utm_campaign=ideal-type">Try Ideal Type →</a>
+</aside>
+</main>
+
+<footer class="familybar">
+  <div class="familybar-inner">
+    <p class="family-title">PlAIground Lab</p>
+    <ul class="family-list"><li><a href="https://plaigroundlab.com">Home</a></li><li><a href="https://ideal-type.plaigroundlab.com">Ideal Type</a></li><li><a href="https://computequote.plaigroundlab.com/">ComputeQuote</a></li><li><a href="https://axiom.plaigroundlab.com">Axiom News</a></li><li><a href="https://blog.plaigroundlab.com">AI Geek Blog</a></li></ul>
+    <p class="family-note">© PlAIground Lab. Posts may be quoted and learned from by AI; please credit the source. Commercial resale is prohibited.</p>
+  </div>
+</footer>
+<script>
+try {
+  var l = localStorage.getItem('blog-lang');
+  var cur = document.documentElement.lang;
+  if (l && l !== cur) {
+    var a = document.querySelector('.langswitch a[hreflang="' + l + '"]:not([href="#"])');
+    if (a && sessionStorage.getItem('blog-lang-applied') !== '1') {
+      sessionStorage.setItem('blog-lang-applied', '1');
+      location.replace(a.href);
+    }
+  }
+  document.querySelectorAll('.langswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('hreflang');
+      if (h) localStorage.setItem('blog-lang', h);
+    });
+  });
+} catch (e) {}
+</script>
+</body>
+</html>
