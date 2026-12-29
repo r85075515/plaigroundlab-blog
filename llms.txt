@@ -2,6 +2,10 @@
 > Engineering notes on building with AI agents: story up front, complete runbook behind it.
 
 ## Posts
+- [結論聊完要落紀錄：沒寫下的定版，下次還要重新爭一次（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-29-conclusion-into-record/)
+- [A Conclusion Not Written Down Is Not Settled: Record It or Argue It Again (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-29-conclusion-into-record/)
+- [Agent edition, 中文：2026-12-29-conclusion-into-record](https://blog.plaigroundlab.com/posts/2026-12-29-conclusion-into-record.agent.md)
+- [Agent edition, English: 2026-12-29-conclusion-into-record](https://blog.plaigroundlab.com/posts/2026-12-29-conclusion-into-record.en.agent.md)
 - [通知只送一半等於沒送到：推播喚醒要端到端實投（中文人讀版）](https://blog.plaigroundlab.com/posts/2026-12-28-notification-end-to-end/)
 - [Half a Notification Delivered Is No Delivery: Push Wake-Ups Need an End-to-End Live Test (English, human edition)](https://blog.plaigroundlab.com/en/posts/2026-12-28-notification-end-to-end/)
 - [Agent edition, 中文：2026-12-28-notification-end-to-end](https://blog.plaigroundlab.com/posts/2026-12-28-notification-end-to-end.agent.md)
